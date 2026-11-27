@@ -9,7 +9,7 @@
 | **Document** | [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) (`DOC-EAU-PEB-001`) |
 | **Type** | Sequential `12`-stage, `42`-step, `6`-gate Q1 research execution manual (`20` operational fields per step) |
 | **Version / date** | `v2.0.0` / `2026-11-27` |
-| **Execution status** | Stage `S01` (`STEP-U01`–`STEP-U06`) **COMPLETED**; Stages `S02`–`S12` (`STEP-U07`–`STEP-U42`) **NOT STARTED**; all `6` gates (`GATE0`–`GATE5`) **NOT ASSESSED** |
+| **Execution status** | Stage `S01` (`STEP-U01`–`STEP-U06`) & `STEP-U07` **COMPLETED**; `STEP-U08`–`STEP-U42` **NOT STARTED**; all `6` gates (`GATE0`–`GATE5`) **NOT ASSESSED** |
 | **Governing constitution** | [`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md) (`DOC-EAU-ROS-001 v2.0.0`) |
 | **Primary scientific authority** | [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`2026-11-23`, 11 pages, `@Faiza Feroz`) — **strict zero-scope-creep adherence enforced** |
 | **Research leads** | **Akhtaruzzaman Anik** (`232-15-252` — Data Custody, Manifest, Harmonisation Check, Original/Gold Training, Compute Scheduling & Run Registry) & **Mahajub Al Shabah** (`232-15-900` — Methods & Literature, Systematic Search, `GS-LoRA` Baseline, Ablations, Statistics & First Draft of Methods/Results) |
@@ -111,7 +111,7 @@
 | `STEP-U04` | `S01` | Set-up | `.venv` (`8.4.216`), `DEV-0001`, `12/12` `pytest` & `9/9` reqs | Anik | `0.0` | — | **`COMPLETED`** |
 | `STEP-U05` | `S01` | Set-up | `6.014 GB` Kaggle zip (`caf2f463...`) & Git guard | Anik | `0.0` | — | **`COMPLETED`** |
 | `STEP-U06` | `S01` | Set-up | `v2.0.0` Master Plans, registries, validator & GitHub remote | Joint | `0.0` | — | **`COMPLETED`** |
-| `STEP-U07` | `S02` | Wks 1–2 Set-up | PRISMA search protocol (`Query-U1..U4`, `Rule 5`) | Shabah | `0.0` | — | `NOT STARTED` |
+| `STEP-U07` | `S02` | Wks 1–2 Set-up | PRISMA search protocol (`Query-U1..U4`, `Rule 5`) | Shabah | `0.0` | — | **`COMPLETED`** |
 | `STEP-U08` | `S02` | Wks 1–2 Set-up | Multi-DB search, `SEED-01..16` snowball & `papers.csv` | Shabah | `0.0` | — | `NOT STARTED` |
 | `STEP-U09` | `S02` | Wks 1–2 Set-up | Two-stage screening (`screening.csv`) & `>=25` cards | Shabah & Anik | `0.0` | — | `NOT STARTED` |
 | `STEP-U10` | `S02` | Wks 1–2 Set-up | `UGAP01..06` synthesis & `GS-LoRA` COCO spec (`DEC-U09`) | Shabah | `0.0` | — | `NOT STARTED` |
@@ -480,7 +480,7 @@
 <a id="step-u07"></a>
 ## STEP-U07 — Author PRISMA-2020 detector & medical unlearning search protocol (`Query-U1`–`U4`)
 
-**Objective:** Draft and freeze [`02_Literature/unlearning_systematic_search/search_protocol.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search) (`Template TU04`) specifying exact database field strings (`Query-U1`–`U4`), `2019–2026` date bounds, inclusion/exclusion codes (`INC-DET`, `INC-MED`, `INC-METH`, `EXC-*`), `7`-item quality appraisal criteria, and mandatory `SEED-01`–`SEED-16` anchors (`Protocol PDF p. 1`).
+**Objective:** Draft and freeze [`02_Literature/unlearning_systematic_search/search_protocol.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/search_protocol.md) (`Template TU04`) specifying exact database field strings (`Query-U1`–`U4`), `2019–2026` date bounds, inclusion/exclusion codes (`INC-DET`, `INC-MED`, `INC-METH`, `EXC-*`), `7`-item quality appraisal criteria, and mandatory `SEED-01`–`SEED-16` anchors (`Protocol PDF p. 1`).
 
 **Why this step exists:** `Protocol PDF pp. 1, 11` (`Rule 5`) mandates a systematic literature review in Weeks 1–2 prior to any novelty claim; freezing eligibility criteria *before* querying prevents cherry-picking.
 
@@ -516,9 +516,9 @@
 **Documentation and registry updates:** Mark `STEP-U07 = COMPLETED` in `01_Project_Management/dashboard.md`.
 
 **Verification checklist:**
-- [ ] `search_protocol.md` exists and contains exact syntax for `Query-U1`–`U4` across Scopus/IEEE, PubMed, and arXiv.
-- [ ] All `5` `Protocol PDF p. 1` priority works (`GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, `Lethe`) are explicitly listed as mandatory recall checks.
-- [ ] `validate_eau_repo.py` and `check_git_custody.py` return `PASS`.
+- [x] `search_protocol.md` exists and contains exact syntax for `Query-U1`–`U4` across Scopus/IEEE, PubMed, and arXiv.
+- [x] All `5` `Protocol PDF p. 1` priority works (`GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, `Lethe`) are explicitly listed as mandatory recall checks.
+- [x] `validate_eau_repo.py` and `check_git_custody.py` return `PASS`.
 
 **Common mistakes:** Writing vague topic keywords instead of reproducible boolean strings or omitting arXiv (`cs.CV`/`cs.LG`) where `Lethe` (`arXiv:2608.01094`) resides.
 

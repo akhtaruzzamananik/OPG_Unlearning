@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -186,6 +186,7 @@ def main() -> int:
         "00_Protocol/deviation_log.md": 20,
         "01_Project_Management/team_roles.md": 28,
         "01_Project_Management/dashboard.md": 35,
+        "02_Literature/unlearning_systematic_search/search_protocol.md": 120,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -297,7 +298,13 @@ def main() -> int:
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0
     total_anchor_links = 0
-    for doc_rel in ("README.md", "EAU_RESEARCH_OPERATING_SYSTEM.md", "EAU_PROJECT_EXECUTION_BLUEPRINT.md", "00_Protocol/deviation_log.md"):
+    for doc_rel in (
+        "README.md",
+        "EAU_RESEARCH_OPERATING_SYSTEM.md",
+        "EAU_PROJECT_EXECUTION_BLUEPRINT.md",
+        "00_Protocol/deviation_log.md",
+        "02_Literature/unlearning_systematic_search/search_protocol.md",
+    ):
         doc_p = root / doc_rel
         if doc_p.exists():
             f_cnt, a_cnt = check_markdown_links(doc_p, errors)
@@ -314,7 +321,8 @@ def main() -> int:
     for rel, cnt in line_counts.items():
         print(f"  [OK] {rel}: {cnt} lines")
     print(f"  [OK] All 14 OS chapters + 6 appendices and all {TOTAL_STEPS} Blueprint steps (x 20 fields) verified")
-    print("  [OK] Pre-execution guard verified: STEP-U01..U06 [x], STEP-U07..U42 strictly [ ]")
+    max_done = max(COMPLETED_BASELINE_STEPS)
+    print(f"  [OK] Pre-execution guard verified: STEP-U01..U{max_done:02d} [x], STEP-U{max_done + 1:02d}..U{TOTAL_STEPS:02d} strictly [ ]")
     print("  [OK] Rule 4 verified: odunlearn/stats.py matches original snapshot 100%")
     print("  [OK] Custody hashes verified: classes.csv (34/34), 7,457 OPGs, 9/9 requests, Kaggle zip (caf2f463...)")
     print(f"  [OK] {total_file_links} file:/// links and {total_anchor_links} #anchor links verified intact")

@@ -1,7 +1,7 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-11-27` (`v2.0.0` `STEP-U06` Governance Baseline)
-**Active Stage:** `S01` Completed (`STEP-U01`–`STEP-U06`) -> Next: `S02` (`STEP-U07`) & `S03` (`STEP-U11`), **awaiting explicit user authorization**
+**Last Updated:** `2026-11-27` (`STEP-U07` PRISMA Search Protocol Completed)
+**Active Stage:** `S02` In Progress (`STEP-U07` `COMPLETED` -> Next: `STEP-U08` multi-DB search & parallel `STEP-U11` Private Kaggle setup, awaiting user authorization)
 **Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files, `Rule 4` `stats.py` verified)
 
 ---
@@ -28,7 +28,9 @@
   - `[x]` `STEP-U04`: `.venv` (`ultralytics==8.4.216`), `_link_file` (`DEV-0001`), `12/12` `pytest` & `9/9` request audit (`COMPLETED — PASS`)
   - `[x]` `STEP-U05`: Single `6.014 GB` Private Kaggle zip (`SHA-256: caf2f463...`) & Git custody guard (`COMPLETED — PASS`)
   - `[x]` `STEP-U06`: `v2.0.0` `14`-Chapter OS, `42`-Step Blueprint (`20` fields/step), registries, validator & GitHub remote (`COMPLETED`)
-- **`[ ]` `Stage S02` (`STEP-U07`–`STEP-U10`):** Weeks 1–2 PRISMA search (`GS-LoRA, UOD-Bench, DELETE, SCU, Lethe`), `>=25` cards, `UGAP01`–`06` (`Rule 5`) & `GS-LoRA` spec (`NOT STARTED`)
+- **`[ ]` `Stage S02` (`STEP-U07`–`STEP-U10` — Systematic Unlearning Review, `Rule 5`):**
+  - `[x]` `STEP-U07`: PRISMA-2020 search protocol (`02_Literature/unlearning_systematic_search/search_protocol.md`, `Query-U1..U4`, `SEED-01..16`, `7`-item quality rubric) (`COMPLETED`)
+  - `[ ]` `STEP-U08`–`STEP-U10`: Multi-DB search, `SEED-01..16` snowball, two-stage screening (`>=25` cards), `UGAP01`–`06` (`Rule 5`) & `GS-LoRA` spec (`NOT STARTED`)
 - **`[ ]` `Stage S03` (`STEP-U11`–`STEP-U13`):** Private Kaggle upload, `2`-ep `1280px` real-OPG T4 smoke & **`GATE0`** Supervisor class-map sign-off (`NOT STARTED`)
 - **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17`):** Week 3 Pilot — Seed `0` `original` + `6` site golds, `Site A val` calibration (`Rule 2`), `H3a` probe & **`GATE1`** freeze (`Rule 1`) (`NOT STARTED`)
 - **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)
