@@ -1,0 +1,5 @@
+classes: [HC01_Caries, HC02_Periapical, HC03_Impacted, HC04_ResidualRoot, HC05_Implant]
+sites:
+  A: {map: {0: HC05_Implant, 1: HC01_Caries, 2: HC02_Periapical, 3: HC03_Impacted, 4: HC04_ResidualRoot, 5: null}}
+  B: {map: {0: HC03_Impacted, 1: HC01_Caries, 2: HC02_Periapical}}
+  C: {map: {0: HC01_Caries, 1: HC05_Implant, 2: HC04_ResidualRoot}}

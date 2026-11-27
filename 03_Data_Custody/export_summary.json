@@ -1,0 +1,8 @@
+{
+  "total_canonical_images": 7457,
+  "total_canonical_boxes": 41103,
+  "reviewed_empty_images": 27,
+  "rgba_to_rgb_converted": 1,
+  "ds0003_corner_masked": 230,
+  "ds0006_autocropped": 170
+}

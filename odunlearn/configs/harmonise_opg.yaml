@@ -1,0 +1,21 @@
+# Shared label space = the thesis's harmonised evaluation concepts HC01-HC05 (04_Annotations/classes.csv).
+# Keys under `map` are each release's local YOLO training indices (TrackX:<index> in classes.csv).
+# null = class exists in the source but is not part of the shared space (dropped, NOT background:
+# masking only protects shared classes a site does not annotate).
+# VERIFY every index against the frozen class map (ClassMapHash c3f91dfc...) before the first run.
+classes: [HC01_Caries, HC02_Periapical, HC03_Impacted, HC04_ResidualRoot, HC05_Implant]
+
+sites:
+  A:   # DS0001 UMFIH Romania (TrackA, 13 classes after CLS0012 exclusion)
+    map: {0: HC05_Implant, 1: null, 2: null, 3: null, 4: HC01_Caries, 5: null, 6: HC03_Impacted,
+          7: HC02_Periapical, 8: HC04_ResidualRoot, 9: null, 10: null, 11: null, 12: null}
+  B:   # DS0002 DENTEX Turkiye (TrackB) - caries boxes are tooth-level
+    map: {0: HC03_Impacted, 1: HC01_Caries, 2: HC02_Periapical, 3: HC01_Caries}
+  C:   # DS0003 Dhaka Bangladesh (TrackC) - tooth-level boxes; Healthy is selective, dropped
+    map: {0: HC01_Caries, 1: HC02_Periapical, 2: HC03_Impacted, 3: null, 4: HC04_ResidualRoot, 5: null}
+  D:   # DS0004 Hanoi Vietnam (TrackD) PAI 3/4/5 -> periapical
+    map: {0: HC02_Periapical, 1: HC02_Periapical, 2: HC02_Periapical}
+  E:   # DS0005 AU-OPG UAE (TrackE, OBB converted to AABB in the release)
+    map: {0: null, 1: null, 2: HC04_ResidualRoot, 3: HC01_Caries, 4: HC05_Implant, 5: HC03_Impacted}
+  F:   # DS0006 MD-OPG Iran paediatric (TrackF)
+    map: {0: HC01_Caries, 1: HC01_Caries}

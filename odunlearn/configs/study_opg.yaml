@@ -1,0 +1,67 @@
+# Full study on the six public OPG cohorts. Run on a GPU (Kaggle T4 is enough).
+study:
+  workdir: ../runs/opg_study
+  manifest: ../data/opg_manifest.csv        # produced by scripts/make_manifest.py
+  harmonisation: harmonise_opg.yaml
+  weights: yolo11s.pt                        # repeat with yolov8s.pt for the architecture claim
+  device: 0
+  seeds: [0, 1, 2]
+
+class_gold_mode: negative   # gold for class requests: forget-class boxes become background
+
+train:                       # original and gold models use identical settings
+  epochs: 100
+  patience: 20
+  imgsz: 1280                # thesis RQ2: 1280 px beat 640 px; drop to 640 if GPU time is short
+  batch: 8
+  workers: 4
+  optimizer: auto
+  cos_lr: false
+
+requests:                    # 6 site + 2 class + 1 sample request
+  - {kind: site, target: A}
+  - {kind: site, target: B}
+  - {kind: site, target: C}
+  - {kind: site, target: D}
+  - {kind: site, target: E}
+  - {kind: site, target: F}
+  - {kind: class, target: HC05_Implant}     # high-contrast, easy to localise
+  - {kind: class, target: HC01_Caries}      # radiolucent, entangled with many retained objects
+  - {kind: sample, target: 0.1}
+
+unlearn:
+  epochs: 5                  # passes over the forget set; identical step budget for every method
+  batch: 8
+  lr: 1.0e-4
+  style_refs: 128
+  style: {gamma: [0.75, 1.35], blur: [0.0, 1.2], noise: [0.0, 0.02], contrast: [0.85, 1.15]}
+
+methods:                     # name@variant -> options; same budget for all
+  probe_style: {}            # H3a zero-training probe (site requests only)
+  original: {}
+  finetune: {}
+  grad_ascent: {alpha: 0.5, ascent_cap: 5.0}
+  random_relabel: {}
+  salun: {saliency_frac: 0.5}
+  scrub: {max_every: 2, max_steps_frac: 0.5}
+  bn_recal: {}
+  suppress: {}               # class requests only
+  eau: {decouple: true, site_target: style, style_k: 2, proj: true, proj_from: 11, proj_energy: 0.95,
+        bn_recal: true, lambda_f: 1.0, lambda_kd: 1.0, lambda_task: 1.0, forget_weight: 4.0}
+  eau@no_decouple: {decouple: false, site_target: style, proj: true, bn_recal: true}
+  eau@target_clean: {site_target: clean, proj: true, bn_recal: true}
+  eau@target_background: {site_target: background, proj: true, bn_recal: true}
+  eau@no_proj: {site_target: style, proj: false, bn_recal: true}
+  eau@no_bnrecal: {site_target: style, proj: true, bn_recal: false}
+
+eval:
+  batch: 8
+  workers: 4
+  div_batches: 50
+  bootstrap: 1000
+
+relearn:
+  epochs: 3
+  lr: 1.0e-4
+  max_images: 400
+  methods: [eau, finetune, grad_ascent, scrub, salun, suppress]

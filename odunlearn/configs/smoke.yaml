@@ -1,0 +1,52 @@
+# CPU smoke test on synthetic data: checks the plumbing, NOT the science.
+study:
+  workdir: ../runs/smoke
+  manifest: ../toy_data/manifest.csv
+  harmonisation: harmonise_toy.yaml
+  weights: yolo11n.pt
+  device: cpu
+  seeds: [0]
+
+class_gold_mode: negative
+
+train:
+  epochs: 12
+  patience: 50
+  imgsz: 256
+  batch: 16
+  workers: 2
+
+requests:
+  - {kind: site, target: B}
+  - {kind: class, target: HC05_Implant}
+  - {kind: sample, target: 0.15}
+
+unlearn:
+  epochs: 2
+  batch: 8
+  lr: 1.0e-4
+  style_refs: 32
+
+methods:
+  probe_style: {}
+  original: {}
+  finetune: {}
+  grad_ascent: {alpha: 0.5}
+  random_relabel: {}
+  salun: {saliency_batches: 2}
+  scrub: {}
+  bn_recal: {}
+  suppress: {}
+  eau: {decouple: true, site_target: style, proj: true, proj_from: 11, bn_recal: true}
+  eau@no_decouple: {decouple: false, proj: true}
+
+eval:
+  batch: 8
+  workers: 2
+  div_batches: 5
+
+relearn:
+  epochs: 1
+  lr: 1.0e-4
+  max_images: 48
+  methods: [eau, finetune]

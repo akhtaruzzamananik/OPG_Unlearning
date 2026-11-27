@@ -1,0 +1,61 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & credentials
+.env
+.env.*
+kaggle.json
+*.pem
+*.key
+*token*
+*secret*
+
+# Strictly Off-Git Medical OPG Images, Raw Archives, Labels & Prepared Pools
+data/
+odunlearn/data/
+03_Data_Custody/metadata/annotations/exports/
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.dcm
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+
+# Strictly Off-Git Trained Checkpoints, Run Artifacts & Large Logs
+runs/
+odunlearn/runs/
+odunlearn/toy_data/
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.log
+
+# Strictly Off-Git Copyrighted Literature PDFs & Protocol Snapshots
+*.pdf
+00_Protocol/*.pdf
+00_Protocol/*.zip
+02_Literature/**/*.pdf
+
+# OS / IDE scratch
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+scratch/

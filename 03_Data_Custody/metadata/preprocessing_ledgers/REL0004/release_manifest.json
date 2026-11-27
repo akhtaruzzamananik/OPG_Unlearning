@@ -1,0 +1,51 @@
+{
+  "release_id": "REL0004",
+  "dataset_id": "DS0004",
+  "dataset_version": "v1.0.0",
+  "annotation_id": "ANN0004",
+  "split_id": "SPLIT0004",
+  "track_id": "TrackD",
+  "primary_preprocessing_id": "PP0001",
+  "supported_rq2_preprocessing_ids": [
+    "PP0001",
+    "PP0002",
+    "PP0003",
+    "PP0004"
+  ],
+  "parent_hashes": {
+    "dataset_manifest_sha256": "0647437ed3778b31c16f2056f0e8f0224dbb2654b2661eef6a71922fc47c29c2",
+    "annotation_export_manifest_sha256": "e2ae185dd3f61ffd66bcb901728d30f40ca03876c73ee626ade26c3d392f25c1",
+    "class_map_sha256": "c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af",
+    "split_manifest_sha256": "3b8a2bf9da87076e0b7dcb81f7b620738415702e33e22d2a690c42834c61af1f",
+    "pp_config_sha256": {
+      "PP0001": "04493e1e2bcdfcadbef5b044b392bf7091822439381e158d85c144d420e0b93b",
+      "PP0002": "7482eac3c347664672f287781aba8f5b952bfc219059bc5fdd2570d539eedfbf",
+      "PP0003": "65b7ffd170ce05d5e2ae9f8acbd1f401acaf430e69754ba86caaedc64166c64e",
+      "PP0004": "08fd22b42f9fa31465eedc092251d92d7b5338b76de4fc7d321a7c77741dd2de"
+    }
+  },
+  "fit_state_train_only_sha256": "3c4129edbbabb1d147c0a3ef20d0663b33da1f885f57764dd8435f9ec251d5cc",
+  "transform_ledger_sha256": "5384185db0349b3f2cc6e0bc18eb2c160ee8827b21bd5c0b1d5b3ef73fe92edb",
+  "val_or_test_used_for_fit": false,
+  "dropped_or_collapsed_boxes": 0,
+  "max_round_trip_px_err_640": 0.001893,
+  "max_round_trip_px_err_1280": 0.001857,
+  "total_canonical_images": 3863,
+  "total_canonical_boxes": 6645,
+  "partition_image_counts": {
+    "train": 2707,
+    "test": 578,
+    "val": 578
+  },
+  "partition_box_counts": {
+    "train": 4648,
+    "test": 999,
+    "val": 998
+  },
+  "class_box_counts": {
+    "0": 4211,
+    "1": 1731,
+    "2": 703
+  },
+  "visual_qa_sheet_offgit": "05_Preprocessing/processed/REL0004/visual_qa/REL0004_pp_comparison_sheet.jpg"
+}

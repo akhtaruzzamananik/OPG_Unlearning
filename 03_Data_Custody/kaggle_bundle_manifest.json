@@ -1,0 +1,10 @@
+{
+  "bundle_filename": "odunlearn_opg_canonical_7457.zip",
+  "sha256": "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194",
+  "size_bytes": 6457111149,
+  "size_gb": 6.014,
+  "canonical_images": 7457,
+  "label_files": 7457,
+  "kaggle_manifest_entry": "opg_manifest.csv",
+  "kaggle_usage_note": "Set study.manifest to /kaggle/input/<dataset-slug>/opg_manifest.csv"
+}

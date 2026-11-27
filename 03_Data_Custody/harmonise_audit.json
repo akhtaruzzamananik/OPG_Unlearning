@@ -1,0 +1,367 @@
+{
+  "status": "PASS",
+  "classes_csv_sha256": "c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af",
+  "harmonise_yaml_sha256": "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a",
+  "verified_class_indices": "34/34",
+  "total_canonical_images": 7457,
+  "unique_group_ids": 7451,
+  "cross_split_group_leaks": 0,
+  "missing_images": 0,
+  "invalid_boxes": 0,
+  "total_source_track_boxes": 41103,
+  "total_harmonised_hc01_hc05_boxes": 21167,
+  "partition_counts": {
+    "train": 5106,
+    "test": 1082,
+    "val": 1091,
+    "external": 178
+  },
+  "site_partition_counts": {
+    "A": {
+      "train": 994,
+      "test": 208,
+      "val": 214,
+      "external": 178
+    },
+    "B": {
+      "test": 106,
+      "train": 493,
+      "val": 106
+    },
+    "C": {
+      "train": 163,
+      "val": 34,
+      "test": 33
+    },
+    "D": {
+      "train": 2707,
+      "test": 578,
+      "val": 578
+    },
+    "E": {
+      "val": 134,
+      "train": 628,
+      "test": 133
+    },
+    "F": {
+      "val": 25,
+      "train": 121,
+      "test": 24
+    }
+  },
+  "harmonised_class_box_counts": {
+    "HC01_Caries": 7703,
+    "HC02_Periapical": 7890,
+    "HC04_ResidualRoot": 2302,
+    "HC05_Implant": 1006,
+    "HC03_Impacted": 2266
+  },
+  "index_audit_table": [
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 0,
+      "class_id": "CLS0001",
+      "class_name": "DS0001_Implant",
+      "harmonised_target": "HC05_Implant",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 1,
+      "class_id": "CLS0002",
+      "class_name": "DS0001_Prosthetic_Restoration",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 2,
+      "class_id": "CLS0003",
+      "class_name": "DS0001_Obturation",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 3,
+      "class_id": "CLS0004",
+      "class_name": "DS0001_Endodontic_Treatment",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 4,
+      "class_id": "CLS0005",
+      "class_name": "DS0001_Carious_Lesion",
+      "harmonised_target": "HC01_Caries",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 5,
+      "class_id": "CLS0006",
+      "class_name": "DS0001_Bone_Resorption",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 6,
+      "class_id": "CLS0007",
+      "class_name": "DS0001_Impacted_Tooth",
+      "harmonised_target": "HC03_Impacted",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 7,
+      "class_id": "CLS0008",
+      "class_name": "DS0001_Apical_Periodontitis",
+      "harmonised_target": "HC02_Periapical",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 8,
+      "class_id": "CLS0009",
+      "class_name": "DS0001_Root_Fragment",
+      "harmonised_target": "HC04_ResidualRoot",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 9,
+      "class_id": "CLS0010",
+      "class_name": "DS0001_Furcation_Lesion",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 10,
+      "class_id": "CLS0011",
+      "class_name": "DS0001_Apical_Surgery",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 11,
+      "class_id": "CLS0013",
+      "class_name": "DS0001_Orthodontic_Device",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "A",
+      "track": "TrackA",
+      "local_index": 12,
+      "class_id": "CLS0014",
+      "class_name": "DS0001_Surgical_Device",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "B",
+      "track": "TrackB",
+      "local_index": 0,
+      "class_id": "CLS0015",
+      "class_name": "DS0002_Impacted",
+      "harmonised_target": "HC03_Impacted",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "B",
+      "track": "TrackB",
+      "local_index": 1,
+      "class_id": "CLS0016",
+      "class_name": "DS0002_Caries",
+      "harmonised_target": "HC01_Caries",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "B",
+      "track": "TrackB",
+      "local_index": 2,
+      "class_id": "CLS0017",
+      "class_name": "DS0002_Periapical_Lesion",
+      "harmonised_target": "HC02_Periapical",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "B",
+      "track": "TrackB",
+      "local_index": 3,
+      "class_id": "CLS0018",
+      "class_name": "DS0002_Deep_Caries",
+      "harmonised_target": "HC01_Caries",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "C",
+      "track": "TrackC",
+      "local_index": 0,
+      "class_id": "CLS0019",
+      "class_name": "DS0003_Caries_Tooth",
+      "harmonised_target": "HC01_Caries",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "C",
+      "track": "TrackC",
+      "local_index": 1,
+      "class_id": "CLS0020",
+      "class_name": "DS0003_Infection_Tooth",
+      "harmonised_target": "HC02_Periapical",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "C",
+      "track": "TrackC",
+      "local_index": 2,
+      "class_id": "CLS0021",
+      "class_name": "DS0003_Impacted_Tooth",
+      "harmonised_target": "HC03_Impacted",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "C",
+      "track": "TrackC",
+      "local_index": 3,
+      "class_id": "CLS0022",
+      "class_name": "DS0003_Fractured_Tooth",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "C",
+      "track": "TrackC",
+      "local_index": 4,
+      "class_id": "CLS0023",
+      "class_name": "DS0003_BDC_BDR",
+      "harmonised_target": "HC04_ResidualRoot",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "C",
+      "track": "TrackC",
+      "local_index": 5,
+      "class_id": "CLS0024",
+      "class_name": "DS0003_Healthy_Tooth",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "D",
+      "track": "TrackD",
+      "local_index": 0,
+      "class_id": "CLS0025",
+      "class_name": "DS0004_PAI_3",
+      "harmonised_target": "HC02_Periapical",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "D",
+      "track": "TrackD",
+      "local_index": 1,
+      "class_id": "CLS0026",
+      "class_name": "DS0004_PAI_4",
+      "harmonised_target": "HC02_Periapical",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "D",
+      "track": "TrackD",
+      "local_index": 2,
+      "class_id": "CLS0027",
+      "class_name": "DS0004_PAI_5",
+      "harmonised_target": "HC02_Periapical",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "E",
+      "track": "TrackE",
+      "local_index": 0,
+      "class_id": "CLS0028",
+      "class_name": "DS0005_Filled_Tooth",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "E",
+      "track": "TrackE",
+      "local_index": 1,
+      "class_id": "CLS0029",
+      "class_name": "DS0005_Crowned_Tooth",
+      "harmonised_target": null,
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "E",
+      "track": "TrackE",
+      "local_index": 2,
+      "class_id": "CLS0030",
+      "class_name": "DS0005_Retained_Root",
+      "harmonised_target": "HC04_ResidualRoot",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "E",
+      "track": "TrackE",
+      "local_index": 3,
+      "class_id": "CLS0031",
+      "class_name": "DS0005_Cavitated_Tooth",
+      "harmonised_target": "HC01_Caries",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "E",
+      "track": "TrackE",
+      "local_index": 4,
+      "class_id": "CLS0032",
+      "class_name": "DS0005_Implant",
+      "harmonised_target": "HC05_Implant",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "E",
+      "track": "TrackE",
+      "local_index": 5,
+      "class_id": "CLS0033",
+      "class_name": "DS0005_Impacted_Tooth",
+      "harmonised_target": "HC03_Impacted",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "F",
+      "track": "TrackF",
+      "local_index": 0,
+      "class_id": "CLS0034",
+      "class_name": "DS0006_Proximal_Caries",
+      "harmonised_target": "HC01_Caries",
+      "status": "EXACT_MATCH"
+    },
+    {
+      "site": "F",
+      "track": "TrackF",
+      "local_index": 1,
+      "class_id": "CLS0035",
+      "class_name": "DS0006_Occlusal_Caries",
+      "harmonised_target": "HC01_Caries",
+      "status": "EXACT_MATCH"
+    }
+  ]
+}

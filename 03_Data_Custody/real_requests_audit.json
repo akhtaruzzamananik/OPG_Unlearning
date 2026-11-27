@@ -1,0 +1,110 @@
+[
+  {
+    "rid": "site-A",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 4112,
+    "gold_val": 877,
+    "forget": 994,
+    "retain": 4112,
+    "nonmember": 422,
+    "test_retain": 874,
+    "test_forget": 208
+  },
+  {
+    "rid": "site-B",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 4613,
+    "gold_val": 985,
+    "forget": 493,
+    "retain": 4613,
+    "nonmember": 212,
+    "test_retain": 976,
+    "test_forget": 106
+  },
+  {
+    "rid": "site-C",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 4943,
+    "gold_val": 1057,
+    "forget": 163,
+    "retain": 4943,
+    "nonmember": 67,
+    "test_retain": 1049,
+    "test_forget": 33
+  },
+  {
+    "rid": "site-D",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 2399,
+    "gold_val": 513,
+    "forget": 2707,
+    "retain": 2399,
+    "nonmember": 1156,
+    "test_retain": 504,
+    "test_forget": 578
+  },
+  {
+    "rid": "site-E",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 4478,
+    "gold_val": 957,
+    "forget": 628,
+    "retain": 4478,
+    "nonmember": 267,
+    "test_retain": 949,
+    "test_forget": 133
+  },
+  {
+    "rid": "site-F",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 4985,
+    "gold_val": 1066,
+    "forget": 121,
+    "retain": 4985,
+    "nonmember": 49,
+    "test_retain": 1058,
+    "test_forget": 24
+  },
+  {
+    "rid": "class-HC05_Implant",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 5106,
+    "gold_val": 1091,
+    "forget": 216,
+    "retain": 4890,
+    "nonmember": 47,
+    "test_retain": 1082,
+    "test_forget": 47
+  },
+  {
+    "rid": "class-HC01_Caries",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 5106,
+    "gold_val": 1091,
+    "forget": 1549,
+    "retain": 3557,
+    "nonmember": 327,
+    "test_retain": 1082,
+    "test_forget": 327
+  },
+  {
+    "rid": "sample-0.1-s0",
+    "full_train": 5106,
+    "full_val": 1091,
+    "gold_train": 4595,
+    "gold_val": 1091,
+    "forget": 511,
+    "retain": 4595,
+    "nonmember": 1082,
+    "test_retain": 1082,
+    "test_forget": 1082
+  }
+]

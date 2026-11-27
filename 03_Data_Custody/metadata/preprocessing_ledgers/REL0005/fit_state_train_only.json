@@ -1,0 +1,17 @@
+{
+  "release_id": "REL0005",
+  "dataset_id": "DS0005",
+  "split_id": "SPLIT0005",
+  "fit_partition": "train_only (MemberRole == active_canonical)",
+  "val_or_test_accessed_for_fit": false,
+  "train_canonical_image_count": 628,
+  "train_mean_intensity_0_1": 0.442335,
+  "train_std_intensity_0_1": 0.255479,
+  "train_p05_intensity_0_1": 0.348447,
+  "train_p95_intensity_0_1": 0.533876,
+  "guard_smoke_verification": {
+    "train_image_count": 4.0,
+    "mean_intensity_0_1": 0.41985,
+    "std_intensity_0_1": 0.247525
+  }
+}
