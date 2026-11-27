@@ -18,6 +18,6 @@ Every single line of code or configuration that differs from `odunlearn_original
   1. Calls `os.symlink(src, dst)` first (preserving `100%` identical symlink behavior on Linux / Kaggle containers);
   2. On `OSError` (Windows `WinError 1314`), falls back to same-volume NTFS hardlink `os.link(src, dst)` (`0` extra disk bytes);
   3. On cross-volume `OSError`, falls back to `shutil.copy2(src, dst)`.
-- **Scientific Impact Assessment:** **Strictly Non-Semantic (`0.0` algorithmic or numerical effect).** Image pixel bytes, `.txt` labels, `<stem>.mask.npy` tensors, random seeds, and Linux/Kaggle execution paths are `100%` bit-identical to the original snapshot.
+- **Scientific Impact Assessment:** **Strictly Non-Semantic (`0.0` algorithmic or numerical effect).** Image pixel bytes, `.txt` labels, in-memory `masking.REGISTRY` site-class masks, random seeds, and Linux/Kaggle execution paths are `100%` bit-identical to the original snapshot.
 - **Verification Evidence:** `E:\OPG_Unlearning\.venv\Scripts\pytest.exe -v E:\OPG_Unlearning\odunlearn\tests` -> **`12 passed in 16.61s`**; [`03_Data_Custody/real_requests_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/real_requests_audit.json) (`9/9` real requests verified).
 - **Supervisor Approval:** Non-semantic OS compatibility fix documented for `GATE0` review (`DEC-U04 = LOCKED`).

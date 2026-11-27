@@ -1,537 +1,530 @@
 # EAU RESEARCH OPERATING SYSTEM
 
-**Project Title:** Entanglement-Aware Unlearning for Dense Detectors (`EAU`) — Site, Class, and Sample Removal on Multi-Institutional Panoramic Dental Radiographs and Co-Occurring Natural-Scene Benchmarks
-**Document ID:** `DOC-EAU-ROS-001`
-**Version:** `1.0.1` (Q1 Journal Master Constitution — Protocol & Codebase Synchronized)
-**Status:** Authoritative Governance & Scientific Constitution (`Step 6` Verified Baseline)
-**Effective Date:** `2026-11-27`
-**Research Team:**
-- **Akhtaruzzaman Anik** (`232-15-252`) — Data Custody, Canonical Preprocessing, Base/Gold Detector Training, Kaggle Compute Coordination & Reproducibility Engineering Lead
-- **Mahajub Al Shabah** (`232-15-900`) — Systematic Unlearning Literature Review, Method/Baseline Execution (`EAU` + `GS-LoRA` + Ablations), Privacy/Durability Auditing & Non-Parametric Statistical Analysis Lead
-**Supervisors:**
-- **Ms Faiza Feroz** (Lecturer, Dept. of CSE, Daffodil International University — Principal Supervisor & Author of the Pre-Registered Protocol)
-- **Israt Jahan** (Senior Lecturer, Dept. of CSE, Daffodil International University — Co-Supervisor)
-**Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-**Workspace Root:** `E:\OPG_Unlearning\` (Strictly isolated from frozen Phase 1 repository `e:\Thesis Phase 1\`)
-**Authoritative Upstream Sources:**
-1. `00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf` (`2026-11-23`, 11 pages, `@Faiza Feroz`)
-2. `00_Protocol/odunlearn_original_snapshot.zip` & unpacked `odunlearn/` (`ultralytics==8.4.216`)
-3. Supervisor Directives (`Msg 1`: 12-week two-student division of labor & Rules of Conduct; `Msg 2`: Q1 journal extension roadmap — Weeks 8–10 generality & statistical rigor)
-4. Frozen Phase 1 Multi-Institutional Data Custody (`03_Data_Custody/classes.csv`, `SHA-256: c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`)
+## Cover page
+
+**Approved project title:** Entanglement-Aware Unlearning for Dense Detectors (`EAU`) — Multi-Institutional Site, Class, and Sample Removal on Panoramic Dental Radiographs and Co-Occurring Natural-Scene Benchmarks.
+
+| Field | Value |
+| :--- | :--- |
+| **Document** | [`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md) (`DOC-EAU-ROS-001`) |
+| **Type** | Project-specific Q1 scientific, mathematical, statistical, and pre-registration governance handbook |
+| **Version / date** | `v2.0.0` / `2026-11-27` |
+| **Status** | Stage `S01` (`STEP-U01`–`STEP-U06`) custody & code baseline verified; Stages `S02`–`S12` (`STEP-U07`–`STEP-U42`) NOT STARTED; all scientific gates `GATE0`–`GATE5` NOT ASSESSED |
+| **Institution** | Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh |
+| **Research leads** | **Akhtaruzzaman Anik** (ID `232-15-252` — Data Custody, Canonical Hygiene, Base/Gold Detector Training, Compute Orchestration & Reproducibility Engineering Lead); **Mahajub Al Shabah** (ID `232-15-900` — Systematic Unlearning Literature Review, `EAU` & `GS-LoRA` Execution, Privacy/Durability Auditing & Non-Parametric Statistical Analysis Lead) |
+| **Principal supervisor** | **Ms Faiza Feroz**, Lecturer, Dept. of CSE, DIU (Author of the 11-page Pre-Registered Protocol & Gate Sign-Off Authority) |
+| **Co-supervisor** | **Israt Jahan**, Senior Lecturer, Dept. of CSE, DIU |
+| **Primary scientific authority** | [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`2026-11-23`, 11 pages, `@Faiza Feroz`) + Supervisor Directives (`Msg 1` 12-week division of labor & Rules of Conduct; `Msg 2` Q1 journal generality & statistical extensions) |
+| **Reference codebase** | [`odunlearn/`](file:///E:/OPG_Unlearning/odunlearn) unpacked from untouched `00_Protocol/odunlearn_original_snapshot.zip` (`ultralytics==8.4.216`, PyTorch) |
+| **Inherited data custody** | Frozen Phase 1 multi-cohort custody ([`03_Data_Custody/classes.csv`](file:///E:/OPG_Unlearning/03_Data_Custody/classes.csv), `SHA-256: c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`; `SPLIT0001`–`SPLIT0006`; `7,457` canonical OPGs across `7,451` `GroupID`s) |
+| **Execution companion** | [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) (`DOC-EAU-PEB-001 v2.0.0` — `12` stages, `42` sequential 20-field steps) |
+| **Workspace isolation** | Active root `E:\OPG_Unlearning\` (`https://github.com/akhtaruzzamananik/OPG_Unlearning.git`); Phase 1 defense workspace `e:\Thesis Phase 1\` (`commit 2b97d59`) is 100% read-only and untouched |
+| **Intended output** | Reproducible empirical detector-unlearning framework, exact 3-seed gold-oracle benchmark across `6` international OPG cohorts + `YOLOv8s` + `PASCAL VOC` + `GS-LoRA`, and a Q1 journal submission package (*Medical Image Analysis*, *IEEE TMI*, or *Pattern Recognition*); pre-clinical methodological research, **not** a certified medical device or $(\epsilon, \delta)$-certified differential privacy system |
+
+The verified Step 1–5 data custody audits (`harmonise_audit.json`, `real_requests_audit.json`, `kaggle_bundle_manifest.json`) establish deterministic input readiness only. They do **not** establish that any base detector has been trained under `ultralytics==8.4.216`, that any hypothesis `H1`–`H5` is supported, or that any scientific gate `GATE0`–`GATE5` has passed.
 
 ---
 
-## Version History
+## Version history
 
-| Version | Date | Authors | Summary of Changes | Approved By |
-| :--- | :--- | :--- | :--- | :--- |
-| `1.0.0` | `2026-11-27` | A. Anik & M. A. Shabah (AI-assisted synthesis under Supervisor Protocol) | Initial full-scale Q1 Journal Research Operating System unifying Ms Faiza Feroz's 11-page pre-registered protocol, unpacked `odunlearn` codebase mechanics, verified Steps 1–5 real OPG custody ledger (`7,457` canonical OPGs, `34/34` class index audit, `9/9` real request denominators), and Weeks 8–12 Q1 journal generality/statistical extensions. | Pending Supervisor Gate 0 Review |
-| `1.0.1` | `2026-11-27` | A. Anik & M. A. Shabah | Deep line-by-line audit synchronization with `Research_Protocol_...pdf` & `odunlearn/` source: exact `H1`–`H5` rules (`stats.py:hypotheses`), in-memory `masking.REGISTRY`, exact `unlearn/methods.py` & `unlearn/projection.py` (`eigh`) equations, mandatory Protocol p. 1 seeds (`Lethe`, `UOD-Bench`, `DELETE`, `SCU`, `GS-LoRA` COCO detection), `134` rows/seed (`report/{results_flat.csv, endpoints.csv, hypotheses.json}`), Gate 1/2 contingencies (`proj_head: true`), and `1 site + 1 class` `LiRA`. | Pending Supervisor Gate 0 Review (Ms Faiza Feroz & Israt Jahan) |
-
----
-
-## Table of Contents
-
-1. [Project Constitution, Authority Hierarchy & Source-Grounded Facts Ledger](#1-project-constitution-authority-hierarchy--source-grounded-facts-ledger)
-   - 1.1 Purpose, Authority Hierarchy & Evidence Label Taxonomy
-   - 1.2 Source-Grounded Facts Ledger (`PF01`–`PF25`)
-   - 1.3 Research Questions (`RQ1`–`RQ5`) & Three-Pillar Q1 Reviewer Motivation
-   - 1.4 Five Mandatory Rules of Conduct (Non-Negotiable Pre-Registration Law)
-   - 1.5 Binding Scope Boundaries & Non-Clinical Exclusions
-   - 1.6 Complete Unresolved Decision Register (`DEC-U01`–`DEC-U16`)
-2. [Repository Architecture, Folder Contracts & Immutable Scientific Lineage](#2-repository-architecture-folder-contracts--immutable-scientific-lineage)
-   - 2.1 Canonical Directory Tree (`E:\OPG_Unlearning\`)
-   - 2.2 Fourteen-Directory Ownership & Custody Contract Matrix
-   - 2.3 Immutable End-to-End Scientific Lineage Chain
-   - 2.4 Dual-Workspace Isolation Law (Zero Contamination of Phase 1)
-3. [Systematic Detector & Medical Unlearning Literature Operating System (Weeks 1–2)](#3-systematic-detector--medical-unlearning-literature-operating-system-weeks-12)
-   - 3.1 PRISMA-2020 Search Scope, Databases & Exact Boolean Queries
-   - 3.2 Mandatory Seed Corpus (`16` Core Methodological Anchors)
-   - 3.3 Deduplication, Two-Stage Screening & Full-Text Extraction Protocol
-   - 3.4 Methodological Gap-Testing Matrix (`UGAP01`–`UGAP06`)
-   - 3.5 Novelty Claim Discipline & Forbidden Overclaims
-4. [Multi-Site Data Custody, Pooling, Partial-Label Masking & Verified Baseline Ledger](#4-multi-site-data-custody-pooling-partial-label-masking--verified-baseline-ledger)
-   - 4.1 Verified Six-Cohort Canonical OPG Pool (`7,457` Images, `7,451` `GroupID`s)
-   - 4.2 Verified `34/34` Local-to-Harmonised Class Mapping (`harmonise_opg.yaml` ↔ `classes.csv`)
-   - 4.3 Harmonised `HC01`–`HC05` Box Distribution & Taxonomic Heterogeneity Disclosure
-   - 4.4 Verified Real Unlearning Request Denominators (`9/9` Requests, Seed `0`)
-   - 4.5 Partial-Label Site-Masking Mathematics (`REGISTRY` & `_MaskedBCE` in `masking.py`)
-   - 4.6 Canonical Image Hygiene (`DS0003` EXIF/Watermark, `DS0006` Autocrop, `27` Reviewed Empties)
-   - 4.7 Dataset Change-Control & Off-Git Custody Verification
-5. [Mathematical Specification of `EAU`, Unlearning Requests, Fairness Invariants & Baselines](#5-mathematical-specification-of-eau-unlearning-requests-fairness-invariants--baselines)
-   - 5.1 Formal Taxonomy of Dense Detector Unlearning Requests & Gold Retrained Oracles
-   - 5.2 Complete Mathematical Formulation of Entanglement-Aware Unlearning (`EAU`)
-   - 5.3 The Five Smoke-Discovered Engineering Design Points (Mandatory Paper Table)
-   - 5.4 Equal-Budget Fairness Invariants Across All Unlearning Methods
-   - 5.5 Complete Specification of Shipped Baselines, Ablations & `GS-LoRA` Extension
-   - 5.6 Checkpoint Integrity, Deterministic Seeding & Interrupted-Run Recovery Policy
-6. [Evaluation, Pre-Registered Hypotheses (`H1`–`H5`), Privacy, Durability & Statistical OS](#6-evaluation-pre-registered-hypotheses-h1h5-privacy-durability--statistical-os)
-   - 6.1 Primary & Secondary Evaluation Metrics (`F, N, R, Fc, Fr, dA, A_goldcal, KL_forget, Speedup`)
-   - 6.2 Gold-Calibrated Membership Inference (`MIA`), Low-FPR Operating Points & Optional `LiRA`
-   - 6.3 Relearning Durability Protocol (`H4`) & Feature-Space Persistence Diagnostics
-   - 6.4 Mechanical Hypothesis Decision Table (`H1, H3a, H3, H2, H5, H4` in `stats.py`)
-   - 6.5 Patient/Group-Clustered Bootstrap (`B = 1,000`) & Paired Gold-Gap Inference
-   - 6.6 Multi-Dataset / Multi-Request Non-Parametric Omnibus Testing (`Friedman + Nemenyi CD`)
-   - 6.7 Qualitative Visual Audit & Entanglement Error Taxonomy
-7. [Generality Suite (`RQ5`), Reproducibility Levels (`R1`–`R4`) & Q1 Manuscript OS](#7-generality-suite-rq5-reproducibility-levels-r1r4--q1-manuscript-os)
-   - 7.1 Weeks 8–9 Generality Roadmap (`GS-LoRA`, `YOLOv8s`, PASCAL VOC Co-Occurrence, Shadow `LiRA`)
-   - 7.2 Q1 Target Journal Matrix & Scope Fit Analysis
-   - 7.3 Reproducibility Maturity Ladder (`R1`–`R4`) & Clean-Room Verification
-   - 7.4 Publication Figure (`FIG-U01`–`FIG-U08`) & Table (`TAB-U01`–`TAB-U07`) Specifications
-   - 7.5 CLAIM-2024, NeurIPS/CVPR Checklist, Authorship (`CRediT`) & `CC-BY-NC-SA` License Law
-8. [Compute Budget Governance, Three-Tier Storage & Daily Research Operations](#8-compute-budget-governance-three-tier-storage--daily-research-operations)
-   - 8.1 GPU-Hour Accounting Model (`1280px` vs `640px`, Dual-Account Coordination)
-   - 8.2 Kaggle 12-Hour Session Handoff, Bundle Mounting & `results.jsonl` Sync Protocol
-   - 8.3 Three-Tier Storage Architecture & Backup Cadence
-   - 8.4 Daily Start-of-Session, Mid-Session & End-of-Session Operational Checklists
-9. [Quality Gate Matrix (`GATE0`–`GATE5`), Risk Register & Failure Recovery Protocols](#9-quality-gate-matrix-gate0gate5-risk-register--failure-recovery-protocols)
-   - 9.1 Six-Gate Governance Matrix (`GATE0`–`GATE5`)
-   - 9.2 Fifteen-Item Technical & Scientific Risk Register (`RISK-U01`–`RISK-U15`)
-   - 9.3 Pre-Registered Gate Failure & Hypothesis Outcome Playbooks
-10. [Operational Template Library (`TU01`–`TU18`)](#10-operational-template-library-tu01tu18)
-11. [Appendices (`A`–`E`)](#appendix-a-canonical-identifier-catalog)
-    - Appendix A: Canonical Identifier Catalog
-    - Appendix B: Configuration & Artifact Versioning Policy
-    - Appendix C: Universal Definition of Done (`DoD`)
-    - Appendix D: Complete CSV Registry Schemas (`gates`, `decisions`, `risks`, `compute`, `papers`, `screening`)
-    - Appendix E: Glossary & Mathematical Notation Table
-
----
-
-## 1. Project Constitution, Authority Hierarchy & Source-Grounded Facts Ledger
-
-### 1.1 Purpose, Authority Hierarchy & Evidence Label Taxonomy
-
-This document (`EAU_RESEARCH_OPERATING_SYSTEM.md`) is the **supreme scientific, mathematical, and operational constitution** for the research project *"Entanglement-Aware Unlearning for Dense Detectors"* (`EAU`). Every script, configuration file, Kaggle notebook, statistical test, figure, table, and manuscript claim inside `E:\OPG_Unlearning\` must conform to the rules defined herein. Companion document [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) translates this constitution into `30` strictly ordered, 18-field operational execution steps (`STEP-U01` through `STEP-U30`).
-
-Whenever two sources appear to tension, conflict is resolved strictly by the following **Authority Hierarchy**:
-1. **Tier 1 — Pre-Registered Research Protocol & Supervisor Directives:** [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`2026-11-23`, authored by Ms Faiza Feroz) plus explicit written instructions from Ms Faiza Feroz (`Msg 1`, `Msg 2`). Any post-Gate-1 deviation from Tier 1 **must** be logged in [`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md) and co-signed by the supervisor before execution.
-2. **Tier 2 — Frozen Phase 1 Data Custody & Cryptographic Hashes:** [`03_Data_Custody/classes.csv`](file:///E:/OPG_Unlearning/03_Data_Custody/classes.csv) (`SHA-256: c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`), frozen patient/component-grouped splits `SPLIT0001`–`SPLIT0006`, and license obligations (`DS0002` `CC-BY-NC-SA-4.0`, `DS0004` `CC-BY-NC-4.0`).
-3. **Tier 3 — Verified Reference Codebase (`odunlearn`):** [`odunlearn/`](file:///E:/OPG_Unlearning/odunlearn) unpacked from [`00_Protocol/odunlearn_original_snapshot.zip`](file:///E:/OPG_Unlearning/00_Protocol/odunlearn_original_snapshot.zip), audited line-by-line and verified by `pytest` (`12/12` passing unit tests) and [`03_Data_Custody/harmonise_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/harmonise_audit.json).
-4. **Tier 4 — Q1 Journal Methodological Standards:** CLAIM-2024 medical imaging reporting guidelines, PRISMA-2020 systematic search standards, Demšar (2006) non-parametric multi-problem statistical comparison (`Friedman + Nemenyi`), and Carlini et al. (2022) low-FPR membership inference auditing.
-
-Every substantive statement in this Operating System carries an explicit epistemic status from the following **Evidence Label Taxonomy**:
-- `[PROTOCOL FACT]` — Explicitly stated in `Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf` or supervisor directives (`Msg 1` / `Msg 2`).
-- `[CODE FACT]` — Verified directly in `E:\OPG_Unlearning\odunlearn\` source lines.
-- `[VERIFIED CUSTODY FACT]` — Cryptographically or programmatically verified on real files during `Steps 1–5` (`harmonise_audit.json`, `real_requests_audit.json`, `kaggle_bundle_manifest.json`).
-- `[PLANNING RECOMMENDATION]` — Engineered methodological or operational safeguard designed to meet top-tier Q1 peer-review scrutiny without altering pre-registered hypotheses.
-- `[UNRESOLVED — HUMAN DECISION REQUIRED]` — Open choice logged in `01_Project_Management/decisions.csv` (`DEC-U01`–`DEC-U16`) requiring empirical smoke data or supervisor sign-off before its blocking gate.
-
----
-
-### 1.2 Source-Grounded Facts Ledger (`PF01`–`PF25`)
-
-| Fact ID | Evidence Label | Authoritative Statement | Exact Source Locator |
+| Version | Date | Change summary | Approval state |
 | :--- | :--- | :--- | :--- |
-| `PF01` | `[PROTOCOL FACT]` | Classification unlearning methods assume one label per image (`f(x) -> y`); dense object detectors emit hundreds/thousands of spatial anchor predictions per image where forget and retain supervision are **spatially entangled** inside the same radiograph and **statistically entangled** through multi-site BatchNorm moments. | Protocol PDF §1–§2, pp. 1–2 |
-| `PF02` | `[PROTOCOL FACT]` | Three distinct operational unlearning request families must be benchmarked against exact retrained-from-scratch **gold models**: (1) **Site unlearning** (`site-A`..`site-F`), (2) **Class unlearning** (`HC05_Implant`, `HC01_Caries`), and (3) **Sample unlearning** (`10%` stratified random subset `sample-0.1`). | Protocol PDF §2, p. 2; `study_opg.yaml:21-30` |
-| `PF03` | `[VERIFIED CUSTODY FACT]` | The canonical pooled multi-site OPG corpus contains **strictly `7,457` radiographs** across **`7,451` unique `GroupID`s** (`5,106` train, `1,091` val, `1,082` internal test, `178` external Site A holdout) with **`0` cross-split group leaks**, **`0` missing images**, and **`0` invalid bounding boxes**. | `03_Data_Custody/harmonise_audit.json:6-18` |
-| `PF04` | `[VERIFIED CUSTODY FACT]` | Frozen Phase 1 `classes.csv` (`SHA-256: c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`) matches `odunlearn/configs/harmonise_opg.yaml` (`SHA-256: 89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a`) across **`34/34` local YOLO class indices (`EXACT_MATCH`)**, mapping `41,103` source boxes to **`21,167` harmonised `HC01`–`HC05` boxes**. | `03_Data_Custody/harmonise_audit.json:3-12, 59-366` |
-| `PF05` | `[VERIFIED CUSTODY FACT]` | Harmonised box counts across the `7,457` canonical OPGs are: `HC02_Periapical = 7,890`, `HC01_Caries = 7,703`, `HC04_ResidualRoot = 2,302`, `HC03_Impacted = 2,266`, and `HC05_Implant = 1,006` (total `21,167`). | `03_Data_Custody/harmonise_audit.json:52-58` |
-| `PF06` | `[CODE FACT]` | Partial-label pooling is enforced in `odunlearn/odunlearn/masking.py` by replacing `v8DetectionLoss.bce` with `_MaskedBCE`, which multiplies per-anchor class BCE by a `(B, 1, nc)` binary site-annotation mask built dynamically in memory via `REGISTRY.mask_for(im_file, device)` from `site_of` + `site_classes` (`+ global_ignore`), so unannotated shared concepts incur **zero false-negative gradient** while CIoU + DFL losses remain active on annotated positives. | `odunlearn/odunlearn/masking.py:21-92` |
-| `PF07` | `[CODE FACT]` | Base `original` and `gold` models use `yolo11s.pt` (`epochs=100`, `patience=20`, `imgsz=1280`, `batch=8`, `workers=4`, `optimizer='auto'`, `cos_lr=False`), and `train.py:36` currently hardcodes `amp=False` (FP32) without overriding Ultralytics default `fliplr=0.5`. | `odunlearn/configs/study_opg.yaml:6-20`; `odunlearn/odunlearn/train.py:24-50` |
-| `PF08` | `[CODE FACT]` | For **class unlearning**, `class_gold_mode: negative` retains all `5,106` training images (including the `216` Implant or `1,549` Caries images) in the gold training set after stripping only the target-class boxes (`write_class_removed_labels`), proving true **sub-image spatial surgery** rather than whole-image deletion (alternative `ignore` mode masks the class globally via `global_ignore`). | `odunlearn/odunlearn/runner.py:96-105`; `study_opg.yaml:10` |
-| `PF09` | `[CODE FACT]` | Every iterative unlearning method runs under an **identical optimization step budget**: `epochs = 5` passes over the forget loader (`steps = 5 * ceil(|D_f| / 8)`), `batch = 8`, `AdamW(lr=1e-4, weight_decay=0.0)`, gradient norm clip `10.0`, and frozen BatchNorm running statistics (`set_bn_eval`) during gradient steps. | `odunlearn/odunlearn/unlearn/methods.py:107-133, 159-184` |
-| `PF10` | `[PROTOCOL FACT]` | `EAU` combines four coordinated components addressing three detector entanglement modes: **(C1) Spatially decoupled voting-anchor targets** (`H2`, object entanglement on class requests), **(C2) Style-marginalised teacher `StyleBank`** (`H3a`/`H3`, site & sample requests), **(C3) Channel-space retain-subspace gradient projection `RetainProjector` (`eigh` covariance GPM)** (parameter entanglement), and **(C4) Pre-unlearning retain BN re-estimation (`bn_recalibrate`)**. | Protocol PDF pp. 5–6; `unlearn/methods.py:249-364`; `unlearn/projection.py:15-73` |
-| `PF11` | `[PROTOCOL FACT]` | Five smoke-discovered engineering design points are essential to make detector unlearning work and **must appear as a dedicated Design-Point Table in the manuscript**: (1) Region-balanced separate forget normalization (`forget_weight = 4.0`; toy Implant AP stayed `0.98` without it), (2) Logit-space `SmoothL1` matching (`logit_weight = 1.0`) to background mean logit for rank-based AP parity, (3) Voting anchor mask (`center in box OR teacher decoded box IoU >= 0.30`; caught `14` high-scoring anchors outside small boxes), (4) **Pre-unlearning** cumulative-average retain BN recalibration (post-hoc BN recalibration undid forgetting `0.0004 -> 0.025`), and (5) Per-image **median** forget-channel distillation on retain images for partial-label class unlearning. | Protocol PDF pp. 5, 9–10; `unlearn/methods.py:249-358`; `heads.py:111-126` |
-| `PF12` | `[PROTOCOL FACT]` | Six pre-registered hypothesis checks (`H1` site task-metric measurability vs Lethe regime, `H2` spatial decoupling on class requests, `H3a` zero-training style probe on `>= 4/6` sites, `H3` site gold-closeness on `>= 4/6` sites, `H4` 3-epoch relearn recovery within `0.05` of gold, and `H5` sample-level `eau` vs `finetune` non-inferiority negative control) are evaluated **mechanically** by `odunlearn/odunlearn/stats.py:hypotheses()` (`Rule 4`). | Protocol PDF p. 2; `odunlearn/odunlearn/stats.py:91-157` |
-| `PF13` | `[PROTOCOL FACT]` | On synthetic toy smoke tests, two early scientific warnings surfaced: **(a) `H3a` style transform overshot** (`gap = -0.15` vs `+0.06` clean original), requiring calibration of `StyleBank` strictly on **Site A `val` (`214` OPGs) ONLY** before Gate 1 (`Rule 2`); and **(b) `H4` rapid 1-epoch relearning** (`0.99` AP vs `0.74` gold) because `proj_from=11, include_head=False` (`proj_head: false`) leaves head/feature representations recoverable—if confirmed on real OPGs, Protocol p. 10 prescribes testing `proj_head: true` (`methods.py:320`) or a feature-level forget term before claiming durability. | Protocol PDF p. 10 |
-| `PF14` | `[PROTOCOL FACT]` | Five Mandatory Rules of Conduct govern the entire project: **(Rule 1)** Do not edit `configs/study_opg.yaml` after Gate 1 except to add seeds (any other change logged as a deviation); **(Rule 2)** Never peek at test-split numbers while tuning—calibrate on Site A `val` only, then freeze; **(Rule 3)** Archive every run's `results.jsonl`, configs, and Git commit hash in the off-Git research store alongside tracked summaries; **(Rule 4)** Report negative results verbatim and run `stats.py` unmodified; **(Rule 5)** Make no `"first"` novelty claim until the Weeks 1–2 systematic search is written up. | Protocol PDF p. 11 & Supervisor Directive `Msg 1` |
-| `PF15` | `[PROTOCOL FACT]` | Full 3-seed study requires **`30` base trainings per architecture** (`3 seeds x [1 original + 6 site golds + 2 class golds + 1 sample gold]`), while `runner.py` executes `134` `(request, method)` rows per seed (`402` rows across `3` seeds) in `~2–4 GPU hrs` per seed. | Protocol PDF pp. 8–9; `odunlearn/odunlearn/runner.py:134-207` |
-| `PF16` | `[VERIFIED CUSTODY FACT]` | Real OPG request denominators (`03_Data_Custody/real_requests_audit.json`) span `22x` in site forget-set size (`site-F = 121` up to `site-D = 2,707`) and `7.2x` in class forget-set prevalence (`HC05_Implant = 216` images vs `HC01_Caries = 1,549` images, where `69.8%` of Caries training images co-host retained objects!). | `03_Data_Custody/real_requests_audit.json:1-110` |
-| `PF17` | `[PROTOCOL FACT]` | To elevate the manuscript to a **top-tier Q1 journal** (*Medical Image Analysis*, *IEEE TMI*, *Pattern Recognition*, *IEEE JBHI*), Weeks 8–10 extend the OPG study with: **(1)** `GS-LoRA` (CVPR 2024, which already defines COCO detection class forgetting) adapter baseline, **(2)** second detector architecture (`yolov8s.pt`), **(3)** non-dental co-occurring natural-scene benchmark (`PASCAL VOC 2007+2012`), **(4)** optional `8–16` shadow-model `LiRA` check on **one site and one class request** (`Protocol p. 7`), and **(5)** `Friedman + Nemenyi` post-hoc ranking across requests (`Protocol p. 7` & `Msg 2`). | Protocol PDF pp. 1, 6–7, 10–11 & Supervisor Directive `Msg 2` |
-| `PF18` | `[CODE FACT]` | Prediction evaluation (`evaluate.py`) runs at `conf = 0.001`, `NMS IoU = 0.70`, `max_det = 300`, greedy per-class matching across `IoU = 0.50:0.95` (`AP@50` & `mAP@50:95`), and **filters predictions on each image to the concepts annotated by that image's site** (`site_classes[site]`) so unannotated shared classes on partial-label sites are never miscounted as false positives. | `odunlearn/odunlearn/evaluate.py:21-106` |
-| `PF19` | `[CODE FACT]` | Privacy auditing (`mia.py` + `evaluate.py`) computes per-image masked detection loss (`box + cls + dfl`) in `eval()` mode without augmentation and evaluates both **uncalibrated** (`score = -loss_model`) and **gold-calibrated** (`score = loss_gold - loss_model`) attacks via ROC `AUC`, `tpr@1%`, and `tpr@5%`, plus per-anchor Bernoulli output KL divergence `KL(p_gold || p_model)` over `div_batches = 50` batches (`evaluate.py:148-161`). | `odunlearn/odunlearn/mia.py:18-34`; `evaluate.py:77-80, 148-161` |
-| `PF20` | `[VERIFIED CUSTODY FACT]` | Portable Kaggle upload bundle `data/odunlearn_opg_canonical_7457.zip` (`6,457,111,149` bytes = `6.014 GB`, `SHA-256: caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194`) packages all `7,457` canonical preprocessed images, `7,457` source track `.txt` label files, and portable root `opg_manifest.csv` into a single immutable archive, eliminating `60,000`-file Kaggle Dataset upload throttling. | `03_Data_Custody/kaggle_bundle_manifest.json:1-10` |
-| `PF21` | `[VERIFIED CUSTODY FACT]` | Canonical image export (`scripts_opg/export_canonical_opg.py`) strictly replicated Phase 1 hygiene: `DS0003` (`230` OPGs) EXIF-stripped + box-safe corner watermark masked; `DS0006` (`170` OPGs) `66.2%` black letterbox border autocropped with tight bounding-box rescaling; `1` RGBA file (`DS0003` `v60.png`) converted to 3-channel RGB; `27` `reviewed_empty` OPGs preserved in Site B (`DS0002`). | `03_Data_Custody/export_summary.json` |
-| `PF22` | `[CODE FACT]` | On Windows without Administrator Developer Mode, `os.symlink` in `odunlearn/data.py` raises `WinError 1314`. A non-semantic OS fallback `_link_file(src, dst)` (`os.symlink` -> `os.link` NTFS hardlink -> `shutil.copy2`) was applied in Step 4, yielding **`12 passed in 16.61s`** under `pytest -v tests` and logged formally as `DEV-0001` in `00_Protocol/deviation_log.md`. | `odunlearn/odunlearn/data.py`; `00_Protocol/deviation_log.md` |
-| `PF23` | `[VERIFIED CUSTODY FACT]` | License constraints inherited from Phase 1 remain legally binding: `DS0002` (Site B, DENTEX) is `CC-BY-NC-SA-4.0` and `DS0004` (Site D, Hanoi PAI) is `CC-BY-NC-4.0`. Consequently, **no raw images, cropped patches, or qualitative figure panels in a commercial-publisher manuscript (e.g., Elsevier/IEEE) may display `DS0002` or `DS0004` pixels unless license-compatible**; qualitative patient overlays must draw exclusively from `CC-BY-4.0` cohorts (`DS0001` Site A, `DS0003` Site C, `DS0005` Site E, `DS0006` Site F), and trained weights must carry strict `Non-Commercial Research Only` licensing. | `03_Data_Custody/metadata/datasets.csv`; `03_Data_Custody/metadata/licenses/` |
-| `PF24` | `[PROTOCOL FACT]` | Phase 1 empirical pathology baselines directly motivate site & class unlearning: pooled `HC01_Caries` suffers severe taxonomic heterogeneity (`DS0001`/`DS0006` focal radiolucency boxes vs `DS0002`/`DS0003`/`DS0005` whole-crown/tooth boxes), and pediatric `Site F` (`DS0006`) exhibited `5.37%` (`0.0537`) `mAP@0.5` in Phase 1 single-dataset evaluation—making **corrective hospital/cohort unlearning (`site-F`, `site-B`)** an authentic clinical ML lifecycle operation rather than a contrived benchmark. | `02_Literature/opg_background_phase1/Phase1_Final_Report.md` |
-| `PF25` | `[VERIFIED CUSTODY FACT]` | Git custody verification (`scripts_opg/check_git_custody.py`) enforces `tracked_forbidden_count == 0` across `.gitignore` rules blocking all `.jpg/.png/.tif`, `.pt/.pth/.onnx`, `.pkl`, `.zip`, `data/canonical_opg/`, `odunlearn/data/pooled/`, and `runs/` checkpoints while keeping code, configs, JSON/CSV audits, vector figures, and manuscript sources version-controlled. | `.gitignore`; `scripts_opg/check_git_custody.py` |
+| `v1.0.0` | `2026-11-27` | Initial Q1 Research Operating System unifying Ms Faiza Feroz's protocol, `odunlearn` architecture, verified `7,457`-OPG custody, and Weeks 8–12 generality extensions | Proposed baseline; `GATE0`–`GATE5` `NOT ASSESSED` |
+| `v1.0.1` | `2026-11-27` | Line-by-line synchronization with Protocol PDF & `odunlearn/` source: exact `H1`–`H5` rules (`stats.py:hypotheses`), in-memory `masking.REGISTRY`, `eigh` covariance projection, `16` mandatory seeds (`Lethe`, `UOD-Bench`, `DELETE`, `SCU`, `GS-LoRA` COCO detection), `134` rows/seed (`402` 3-seed rows), off-Git `runs/` store, and `1 site + 1 class` `LiRA` | Technical audit alignment; `GATE0`–`GATE5` `NOT ASSESSED` |
+| `v2.0.0` | `2026-11-27` | Full 14-chapter + 6-appendix Q1 handbook expansion modeled on Phase 1 gold-standard depth: added Cover Page, Executive Summary, dedicated Base/Gold Detector Training OS (§5), equation-level baseline/ablation & `GS-LoRA` derivations (§6.5–§6.6), panel-level `FIG-U01`–`U08` & column-level `TAB-U01`–`U07` specs (§10), AI/Human task contracts (§12), full copy-ready skeletons for `TU01`–`TU20` (§14.5), aligned `12`-stage / `42`-step architecture (`Appendix C`), and page-by-page source coverage & self-review (`Appendix F`) | Authoritative `v2.0.0` planning baseline; awaiting human/supervisor `GATE0` review |
+
+Record all subsequent revisions with author, date, reason, affected `DEC-Uxx` decisions, affected `STEP-Uxx` steps, and supervisor approval evidence. Post-Gate-1 changes to pre-registered rules or `odunlearn/configs/study_opg.yaml` require a formal `DEV-xxxx` record in [`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md) co-signed by Ms Faiza Feroz.
 
 ---
 
-### 1.3 Research Questions (`RQ1`–`RQ5`) & Three-Pillar Q1 Reviewer Motivation
+## Table of contents
 
-#### Primary & Extended Research Questions (`Protocol PDF p. 1` + Q1 Extensions)
-- **`RQ1` (Site-Level Forgetting Visibility vs `Lethe` Regime — `H1` & `H3`):** Is hospital/site-level forgetting visible directly in dense detection task metrics (`|F_orig - F_gold| > max(2 * sd_gold, 0.02)` on `>= 4/6` OPG cohorts, `H1`), or only in membership inference signals (`Lethe` regime, `arXiv:2608.01094`)? And across site requests, does `EAU` achieve the closest composite distance to gold (`mean(|dF|, |dN|, |dA|)` with `|dR| <= 0.03`, `H3`) at `10x`–`30x` lower wall-clock compute cost than retraining?
-- **`RQ2` (Spatially Decoupled Class Removal Under Object Co-Occurrence — `H2` & Superficial `Suppress` Control):** When forgotten and retained pathological structures sit side-by-side in the **same radiograph** (e.g., `69.8%` of `HC01_Caries` training OPGs co-host retained `Periapical`, `Impacted`, `ResidualRoot`, or `Implant` objects), does voting-anchor spatially decoupled distillation remove the forgotten class (`|dFc| <= 0.05`) while achieving the smallest retained-object co-occurrence gap (`|dFr|`) among all baselines (`grad_ascent`, `random_relabel`, `salun`, `scrub`, `eau@no_decouple`), and expose superficial bias surgery (`suppress`) via MIA / KL / relearning?
-- **`RQ3` (Style-Marginalised Teacher & Pre-Unlearning BN Alignment — `H3a` & `H3`):** Does a `StyleBank`-marginalised teacher approximate never-seen-site behaviour on forgotten-site radiographs with **zero training** (`probe_style` closer to gold than clean `original` on `>= 4/6` sites, `H3a`), and how do photometric marginalisation (`eau` vs `eau@target_clean`) and pre-unlearning retain BatchNorm recalibration (`bn_recal` vs `eau@no_bnrecal`) interact to erase scanner/domain shortcuts?
-- **`RQ4` (Relearning Durability Relative to Gold & Sample Non-Inferiority — `H4` & `H5`):** Under `3` epochs of benign/adversarial fine-tuning on forgotten data (`lr = 1e-4`), does `EAU` recover within `0.05` `mAP50` of the relearned gold model (`d_relearn <= 0.05`, `H4`), how does head/neck projection (`proj_head: false` vs `proj_head: true`) govern feature persistence, and on unstructured `10%` sample requests (`H5` negative control) does `EAU` remain non-inferior to standard `finetune` (`<= 0.03` on `|dF|, |dR|, |dA|`)?
-- **`RQ5` (Cross-Architecture, `GS-LoRA` & Non-Dental Natural-Scene Generality — Weeks 8–9 Q1 Extension):** Do `EAU`'s entanglement mechanisms hold unchanged on (a) a second detector architecture (`YOLOv8s` alongside `YOLO11s`), (b) CVPR-2024 detector/vision adapter unlearning (`GS-LoRA`), and (c) a non-dental co-occurring natural-scene benchmark (`PASCAL VOC 2007+2012`)?
-
-#### Three-Pillar Motivation Against Reviewer Skepticism (*"Why Not Just Retrain or Delete Labels?"*)
-Q1 medical imaging reviewers routinely challenge machine unlearning papers on practical clinical necessity. Every introduction, rebuttal, and discussion section in this project must anchor motivation in **three concrete, empirically verified pillars** drawn directly from our 6-cohort OPG ecosystem:
-1. **Regulatory & License Revocation (`GDPR Art. 17` / Hospital Data-Use Withdrawal):** In multi-hospital consortia, an entire contributing clinic may revoke data-sharing consent or impose incompatible downstream licensing (exemplified in our own corpus by `Site B / DS0002`'s `CC-BY-NC-SA-4.0` share-alike restriction and `Site D / DS0004`'s `CC-BY-NC` clause). Once pooled weights are trained, raw hospital data may no longer be legally accessible or computationally affordable to retrain `N` downstream models from scratch every time a data-sharing agreement changes.
-2. **Taxonomy Evolution & Sub-Image Concept Deprecation (`Class Unlearning`):** Clinical deployment pipelines frequently deprecate noisy or non-diagnostic classes (e.g., removing prosthetic/implant hardware `HC05_Implant` from a pathology-only triage model, or excising `HC01_Caries` due to focal-vs-whole-tooth annotation incompatibility across hospitals) **without discarding the valuable co-occurring periapical or impacted-tooth supervision on those exact same `1,549` radiographs**.
-3. **Corrective Cohort Unlearning (`Poisoned / Out-of-Distribution Site Removal`):** In Phase 1, pediatric cohort `Site F` (`DS0006`) achieved `5.37%` `mAP@0.5` and introduced extreme `66.2%` black-border framing artifacts, while `Site C` (`DS0003`) carried selective healthy-tooth labels. Rapidly excising a miscalibrated or corrupted hospital cohort (`site-F`, `site-C`) from a deployed pooled detector—without spending `100` full-pool training epochs—is a practical MLOps maintenance requirement.
-
----
-
-### 1.4 Five Mandatory Rules of Conduct (Non-Negotiable Pre-Registration Law)
-
-Per Supervisor Directive `Msg 1` and Protocol §8 (`PF14`), all contributors and AI agents executing tasks in `E:\OPG_Unlearning\` are bound by five unbreakable rules:
-
-> **RULE 1 — Pre-Execution Configuration Freeze (`study_opg.yaml` Lock):**
-> Do **not** edit `odunlearn/configs/study_opg.yaml` after **Gate 1 (`STEP-U14`)** except if ever adding seeds (`seeds: [0, 1, 2]` is already pre-configured). At Gate 1, `study_opg.yaml` is cryptographically hashed (`SHA-256`) in `00_Protocol/gate1_config_freeze.json`. No hyperparameter (`lambda_f`, `lambda_kd`, `lambda_task`, `forget_weight`, `vote_iou`, `proj_from`, `proj_energy`, `epochs`, `lr`) may be tuned on test-split outcomes after Gate 1. Any essential bugfix or additive diagnostic config must run in a separate `.yaml` alongside the frozen `eau` row and be logged in `00_Protocol/deviation_log.md`.
-
-> **RULE 2 — Strict Validation-Only Calibration of `StyleBank` (`Site A val` Lock):**
-> Never look at test-split numbers while tuning `EAU` hyperparameters. Calibration of the `unlearn.style` perturbation ranges (`gamma`, `blur`, `noise`, `contrast`) to prevent the toy-smoke `H3a` overshoot (`-0.15`) is permitted **once**, strictly on **Site A `val` (`214` radiographs)** against `seed 0` `original` and `site-A gold` checkpoints (`STEP-U12`), **never** touching `test` (`1,082` OPGs), `external` (`178` OPGs), or Sites `B`–`F` validation splits.
-
-> **RULE 3 — Immutable Run Custody & Zero Cherry-Picking (Negative-Result Honesty):**
-> Every run's `results.jsonl`, `.yaml` config hash, and Git commit hash must be archived cleanly in both tracked summaries and the off-Git research store (`compute_ledger.csv` + Tier-3 vault). Pre-registered hypotheses `H1`–`H5` are **scientific tests, not marketing targets**: if `H1` places site metrics in the `Lethe` regime, if `H3a` fails on real scanners, or if `H4` confirms rapid `1`-epoch relearning recovery, that negative/nuanced result **must be reported verbatim**.
-
-> **RULE 4 — Unmodified Mechanical Execution of `stats.py`:**
-> Pass/fail (`"supported"` vs `"not supported"`) decisions for `H1`, `H3a`, `H3`, `H2`, `H5`, and `H4` must be generated mechanically by **unmodified** `odunlearn/odunlearn/stats.py:report()` (`util_tol = 0.03`, `class_tol = 0.05`, `relearn_tol = 0.05`), emitting `report/{results_flat.csv, endpoints.csv, hypotheses.json}`. Additional Q1 analyses (`GroupID` `paired_gap_ci`, `Friedman + Nemenyi` in `scripts_opg/run_friedman_nemenyi.py`) **supplement** `stats.py` and never overwrite `hypotheses.json`.
-
-> **RULE 5 — Systematic Literature Completeness Before Any `"First"` Claim or Gate 1 Freeze:**
-> No novelty claim (`"first"`) may be written until the Weeks 1–2 systematic search (`STEP-U07`–`STEP-U08`)—explicitly covering `GS-LoRA` (CVPR 2024 COCO detection), `UOD-Bench` (CVPR 2026), `DELETE` (CVPR 2025), `SCU` (AAAI 2026), and `Lethe` (`arXiv:2608.01094`)—is completed and written up prior to Gate 1 (`STEP-U14`).
+1. [Executive summary](#executive-summary)
+2. [1. Project constitution, pre-registration law, and source authority](#os-01)
+3. [2. Repository architecture, folder contracts, and scientific lineage](#os-02)
+4. [3. Systematic detector and medical unlearning literature workflow](#os-03)
+5. [4. Multi-site data custody, canonical hygiene, partial-label masking, and split OS](#os-04)
+6. [5. Base and gold detector training operating system](#os-05)
+7. [6. Mathematical specification of EAU, design points, baselines, and GS-LoRA](#os-06)
+8. [7. Evaluation, privacy auditing, relearning durability, and statistical OS](#os-07)
+9. [8. Cross-architecture and natural-scene generality operating system](#os-08)
+10. [9. Qualitative error taxonomy, reproducibility ladder, and verification](#os-09)
+11. [10. Q1 manuscript, figure/table engineering, and submission operating system](#os-10)
+12. [11. Version control, off-Git research store, licensing, and backup OS](#os-11)
+13. [12. Roles, human decisions, supervisor governance, and AI task contracts](#os-12)
+14. [13. Daily research operations, dual-Kaggle cadence, and compute accounting](#os-13)
+15. [14. Quality gates, risk register, playbooks, and copy-ready template library](#os-14)
+16. [Appendix A. Canonical identifiers, versioning, and universal Definition of Done](#appendix-a)
+17. [Appendix B. Registry and JSONL catalog, schemas, and traceability rules](#appendix-b)
+18. [Appendix C. Canonical 12-stage, 42-step map and dependency chain](#appendix-c)
+19. [Appendix D. Technical, clinical, and unlearning glossary](#appendix-d)
+20. [Appendix E. Acronyms and mathematical notation reference](#appendix-e)
+21. [Appendix F. Upstream source coverage ledger and planning self-review](#appendix-f)
 
 ---
 
-### 1.5 Binding Scope Boundaries & Non-Clinical Exclusions
+<a id="executive-summary"></a>
+## Executive summary
 
-1. **Research Software, Not a Regulated Medical Device:** All models, unlearning algorithms, and privacy audits developed in this project are **pre-clinical methodological research artifacts**. No model checkpoint (`original`, `gold`, or `unlearned`) is cleared for clinical dental diagnosis, treatment planning, or patient care.
-2. **Privacy Audit Scope vs Legal Anonymisation Certification:** Passing `|AUC_goldcal - 0.5| <= 0.05` and low-FPR `TPR@1%FPR` parity demonstrates **empirical indistinguishability from retraining under black-box/loss-based membership inference**, not an information-theoretic $(\epsilon, \delta)$-certified differential privacy guarantee. Manuscripts must state this distinction explicitly (`§3.5` Novelty & Claim Discipline).
-3. **Complete Isolation from Frozen Phase 1 Repository:** Workspace `e:\Thesis Phase 1\` (`https://github.com/akhtaruzzamananik/Thesis-for-Defense`, `commit 2b97d59`) is 100% completed, cleaned for supervisor defense review, and **read-only forever**. All Phase 2/Q1 unlearning code, data manifests, runs, and manuscripts reside exclusively in `E:\OPG_Unlearning\`.
-4. **Strict Off-Git Custody of Raw Pixels, Checkpoints & Prediction Pickles:** Neither `E:\OPG_Unlearning\` nor any future GitHub remote may ever track `.jpg/.png`, `.pt`, `.pkl`, or `.zip` files (`PF25`).
+This handbook governs the end-to-end design, execution, auditing, statistical evaluation, and Q1 journal reporting of **Entanglement-Aware Unlearning for Dense Detectors (`EAU`)**. Whereas machine unlearning for image classification assumes a single global label per image ($f(x) \to y$), one-stage dense object detectors (`YOLO11s`, `YOLOv8s`) emit tens of thousands of spatial anchor predictions per radiograph across shared feature-pyramid necks and multi-site BatchNorm layers. On panoramic dental radiographs (`OPG`), a single image routinely contains **forgotten targets side-by-side with retained clinical structures** (spatial object entanglement), pooled multi-hospital cohorts carry **partial concept annotations** alongside distinct radiographic contrast/noise profiles (scanner and BatchNorm entanglement), and neck/head convolutions share **coupled feature subspaces** (parameter entanglement). Furthermore, after hospital site removal, a retrained-from-scratch gold detector *still* detects transferable anatomy (such as metallic dental implants or carious lesions) on the forgotten hospital's radiographs; therefore, **every unlearning claim in this project is judged strictly as signed/absolute distance to a same-seed gold retrained oracle, never as "lower mAP is better."**
 
----
+The empirical backbone reuses the `6` public international OPG cohorts curated in the team's completed B.Sc. thesis (`7,457` canonical preprocessed radiographs across `7,451` patient/duplicate `GroupID`s in Romania, Türkiye, Bangladesh, Vietnam, UAE, and Iran; `0` new manual annotations required), harmonized onto `5` shared clinical concepts (`HC01_Caries`, `HC02_Periapical`, `HC03_Impacted`, `HC04_ResidualRoot`, `HC05_Implant`) under dynamic partial-label loss masking (`_MaskedBCE`). Across `3` independent random seeds (`30` exact `100`-epoch base/gold detector trainings on `YOLO11s`), `9` operational requests per seed (`6` site removals, `2` contrasting class removals, and `1` stratified `10%` patient/group sample removal) benchmark `EAU` against `8` shipped baselines (`original`, `probe_style`, `finetune`, `grad_ascent`, `random_relabel`, `salun`, `scrub`, `bn_recal`, `suppress`), `5` controlled component ablations (`eau@no_decouple`, `eau@target_clean`, `eau@target_background`, `eau@no_proj`, `eau@no_bnrecal`), and an adapted CVPR-2024 detector unlearning baseline (**`GS-LoRA`**). Weeks 8–9 extend generality to a second detector architecture (**`YOLOv8s`**), a non-dental RGB co-occurrence benchmark (**`PASCAL VOC 2007+2012`**), and an optional `8–16` shadow-detector **`LiRA`** privacy check on `1` site and `1` class request.
 
-### 1.6 Complete Unresolved Decision Register (`DEC-U01`–`DEC-U16`)
+Pre-registration discipline is enforced mechanically: `StyleBank` strength is calibrated once on **Site A validation (`214` OPGs) only** (`Rule 2`); zero-training `H3a` (`probe_style` on `6` sites) acts as the **Gate 1 Go/Kill/Reframe checkpoint** before freezing `study_opg.yaml` (`Rule 1`); `odunlearn/odunlearn/stats.py` evaluates `H1, H3a, H3, H2, H5, H4` **unmodified** (`Rule 4`); and negative or fragile outcomes (such as operating in the `Lethe` regime on `H1` or rapid `1`-epoch feature recovery on `H4`) are reported verbatim as primary scientific findings rather than hidden (`Rule 4`).
 
-Every open engineering, compute, or framing choice is tracked in [`01_Project_Management/decisions.csv`](file:///E:/OPG_Unlearning/01_Project_Management/decisions.csv). No step gated by an `OPEN` decision may execute until that decision is empirically resolved and marked `LOCKED`.
-
-| Decision ID | Title & Technical Question | Candidate Options & Tradeoffs | Recommended Default | Owner | Blocking Gate / Step | Current Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `DEC-U01` | **Training Resolution Policy across Seeds (`1280px` vs `640px`)** | **Opt A:** `imgsz=1280` for all `3` seeds (`~60–90` T4 GPU hrs; preserves Phase 1 `RQ2` small-lesion caries/periapical fidelity). **Opt B:** `imgsz=1280` on Seed 0 + `imgsz=640` on Seeds 1–2 (breaks cross-seed averaging!). **Opt C:** `imgsz=640` on all `3` seeds (`~20–30` GPU hrs, loses caries recall). | **Opt A (`1280px` across all 3 seeds)** using coordinated dual-student Kaggle quotas (`60 GPU hrs/week`), verified by `STEP-U09` epoch-time benchmark. | Anik + Ms Faiza Feroz | `GATE0` (`STEP-U10`) | `OPEN` |
-| `DEC-U02` | **Base Training Precision (`amp=False` FP32 vs `amp=True` Mixed Precision in `train.py:36`)** | **Opt A:** Keep `amp=False` exactly as shipped in `train.py:36` (maximally faithful to snapshot, ~1.8x slower & higher VRAM at `1280px`, `batch=8` on `16 GB` T4). **Opt B:** Enable `amp=True` if FP32 OOMs or exceeds `3.0 hrs/model` on T4, applied identically to `original` and all `gold` runs. | Benchmark both in `STEP-U09` (`2`-epoch T4 smoke); keep `amp=False` if VRAM `< 14.5 GB` and `100`-ep run `<= 2.2 hrs`, else lock `amp=True` uniformly before `STEP-U11` and log `DEV-0002`. | Anik | `GATE0` (`STEP-U10`) | `OPEN` |
-| `DEC-U03` | **Horizontal Flip (`fliplr`) Policy in Pooled Base Training & Unlearning** | **Opt A:** Retain Ultralytics default `fliplr=0.5` in `train.py` and `0.5` random flip in `methods.py:113` / `relearn.py:29` (matches `HC01`–`HC05` non-FDI pathology labels, which are left-right symmetric unlike FDI tooth numbering!). **Opt B:** Set `fliplr=0.0` everywhere. | **Opt A (`fliplr=0.5` retained)**: because `HC01`–`HC05` have no quadrant/FDI side labels, horizontal flip does **not** corrupt ground truth and matches `methods.py`. Document rationale explicitly! | Anik & Shabah | `GATE0` (`STEP-U10`) | `OPEN` |
-| `DEC-U04` | **Windows Symlink Privilege Handling in `odunlearn/data.py`** | **Opt A:** Require Windows Admin Developer Mode. **Opt B:** Non-semantic `_link_file(src, dst)` helper (`os.symlink` on Linux/Kaggle -> `os.link` NTFS hardlink -> `shutil.copy2` fallback). | **Opt B** (Implemented in Step 4, verified `12/12` `pytest` pass, logged as `DEV-0001`). | Anik | `STEP-U04` | `LOCKED` (`2026-11-27`) |
-| `DEC-U05` | **Kaggle Dataset Packaging Architecture (`7,457` Individual Files vs Single Portable Zip)** | **Opt A:** Upload raw folder (`14,915` loose files — slow Kaggle indexing). **Opt B:** Single uncompressed/fast-deflate `odunlearn_opg_canonical_7457.zip` (`6.014 GB`) with portable root `opg_manifest.csv`. | **Opt B** (Built & SHA-256 verified in Step 5: `caf2f463...`). | Anik | `STEP-U05` | `LOCKED` (`2026-11-27`) |
-| `DEC-U06` | **`StyleBank` Calibration Ranges (`unlearn.style` in `study_opg.yaml`)** | **Opt A:** Shipped defaults (`gamma: [0.75, 1.35], blur: [0.0, 1.2], noise: [0.0, 0.02], contrast: [0.85, 1.15]`). **Opt B:** Narrowed empirically calibrated ranges on **Site A `val` (`214` OPGs)** so `probe_style` moves `F_val` toward `F_gold_val` without overshooting (`dF_val >= -0.03`). | Empirically grid-check `3–4` conservative Perturbation scales on **Site A `val` ONLY** in `STEP-U12` (`Rule 2`) and freeze winner at `GATE1`. | Shabah & Anik | `GATE1` (`STEP-U14`) | `OPEN` |
-| `DEC-U07` | **Gate 1 `H3a` Outcome Branching (`>= 4/6` Sites Closer to Gold vs Fail)** | **Opt A (`H3a` Supported on `>= 4/6` sites):** Retain style-marginalised teacher (`site_target: style`) for `H3` across full study. **Opt B (`H3a` Fails on `< 4/6` sites):** Per Protocol pp. 2 & 11, **kill the style target before spending GPU time on `H3`** (replace with a non-style proxy or reframe paper as a dense-detector unlearning benchmark + class-entanglement study, reporting `H3a` failure verbatim per `Rule 4`). | Execute mechanical `H3a` check at `GATE1` (`STEP-U14`) with Ms Faiza Feroz co-sign. | Shabah + Ms Faiza Feroz | `GATE1` (`STEP-U14`) | `OPEN` |
-| `DEC-U08` | **Durability (`H4`) Head/Feature-Scrubbing Diagnostic (`proj_head: true` / Feature Forget Term)** | **Opt A:** Report only shipped `eau` (`proj_from=11, proj_head=False`). **Opt B:** Keep shipped `eau` untouched (`Rule 1`) AND test the Protocol p. 10 pre-specified diagnostic (`proj_head: true` in `methods.py:320` and/or `proj_from` depth / feature-level forget regulariser) in a separate diagnostic YAML to map the **Utility–Durability Pareto curve** if Seed 0 rebounds rapidly (`> 0.05` above gold at epoch 3). | **Opt B** — run additive diagnostic (`proj_head: true` + `proj_from` sweep) if `STEP-U17` confirms rapid relearning on real OPGs. | Shabah & Anik | `GATE2` (`STEP-U20`) | `OPEN` |
-| `DEC-U09` | **Weeks 8–9 SOTA Detector Unlearning Baseline (`GS-LoRA` CVPR'24 + Literature Check)** | **Opt A:** Implement **Group-Sparse LoRA (`GS-LoRA`, Zhao et al., CVPR 2024 — following its published COCO detection class-forgetting formulation)** adapted to YOLO `Conv2d` neck/head modules (`odunlearn/odunlearn/unlearn/gslora.py`) under the exact 5-epoch forget step budget. **Opt B:** Also evaluate any open-source YOLO-compatible baseline surfaced from `UOD-Bench` (CVPR 2026), `DELETE` (CVPR 2025), or `SCU` (AAAI 2026) during `STEP-U07`–`U08`. | **Opt A (`GS-LoRA` detection adapter)** mandatory per Protocol pp. 1, 6, 11; review `UOD-Bench`/`DELETE`/`SCU` in `STEP-U08`. | Shabah | `GATE0` (`STEP-U10`) / `STEP-U21` | `OPEN` |
-| `DEC-U10` | **Second Detector Architecture Scope (`yolov8s.pt` in `STEP-U23`)** | **Opt A:** Full `9` requests x `3` seeds on `yolov8s.pt` (`30` gold/original trainings, `~45` GPU hrs). **Opt B:** Representative stratified core matrix (`3` representative requests: `site-A`, `class-HC01_Caries`, `sample-0.1` x `3` seeds = `12` trainings, `~18` GPU hrs) if GPU quota is tight. | Prefer **Opt A** if `STEP-U09` confirms `< 1.5 hr/run`, else **Opt B** (`3` representative request types x `3` seeds = `12` base trainings) co-signed by supervisor at `GATE2`. | Anik & Shabah | `GATE2` (`STEP-U20`) | `OPEN` |
-| `DEC-U11` | **Non-Dental Natural-Scene Benchmark Configuration (`PASCAL VOC` in `STEP-U24`)** | **Opt A:** `VOC2007+2012` `5`-class high-co-occurrence subset (`person`, `chair`, `diningtable`, `bottle`, `pottedplant`), `3` seeds, testing `class-person` / `class-bottle` (extreme sub-image co-occurrence!) + synthetic photometric site split + `10%` sample request. **Opt B:** Full `20`-class VOC. | **Opt A (`5`-class high-co-occurrence VOC subset + `3` synthetic camera/style sites, `3` seeds)** — mirrors `5`-class `HC01`–`HC05`, runs in `< 10 GPU hrs`, and isolates co-occurrence entanglement cleanly. | Anik & Shabah | `GATE2` (`STEP-U20`) | `OPEN` |
-| `DEC-U12` | **Primary & Backup Q1 Target Journal Selection (+ `GATE2` Framing Branch)** | **Opt A (Medical Imaging Flagship):** *Medical Image Analysis* (Elsevier, Q1, IF ~10.7) -> Backup: *IEEE Transactions on Medical Imaging (TMI)* or *IEEE JBHI*. **Opt B (Core CV/PR Methodological Flagship):** *Pattern Recognition* (Elsevier, Q1, IF ~7.5) -> Backup: *CMIG* or *CBM* (especially if `GATE2` shows `H2` class-entanglement leads over `H3` site-style per Protocol p. 11!). | Select at **`GATE2` (`STEP-U20`)** based on 3-seed `H1`–`H5` results (`Protocol p. 11`: if `H3` unsupported but `H2` supported, lead with class-level entanglement!). | Ms Faiza Feroz, Israt Jahan, Anik & Shabah | `GATE2` (`STEP-U20`) | `OPEN` |
-| `DEC-U13` | **Optional Shadow-Model `LiRA` Calibration (`STEP-U25`, `1 Site + 1 Class`)** | **Opt A:** Per Protocol p. 7, train `8`–`16` lightweight `640px` shadow detectors on **one site request (`site-B`) and one class request (`class-HC05_Implant`)** (`~8–12` GPU hrs) to validate that single-reference `gold_cal` (`loss_gold - loss_model`) tracks multi-shadow `LiRA` (`Carlini et al., 2022`). **Opt B:** Skip if compute budget is exhausted and state limitation per Protocol p. 10. | **Opt A (`8`–`16` shadow detectors at `640px` covering `1` site + `1` class request)** if Week 9 GPU budget has `>= 10 hrs` headroom. | Shabah & Anik | `GATE3` (`STEP-U25`) | `OPEN` |
-| `DEC-U14` | **Public Code & Artifact Release Licensing Strategy** | **Opt A:** Release `odunlearn` + `scripts_opg` + configs + `results.jsonl` under `MIT` / `Apache-2.0`; release reproduction scripts to rebuild `canonical_opg` from public sources; keep trained weights restricted or `CC-BY-NC-SA-4.0` non-commercial due to `DS0002`/`DS0004`. **Opt B:** Hold weights private until acceptance. | **Opt A** for code/manifests (`MIT`), strict `CC-BY-NC-SA-4.0` research-only gate (or regeneration script) for any pooled weights trained on `DS0002`/`DS0004`. | Anik & Ms Faiza Feroz | `GATE4` (`STEP-U28`) | `OPEN` |
-| `DEC-U15` | **Co-Authorship Order & `CRediT` Taxonomy Sign-Off** | Formalize exact author order and `CRediT` roles between Akhtaruzzaman Anik, Mahajub Al Shabah, Israt Jahan, and Ms Faiza Feroz (Corresponding Author) per DIU & Elsevier/IEEE authorship standards. | Lock formally with Ms Faiza Feroz & Israt Jahan at `GATE2` / `GATE5`. | All Authors | `GATE5` (`STEP-U30`) | `OPEN` |
-| `DEC-U16` | **Qualitative Figure Cohort Restriction (`CC-BY-4.0` Safe Whitelist)** | Restrict all manuscript radiograph figures (`FIG-U01`, `FIG-U06`) strictly to `DS0001` (Site A), `DS0003` (Site C), `DS0005` (Site E), and `DS0006` (Site F), excluding `DS0002` (`CC-BY-NC-SA`) and `DS0004` (`CC-BY-NC`) pixels from commercial publisher copyright transfer. | **Enforce strictly as mandatory rule**; verify every image `DatasetID` in `STEP-U27` figure generator script. | Anik & Shabah | `STEP-U27` | `LOCKED` (`2026-11-27`) |
+This document defines binding policy; [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) sequences execution across `12` stages (`S01`–`S12`), `42` atomic steps (`STEP-U01`–`STEP-U42`), and `6` hard quality gates (`GATE0`–`GATE5`). At `v2.0.0` baseline, only `STEP-U01`–`STEP-U06` (`Stage S01` workspace, custody, test suite, bundle, and governance setup) are completed; `STEP-U07`–`STEP-U42` are `NOT STARTED` and `GATE0`–`GATE5` are `NOT ASSESSED`.
 
 ---
 
-## 2. Repository Architecture, Folder Contracts & Immutable Scientific Lineage
+<a id="os-01"></a>
+# 1. Project constitution, pre-registration law, and source authority
 
-### 2.1 Canonical Directory Tree (`E:\OPG_Unlearning\`)
+## 1.1 Authority hierarchy and epistemic evidence labels
+
+Every technical specification, decision record, review packet, and manuscript draft in `E:\OPG_Unlearning\` must tag substantive assertions with one of five explicit epistemic labels:
+
+- **`[PROTOCOL FACT]`** — Explicitly stated in Ms Faiza Feroz's 11-page pre-registered protocol (`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`, `2026-11-23`) or written supervisor directives (`Msg 1`, `Msg 2`), cited with physical PDF page locator (`pp. 1–11`).
+- **`[CODE FACT]`** — Verified directly in unpacked `E:\OPG_Unlearning\odunlearn\` source files (matching `00_Protocol/odunlearn_original_snapshot.zip` plus logged `DEV-0001`), cited with relative module path and exact line range.
+- **`[VERIFIED CUSTODY FACT]`** — Programmatically or cryptographically verified on disk during `STEP-U01`–`STEP-U05` (`03_Data_Custody/harmonise_audit.json`, `real_requests_audit.json`, `kaggle_bundle_manifest.json`, `export_summary.json`).
+- **`[PLANNING RECOMMENDATION]`** — An operational safeguard, statistical supplement, figure design, or workflow control introduced in this handbook to satisfy top-tier Q1 peer review without altering pre-registered hypothesis definitions. Becomes binding policy upon human/supervisor adoption.
+- **`[UNRESOLVED — HUMAN DECISION REQUIRED]`** — An open empirical, compute, or framing choice tracked in [`01_Project_Management/decisions.csv`](file:///E:/OPG_Unlearning/01_Project_Management/decisions.csv) (`DEC-U01`–`DEC-U16`) that blocks its designated gate/step until resolved with actual evidence.
+
+**Strict Conflict-Resolution Order:**
+1. **Tier 1:** Pre-registered Research Protocol PDF (`@Faiza Feroz`) + explicit supervisor sign-offs (`Ms Faiza Feroz` & `Israt Jahan`). Any post-Gate-1 departure requires a pre-execution entry in [`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md).
+2. **Tier 2:** Frozen Phase 1 data custody, cryptographic hashes (`classes.csv` `c3f91dfc...`), patient/duplicate grouped partitions (`SPLIT0001`–`SPLIT0006`), and cohort license restrictions (`CC-BY-NC-SA-4.0` on `DS0002`; `CC-BY-NC-4.0` on `DS0004`).
+3. **Tier 3:** Unpacked reference codebase `odunlearn/` (`stats.py` locked 100% unmodified per `Rule 4`).
+4. **Tier 4:** This handbook (`EAU_RESEARCH_OPERATING_SYSTEM.md`), its execution companion (`EAU_PROJECT_EXECUTION_BLUEPRINT.md`), and Q1 reporting standards (`CLAIM-2024`, `PRISMA-2020`, `Demšar 2006`, `Carlini et al. 2022`).
+
+If a script or convenience shortcut ever conflicts with Tiers 1–3, stop dependent execution immediately, quarantine affected outputs, and resolve the conflict explicitly in writing rather than silently reinterpreting protocol rules.
+
+---
+
+## 1.2 Source-grounded facts ledger (`PF01`–`PF30`)
+
+Physical page numbers below refer to `00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf` (`pp. 1–11`).
+
+| ID | Label | Grounded statement | Authoritative locator | Operational implication |
+| :--- | :--- | :--- | :--- | :--- |
+| `PF01` | `[PROTOCOL FACT]` | Study tests whether a one-stage YOLO detector can forget a hospital site, a class, or a patient subset as well as a model retrained without that data, reusing the `6` public OPG cohorts with zero new annotation. | Protocol PDF p. 1, *Purpose* | All claims must be evaluated as closeness to same-seed gold retrain, **never** "lower mAP is better." |
+| `PF02` | `[PROTOCOL FACT]` | Dense detectors suffer spatial entanglement (forget & retain objects side-by-side in one OPG) and cross-site transfer (implants still transfer after removing one hospital); right target is *"behave like a model that never saw this site/class/subset"*, not *"detect nothing."* | Protocol PDF p. 1, *Purpose* | Include `eau@target_background` as explicit over-forgetting control showing why forcing `F -> 0` on sites is wrong. |
+| `PF03` | `[PROTOCOL FACT]` | Five priority prior works must be read first before any novelty claim: `GS-LoRA` (CVPR 2024, class forgetting on COCO detection), `UOD-Bench` (CVPR 2026 open-vocab detector unlearning), `DELETE` (CVPR 2025 decoupled distillation), `SCU` (AAAI 2026), and `Lethe` (`arXiv:2608.01094` federated medical unlearning). | Protocol PDF p. 1, *Prior work* | Mandatory `SEED-01`–`SEED-05` in `Stage S02` (`STEP-U07`–`STEP-U10`) prior to `GATE0`/`GATE1`. |
+| `PF04` | `[PROTOCOL FACT]` | Six pre-registered hypothesis rules (`H1, H2, H3a, H3, H4, H5`) are fixed prior to the first real run and applied mechanically by `odunlearn/odunlearn/stats.py:hypotheses()`. | Protocol PDF pp. 1–2; `stats.py:91-157` | `stats.py` checksum is verified against `odunlearn_original_snapshot.zip` on every validation run (`Rule 4`). |
+| `PF05` | `[PROTOCOL FACT]` | `H3a` (`probe_style` closer to gold than clean `original` on `>= 4/6` sites with zero training) must run first at Gate 1; if `H3a` fails, kill the style target before spending GPU time on `H3` or reframe as a benchmark paper. | Protocol PDF pp. 2, 3, 11 | `Stage S04` (`STEP-U16`–`STEP-U17`) executes `H3a` before full `Seed 0`–`2` unlearning. |
+| `PF06` | `[VERIFIED CUSTODY FACT]` | Canonical pooled OPG corpus contains **strictly `7,457` radiographs** across **`7,451` unique `GroupID`s** (`5,106` train, `1,091` val, `1,082` internal test, `178` Romanian `external` holdout) with `0` cross-split leaks, `0` missing files, and `0` invalid boxes. | `03_Data_Custody/harmonise_audit.json:6-18` | `external` (`178` OPGs) stays unused by default per Protocol p. 3; `SPLIT0001`–`SPLIT0006` remain immutable. |
+| `PF07` | `[VERIFIED CUSTODY FACT]` | Frozen Phase 1 `classes.csv` (`SHA-256: c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`) matches `odunlearn/configs/harmonise_opg.yaml` (`SHA-256: 89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a`) across **`34/34` local YOLO indices (`EXACT_MATCH`)**, mapping `41,103` source boxes to **`21,167` `HC01`–`HC05` boxes**. | Protocol PDF p. 3; `harmonise_audit.json:3-12, 59-366` | Eliminates the Protocol p. 3 off-by-one class-index corruption risk prior to GPU launch. |
+| `PF08` | `[VERIFIED CUSTODY FACT]` | Pooled `HC01`–`HC05` box totals across `7,457` OPGs are: `HC02_Periapical = 7,890`, `HC01_Caries = 7,703`, `HC04_ResidualRoot = 2,302`, `HC03_Impacted = 2,266`, `HC05_Implant = 1,006` (`total = 21,167`). | `03_Data_Custody/harmonise_audit.json:52-58` | Confirms rich multi-class support and strong contrast between rare metallic `HC05` and prevalent radiolucent `HC01`. |
+| `PF09` | `[PROTOCOL FACT]` | Known taxonomic heterogeneity: `HC01_Caries` is lesion-level in Sites `A` and `F` (`DS0001`, `DS0006`) but tooth-level in Sites `B, C, E` (`DS0002, DS0003, DS0005`). | Protocol PDF p. 3, *Known heterogeneity* | Must be stated explicitly in Manuscript §4.1; may strengthen site-specific memorisation signals (`H1`). |
+| `PF10` | `[CODE FACT]` | Partial-label masking (`masking.py`) hooks `v8DetectionLoss.bce` with `_MaskedBCE`, multiplying `(B, A, nc)` BCE losses by `(B, 1, nc)` binary site masks constructed dynamically in memory via `REGISTRY.mask_for(im_file, device)` from `site_of` + `site_classes` (`+ global_ignore`). | Protocol PDF p. 3; `odunlearn/odunlearn/masking.py:21-92` | Unannotated shared classes on partial-label sites incur zero false-negative gradient; no disk `.npy` masks required. |
+| `PF11` | `[PROTOCOL FACT]` | Phase 1 checkpoints used `ultralytics==8.3.253` on per-track ontologies; `odunlearn` pins **`ultralytics==8.4.216`** on pooled `HC01`–`HC05`, so all `original` and `gold` detectors must be trained fresh under `8.4.216`. | Protocol PDF pp. 9–10; `odunlearn/requirements.txt` | Pin `ultralytics==8.4.216` identically in local `.venv` and every Kaggle T4 session (`RISK-U13`). |
+| `PF12` | `[CODE FACT]` | `train_detector` (`train.py`) trains `yolo11s.pt` with `epochs=100, patience=20, imgsz=1280, batch=8, workers=4, optimizer='auto', cos_lr=False, deterministic=True`, currently hardcoding `amp=False` at line 36 and stripping `MaskedDetectionModel` back to stock `DetectionModel` via `to_plain()`. | `study_opg.yaml:6-20`; `odunlearn/odunlearn/train.py:24-50` | Benchmark `amp=False` vs `amp=True` at `1280px` on T4 in `STEP-U12` (`DEC-U01`, `DEC-U02`) before `GATE0`. |
+| `PF13` | `[PROTOCOL FACT]` | For site requests, **both** site $s^*$ training and site $s^*$ validation images are excluded from `gold_train` and `gold_val` so gold never model-selects on $s^*$; for class requests, default `class_gold_mode: negative` keeps all `5,106` train / `1,091` val images with $c^*$ boxes deleted (`write_class_removed_labels`). | Protocol PDF p. 4; `runner.py:91-105` | Preserves true sub-image class unlearning semantics; report `class_gold_mode: negative` explicitly in paper. |
+| `PF14` | `[PROTOCOL FACT]` | Because the `6` OPG datasets are public, privacy alone is a weak clinical motivation; paper must anchor on **three concrete motivations**: (1) license withdrawal (`DENTEX / DS0002` `CC-BY-NC-SA-4.0`), (2) hospital/patient consent withdrawal, and (3) corrective removal of a harmful cohort (`Site F` pediatric `5.37%` mAP@0.50 in Phase 1). | Protocol PDF p. 4, *Motivation for reviewers* | Frame Manuscript §1 Introduction around these three operational clinical ML lifecycle scenarios. |
+| `PF15` | `[VERIFIED CUSTODY FACT]` | Verified real OPG request denominators (`seed 0`) span `121` (`site-F`) to `2,707` (`site-D`, `53.0%` of train!) for sites, `216` (`HC05_Implant`) vs `1,549` (`HC01_Caries`, `69.8%` co-hosting retained boxes!) for classes, and `511` (`sample-0.1-s0`) for sample removal. | `03_Data_Custody/real_requests_audit.json` | Naturally stress-tests `EAU` across a `22x` site-size range and `7.2x` class-entanglement range. |
+| `PF16` | `[CODE FACT]` | Every iterative unlearning method receives the identical optimization budget: `5` passes over `forget` (`steps = 5 * ceil(|D_f|/8)`), `batch = 8`, `AdamW(lr=1e-4, weight_decay=0.0)`, `clip_grad_norm_(10.0)`, deterministic `hflip`, and frozen BatchNorm statistics (`set_bn_eval`). | Protocol PDF p. 5; `unlearn/methods.py:107-133` | Prevents forget-site images from polluting BN running moments and guarantees compute-fair baseline comparison. |
+| `PF17` | `[CODE FACT]` | `EAU` (`unlearn/methods.py:249-364`) integrates: (1) voting-anchor spatial decoupling (`center in box OR teacher decoded IoU >= 0.30`) with background-**mean** forget target + retained `DFL` distillation, (2) `StyleBank` ($K=2$) restyled teacher on site/sample requests, (3) `RetainProjector` (`eigh` input-channel covariance, `from_layer=11`, `energy=0.95`, `include_head=False`), and (4) pre-unlearning retain `bn_recalibrate`. | Protocol PDF p. 5; `unlearn/methods.py:249-364`; `unlearn/projection.py:15-73` | Manuscript §3 equations must match `methods.py` & `projection.py` with zero mathematical drift. |
+| `PF18` | `[PROTOCOL FACT]` | Smoke testing uncovered `4` empirical defects plus `1` partial-label defect in naive detector unlearning (`DP1` region-balanced `w_f=4.0`; `DP2` logit `SmoothL1`; `DP3` `IoU>=0.30` voting mask; `DP4` **pre-unlearning** BN recalibration; `DP5` per-image **median** forget-channel distillation on retain images), yielding `Implant AP 0.000` (`gold 0.000`) and `|dFr| = 0.002` vs `0.017` for `SalUn`. | Protocol PDF pp. 9–10 | All five design points must appear as a dedicated Design-Point Table (`TAB-U02`) in Manuscript §3. |
+| `PF19` | `[PROTOCOL FACT]` | Two early warnings from synthetic smoke data: (1) **`H4` fragility** (`EAU` implant AP rebounded to `0.99` after `1` relearn epoch vs `0.74` gold, motivating `proj_head: true` / feature-forget test on real OPGs); and (2) **`H3a` overshoot** (`gap -0.15` vs `+0.06` clean original, motivating calibration strictly on `Site A val` before Gate 1). | Protocol PDF p. 10 | Addressed directly in `STEP-U15` (`Site A val` calibration) and `STEP-U20` (`proj_head: true` diagnostic). |
+| `PF20` | `[CODE FACT]` | `evaluate.py` replicates Ultralytics' greedy matcher across `IoU = 0.50:0.95` (`conf=0.001, NMS=0.70, max_det=300`), drops predictions for classes not annotated by an image's site (`site_classes[site]`), and provides `GroupID` `bootstrap_ci` and `paired_gap_ci` (`B=1,000`). | Protocol PDF p. 7; `odunlearn/odunlearn/evaluate.py:21-145` | Eliminates partial-label false-positive penalties on held-out evaluation splits. |
+| `PF21` | `[CODE FACT]` | `mia.py` computes uncalibrated (`-loss`) and single-reference gold-calibrated (`loss_gold - loss_model`) per-image masked detection loss attacks (`AUC`, `tpr@1%`, `tpr@5%`), while `evaluate.py:output_divergence` computes per-anchor Bernoulli `KL(p_gold || p_model)` (`div_batches=50`). | Protocol PDF p. 7; `mia.py:18-34`; `evaluate.py:148-161` | Full `8–16` shadow-detector `LiRA` is scoped strictly to `1` site and `1` class request (`Protocol p. 7`, `STEP-U30`). |
+| `PF22` | `[CODE FACT]` | `relearn.py` fine-tunes on `forget_loader` (`forget_relevant` boxes, `lr=1e-4`, `3` epochs, `set_bn_eval` active) and evaluates on `test_forget` (`max_images=400`), returning `4`-point `[ep0, ep1, ep2, ep3]` trajectories for both methods and `gold` (`d_relearn = ep3_method - ep3_gold`). | Protocol PDF p. 7; `relearn.py:14-35`; `stats.py:49, 62-63` | Only difference relative to relearned gold (`d_relearn`) is interpretable because even gold learns quickly (`Lethe`). |
+| `PF23` | `[CODE FACT]` | On `study_opg.yaml`, `runner.py` skips only `probe_style` on non-site requests and `suppress` on non-class requests, producing **exact `134` rows/seed** (`6x15` site + `2x15` class + `1x14` sample = **`402` rows across `3` seeds**), flattened by `scripts/summarise.py` into `report/{results_flat.csv, endpoints.csv, hypotheses.json}`. | `runner.py:160-207`; `stats.py:160-169`; `scripts/summarise.py` | Verification scripts in `STEP-U19` and `STEP-U23` enforce exact `134` / `402` row symmetry. |
+| `PF24` | `[PROTOCOL FACT]` | Method rankings across the `9` requests (`x 3` seeds) must use a **Friedman test with Nemenyi post-hoc critical difference (`CD`)**; per-cell $t$-tests are explicitly prohibited. | Protocol PDF p. 7, *Statistics*; `Msg 2` | Implemented in `scripts_opg/run_friedman_nemenyi.py` (`STEP-U31`) alongside `Wilcoxon–Holm` sensitivity. |
+| `PF25` | `[PROTOCOL FACT]` | Weeks 8–9 generality suite adds: (1) `GS-LoRA` YOLO adapter baseline, (2) `YOLOv8s` second architecture repeat, (3) `PASCAL VOC` non-dental co-occurrence subset, and (4) optional `1 site + 1 class` shadow `LiRA`. | Protocol PDF pp. 1, 6–7, 10–11; `Msg 2` | Executed in `Stages S07–S08` (`STEP-U25`–`STEP-U30`) after `GATE2` locks primary OPG results. |
+| `PF26` | `[VERIFIED CUSTODY FACT]` | Canonical export (`scripts_opg/export_canonical_opg.py`) enforced Phase 1 pixel hygiene: `DS0003` (`230` OPGs) EXIF-stripped + corner watermark masked + `v60.png` RGBA->RGB; `DS0006` (`170` OPGs) `66.2%` black border autocropped with tight box rescaling; `DS0002` `27` `reviewed_empty` OPGs preserved. | `03_Data_Custody/export_summary.json` | Prevents border/channel artifacts from confounding `StyleBank` gamma/noise transforms. |
+| `PF27` | `[CODE FACT]` | Windows non-admin `os.symlink` `WinError 1314` in `odunlearn/odunlearn/data.py` was resolved via non-semantic `_link_file(src, dst)` (`os.symlink` -> `os.link` NTFS hardlink -> `shutil.copy2`), passing `12/12` unit tests and logged formally as `DEV-0001`. | `00_Protocol/deviation_log.md`; `odunlearn/odunlearn/data.py` | Linux/Kaggle still uses `os.symlink` first (`0.0` numerical or behavioral change). |
+| `PF28` | `[VERIFIED CUSTODY FACT]` | Portable Kaggle archive `data/odunlearn_opg_canonical_7457.zip` (`6,457,111,149` bytes = `6.014 GB`, `SHA-256: caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194`) bundles all `14,915` image/label/manifest entries into one verifiable upload artifact. | `03_Data_Custody/kaggle_bundle_manifest.json` | Guarantees bit-identical pixel mounting across Anik's and Shabah's private Kaggle accounts. |
+| `PF29` | `[VERIFIED CUSTODY FACT]` | Cohort licenses restrict pixel redistribution and commercial figures: `DS0002` (`Site B`, DENTEX) is `CC-BY-NC-SA-4.0` and `DS0004` (`Site D`, Hanoi PAI) is `CC-BY-NC-4.0`, whereas `DS0001, DS0003, DS0005, DS0006` (`Sites A, C, E, F`) are `CC-BY-4.0`. | `03_Data_Custody/metadata/datasets.csv` & `licenses/` | Kaggle Dataset must stay **Private**; manuscript radiograph overlays (`FIG-U01`, `FIG-U06`) restricted strictly to `CC-BY-4.0` cohorts (`DEC-U16`). |
+| `PF30` | `[PROTOCOL FACT]` | Every run's `results.jsonl`, configs, checkpoints, and Git commit hash belong in the **off-Git research store** (`Protocol p. 11, Rule 3`), enforced mechanically by `.gitignore` and `scripts_opg/check_git_custody.py` (`tracked_forbidden_count == 0`). | Protocol PDF p. 11; `.gitignore`; `check_git_custody.py` | Only lightweight flat CSV/JSON reports (`04_Analysis_Figures/reports_tracked/`), code, configs, vector `.svg`s, and prose enter Git. |
+
+---
+
+## 1.3 Binding scope, clinical exclusions, and three-pillar reviewer motivation
+
+**In scope:**
+1. Systematic PRISMA-2020 review of dense-prediction, object-detection, and clinical-imaging machine unlearning (`2019–2026`), explicitly testing `UGAP01`–`UGAP06` against `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, and `Lethe`.
+2. Partial-label multi-institutional pooling (`_MaskedBCE`) and `3`-seed exact gold-retraining benchmark (`30` `YOLO11s` detectors) across `6` international OPG cohorts (`7,457` radiographs) covering `site` (`x6`), `class` (`HC05_Implant`, `HC01_Caries`), and `sample` (`10%`) unlearning requests.
+3. Execution and component ablation of `EAU`, `8` shipped baselines/controls, and CVPR-2024 `GS-LoRA` under identical `5`-epoch optimization budgets, audited via site-filtered `mAP@0.50` / `mAP@0.50:0.95`, `KL_forget`, uncalibrated & gold-calibrated loss `MIA` (`AUC, tpr@1%, tpr@5%`), and `3`-epoch adversarial relearning curves (`relearn`).
+4. Cross-architecture (`YOLOv8s`), cross-domain natural-scene (`PASCAL VOC 2007+2012`), and optional `1 site + 1 class` shadow-model `LiRA` generality verification, synthesized via `GroupID` paired bootstrap (`B=1,000`) and `Friedman + Nemenyi` post-hoc ranking for Q1 journal submission.
+
+**Strictly outside scope (Binding Exclusions):**
+- **Not a clinical diagnostic device:** No `original`, `gold`, or `unlearned` checkpoint is validated for patient triage, dental treatment planning, or clinical deployment. Absence of a predicted bounding box never implies absence of pathology.
+- **Not $(\epsilon, \delta)$-certified differential privacy or cryptographic deletion:** `EAU` is an **empirical, approximate deep-detector unlearning method** evaluated by statistical indistinguishability from retraining (`dF, dN, dR, dA, A_goldcal, KL_forget, d_relearn`). Manuscripts must never claim information-theoretic or provable certified unlearning.
+- **Zero new manual clinical re-annotation:** All OPG experiments strictly reuse the frozen Phase 1 `SPLIT0001`–`SPLIT0006` and `classes.csv` provenance (`PF01`, `PF07`).
+- **Zero modification of `e:\Thesis Phase 1\`:** The completed B.Sc. defense repository remains frozen at `commit 2b97d59`.
+
+**Three-Pillar Practical Motivation (Mandatory Framing for Manuscript §1, `PF14`):**
+Because all six OPG datasets are publicly downloadable benchmarks, motivating unlearning solely via individual patient privacy invites Q1 reviewer skepticism. Manuscript §1 must ground practical necessity in three concrete MLOps lifecycle drivers verified directly inside our corpus:
+1. **License Revocation & Commercial Encumbrance Withdrawal:** Multi-hospital consortia routinely combine permissive (`CC-BY-4.0`) and restrictive (`CC-BY-NC-SA-4.0` in `Site B / DENTEX`, `CC-BY-NC-4.0` in `Site D / Hanoi`) cohorts during exploratory pooling, then must excise restricted cohorts cleanly before downstream Academic/ translational sharing.
+2. **Institutional Consent Withdrawal & Taxonomy Evolution:** Clinics may withdraw consortium participation (`site-A`..`site-F`), or clinical pipelines may deprecate non-pathological hardware (`HC05_Implant`) or inconsistently annotated classes (`HC01_Caries`) **without sacrificing co-occurring `Periapical`, `Impacted`, or `ResidualRoot` supervision on those exact same radiographs**.
+3. **Corrective Cohort Unlearning of Domain-Shifted / Low-Quality Sites:** In Phase 1, pediatric mixed-dentition `Site F` (`DS0006`) achieved only `5.37%` (`0.0537`) `mAP@0.50` and carried `66.2%` black letterbox borders. Rapidly excising a miscalibrated or harmful cohort (`site-F`) in `< 2 minutes` rather than retraining `100` pooled epochs across `5,000+` high-resolution radiographs is an authentic hospital AI maintenance operation.
+
+---
+
+## 1.4 Research objectives (`O1`–`O4`) and research questions (`RQ1`–`RQ5`)
+
+| Objective ID | Operational objective | Primary verification evidence |
+| :--- | :--- | :--- |
+| **`O1`** | Establish a leak-free, partial-label-masked, `3`-seed pooled detector & exact gold-retraining benchmark across `6` clinical OPG sites, `2` co-occurring classes, and `10%` sample requests (`30` `YOLO11s` oracles). | `harmonise_audit.json`, `real_requests_audit.json`, `all_30_base_models_manifest.json`, `H1` audit |
+| **`O2`** | Formulate, execute, and ablate `EAU` (`DP1`–`DP5`, voting decoupling, `StyleBank`, channel-covariance `GPM`, pre-BN recalibration) against `8` baselines + `GS-LoRA` under equal `5`-epoch budgets. | `402` primary + `27` `GS-LoRA` rows in `results.jsonl`, `TAB-U02`–`TAB-U04`, `H2, H3a, H3, H5` |
+| **`O3`** | Audit empirical privacy (`uncal` & `gold_cal` `MIA` at `1%`/`5%` FPR + optional `LiRA`), output divergence (`KL_forget`), and `3`-epoch adversarial relearning durability (`H4` + `proj_head: true` Pareto). | `TAB-U05`–`TAB-U06`, `FIG-U04`–`FIG-U05`, `STEP_U20_durability_audit.md`, `lira_vs_goldcal_summary.json` |
+| **`O4`** | Verify cross-architecture (`YOLOv8s`) and cross-domain natural-scene (`PASCAL VOC`) generality with zero hyperparameter retuning, synthesized via `GroupID` bootstrap & `Friedman + Nemenyi` tests for Q1 submission. | `TAB-U07`, `FIG-U07`–`FIG-U08`, `friedman_nemenyi_report.json`, `GATE4`/`GATE5` packages |
+
+**Pre-Registered Research Questions (`Protocol PDF p. 1`):**
+- **`RQ1` (`H1`):** *Is site-level forgetting visible in task metrics (`mAP@50`) on these six clinical OPG cohorts, or only in membership inference signals (`Lethe` regime)?*
+- **`RQ2` (`H2`):** *Does spatially decoupled voting-anchor distillation remove a forgotten class (`|dFc| <= 0.05`) while protecting co-occurring retained objects inside the same radiographs (`|dFr|` minimized)?*
+- **`RQ3` (`H3a` & `H3`):** *Does a `StyleBank`-marginalised teacher approximate never-seen-site behaviour without retraining (`H3a` zero-step probe and `H3` full site unlearning with `|dR| <= 0.03`)?*
+- **`RQ4` (`H4` & `H5`):** *Is dense-detector forgetting durable under `3`-epoch relearning relative to a relearned gold oracle (`d_relearn <= 0.05`, `H4`), how does head vs feature protection govern fragility, and is `EAU` non-inferior to `finetune` on unstructured sample removal (`H5`)?*
+- **`RQ5` (Generality):** *Do `EAU`'s empirical conclusions hold unchanged on a second detector architecture (`YOLOv8s`), against CVPR-2024 detector adapter unlearning (`GS-LoRA`), and on a non-dental co-occurring natural-scene benchmark (`PASCAL VOC 2007+2012`)?*
+
+---
+
+## 1.5 Five mandatory rules of conduct and research ethics principles
+
+Per `Protocol PDF p. 11` and Supervisor Directive `Msg 1`, five rules are inviolable law across the entire 12-week study:
+
+1. **RULE 1 — Post-Gate-1 Configuration Freeze (`study_opg.yaml` Lock):** Do **not** edit `odunlearn/configs/study_opg.yaml` after **Gate 1 (`STEP-U17`)** except if ever adding seeds (`seeds: [0, 1, 2]` is already set). Its `SHA-256` is locked in `00_Protocol/gate1_config_freeze.json` and checked automatically by `scripts_opg/validate_eau_repo.py`. Any bugfix or additive diagnostic experiment (`gslora`, `yolov8s`, `voc`, `durability_diag`) must live in a separate `.yaml` file and be logged with reason in `00_Protocol/deviation_log.md`.
+2. **RULE 2 — Validation-Only `StyleBank` Calibration (`Site A val` Lock):** Never inspect held-out `test` (`1,082` OPGs), `forget` training members, or Sites `B`–`F` while tuning `EAU` hyperparameters. `StyleBank` strength is calibrated **strictly once on Site A validation (`214` OPGs)** (`STEP-U15`), then frozen permanently.
+3. **RULE 3 — Off-Git Research Store Custody:** Every run's raw `results.jsonl`, `.yaml` configs, checkpoints (`model.pt` + `train_info.json`), and Git commit hash must be archived in the **off-Git research store** (local Tier-2 `odunlearn/runs/` + redundant Tier-3 cloud/private-Kaggle vault), while lightweight text summaries (`results_flat.csv, endpoints.csv, hypotheses.json`) are mirrored cleanly to Git-tracked `04_Analysis_Figures/reports_tracked/`.
+4. **RULE 4 — Unmodified `stats.py` & Verbatim Negative-Result Honesty:** `odunlearn/odunlearn/stats.py` must run **100% unmodified** (`SHA-256` verified against `odunlearn_original_snapshot.zip`). Failed or nuanced hypotheses (`H1` in `Lethe` regime, `H3a` null on clinical scanners, `H4` rapid 1-epoch relearning) are **scientific findings, never reasons to alter thresholds or hide rows**.
+5. **RULE 5 — Systematic Literature Search Before Any `"First"` Claim:** No novelty claim (`"first"`) may appear in any draft until the Weeks 1–2 systematic literature review (`STEP-U07`–`STEP-U10`, including `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, and `Lethe`) is completed, screened, and synthesized.
+
+**Standing Research Ethics & Scientific Integrity Principles:**
+- Never split a patient or near-duplicate `GroupID` across `train`, `val`, `test`, or `sample-0.1` subsets.
+- Never delete interrupted, failed, or negative runs from `compute_ledger.csv` or review logs.
+- Never commit `.jpg/.png/.dcm` radiographs, `.pt` checkpoints, `.pkl` prediction records, `.pdf` literature, `.zip` bundles, or API tokens (`kaggle.json`) to Git.
+- Never render `DS0002` (`CC-BY-NC-SA-4.0`) or `DS0004` (`CC-BY-NC-4.0`) pixels in manuscript figures submitted under commercial publisher copyright (`DEC-U16`).
+- Distinguish technical gate validity (`PASS` = experiment executed cleanly per protocol with verified hashes) from favorable hypothesis outcomes (`"supported"` vs `"not supported"`).
+
+---
+
+## 1.6 Canonical unresolved decision register (`DEC-U01`–`DEC-U16`)
+
+Tracked live in [`01_Project_Management/decisions.csv`](file:///E:/OPG_Unlearning/01_Project_Management/decisions.csv). Any step gated by an `OPEN` decision halts until empirical evidence resolves and locks that decision.
+
+| ID | Decision question & candidate options | Recommended default / rule | Owner | Blocking gate / step | Status (`2026-11-27`) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `DEC-U01` | **Base training image resolution across `3` seeds (`1280px` vs `640px`):** Opt A: `imgsz=1280` across all `3` seeds (`~45–90` T4 hrs, preserves Phase 1 small-caries recall); Opt B: mixed `1280`/`640` (confounds seed SD!); Opt C: `640px` all seeds (`~20–30` hrs). | **Opt A (`1280px` all `3` seeds)** via coordinated `60 GPU hr/wk` dual-student Kaggle quotas; decide before `STEP-U14` (`Protocol p. 9`: *"Decide this before starting, not halfway"*). | Anik & Ms Faiza Feroz | `GATE0` (`STEP-U13`) | `OPEN` |
+| `DEC-U02` | **Base training numeric precision (`amp=False` FP32 in `train.py:36` vs `amp=True` AMP):** Opt A: keep `amp=False` verbatim; Opt B: set `amp=True` uniformly across `original` and all `gold` runs if `1280px` FP32 OOMs or exceeds `2.5 hrs/model` on `16 GB` T4. | Benchmark both on `2` epochs of real OPGs in `STEP-U12`; keep `amp=False` if `< 14.5 GB` VRAM & `<= 2.2 hrs/model`, else lock `amp=True` uniformly + log `DEV-0002`. | Anik | `GATE0` (`STEP-U13`) | `OPEN` |
+| `DEC-U03` | **Horizontal flip (`fliplr=0.5`) policy in pooled `HC01`–`HC05` training & unlearning:** Opt A: retain Ultralytics `fliplr=0.5` matching `hflip` in `methods.py:113` & `relearn.py:29`; Opt B: disable `fliplr=0.0`. | **Opt A (`fliplr=0.5`)** — unlike FDI tooth-quadrant numbering, `HC01`–`HC05` pathology classes are bilaterally symmetric, so horizontal flip is anatomically label-preserving. | Anik & Shabah | `GATE0` (`STEP-U13`) | `OPEN` |
+| `DEC-U04` | **Windows non-admin symlink fallback in `odunlearn/odunlearn/data.py`:** Opt A: require Windows Developer Mode; Opt B: non-semantic `_link_file(src, dst)` (`os.symlink` -> `os.link` -> `shutil.copy2`). | **Opt B (`_link_file`)** — implemented, `12/12` `pytest` verified, logged as `DEV-0001`. | Anik | `STEP-U04` | **`LOCKED`** (`2026-11-27`) |
+| `DEC-U05` | **Kaggle canonical dataset packaging (`14,915` loose files vs single portable zip):** Opt A: loose folder upload; Opt B: single `6.014 GB` `odunlearn_opg_canonical_7457.zip` with portable root `opg_manifest.csv`. | **Opt B** — built & verified (`SHA-256: caf2f463...`) in `STEP-U05`. | Anik | `STEP-U05` | **`LOCKED`** (`2026-11-27`) |
+| `DEC-U06` | **`StyleBank` perturbation range calibration (`unlearn.style` in `study_opg.yaml`):** Opt A: shipped synthetic defaults; Opt B: grid-check `4` nested conservative scales strictly on **Site A `val` (`214` OPGs)** (`Rule 2`) so restyled `original` approaches `gold` without `-0.15` overshoot. | **Opt B** — execute strictly on `Site A val` in `STEP-U15` and lock winner before `STEP-U16`. | Shabah & Anik | `GATE1` (`STEP-U17`) | `OPEN` |
+| `DEC-U07` | **Gate 1 `H3a` (`probe_style`) Go / Kill / Reframe branching (`Protocol pp. 2, 11`):** Opt A (`>= 4/6` sites closer to gold): proceed with `site_target: style` on `H3`; Opt B (`< 4/6` sites): **kill the `style` target before spending GPU time on `H3`** (replace with non-style proxy or reframe paper as detector-unlearning benchmark + class entanglement). | Mechanical `H3a` evaluation in `STEP-U16` co-signed by Ms Faiza Feroz at `GATE1` (`STEP-U17`). | Ms Faiza Feroz & Shabah | `GATE1` (`STEP-U17`) | `OPEN` |
+| `DEC-U08` | **Durability (`H4`) head/feature-scrubbing diagnostic (`Protocol p. 10`):** Opt A: report shipped `eau` (`proj_head: false`) only; Opt B: keep shipped `eau` untouched (`Rule 1`) AND run additive `study_opg_durability_diag.yaml` testing built-in **`proj_head: true`** (`methods.py:320`) + `proj_from in {2, 6, 11}` / feature-level forget regulariser if Seed `0` `d_relearn > 0.05`. | **Opt B** — execute in `STEP-U20` to publish a mechanistic Utility–Durability Pareto curve (`FIG-U05`). | Shabah & Anik | `GATE2` (`STEP-U24`) | `OPEN` |
+| `DEC-U09` | **Weeks 8–9 SOTA detector unlearning baseline (`GS-LoRA` CVPR 2024 + `Rule 5` check):** Opt A: implement `GS-LoRA` following Zhao et al. (CVPR 2024)'s COCO object-detection class-forgetting adapter in `odunlearn/odunlearn/unlearn/gslora.py`; Opt B: add a second open-source YOLO baseline if surfaced from `UOD-Bench`/`DELETE`/`SCU`. | **Opt A (`GS-LoRA` detection adapter)** mandatory per Protocol pp. 1, 6, 11; lock exact equations in `STEP-U10` before `GATE0`. | Shabah | `GATE0` (`STEP-U13`) | `OPEN` |
+| `DEC-U10` | **Second detector architecture scope (`YOLOv8s` in `Stage S08`):** Opt A: full `9` requests x `3` seeds (`30` base trainings, `~35–45` T4 hrs); Opt B: stratified representative matrix (`site-A`, `site-B`, `class-HC05_Implant`, `class-HC01_Caries`, `sample-0.1` x `3` seeds = `18` trainings, or `3` core x `3` seeds = `12` trainings). | Prefer **Opt A** if `STEP-U12` shows `<= 1.5 hr/model`, else lock stratified `Opt B` with supervisor sign-off at `GATE2` (`STEP-U24`). | Anik & Shabah | `GATE2` (`STEP-U24`) | `OPEN` |
+| `DEC-U11` | **Non-dental natural-scene benchmark (`PASCAL VOC 2007+2012` in `STEP-U29`):** Opt A: `5`-class high-co-occurrence indoor subset (`person, chair, diningtable, bottle, pottedplant`) + `3` synthetic camera/partial-label sites (`VOC_A, VOC_B, VOC_C`) x `3` seeds at `640px` (`< 10` GPU hrs); Opt B: full `20`-class VOC. | **Opt A** — directly mirrors `5`-class `HC01`–`HC05` partial-label pooling and guarantees `> 60%` multi-object overlap on `class-person` images. | Anik & Shabah | `GATE2` (`STEP-U24`) | `OPEN` |
+| `DEC-U12` | **Primary & backup Q1 target journal selection (`GATE2` framing lock):** Opt A: *Medical Image Analysis* -> *IEEE TMI* / *IEEE JBHI*; Opt B: *Pattern Recognition* -> *CMIG* / *CBM* (especially if `GATE2` leads with `H2` class-level entanglement per `Protocol p. 11`). | Lock at **`GATE2` (`STEP-U24`)** with Ms Faiza Feroz & Israt Jahan based on 3-seed `H1`–`H5` empirical profile. | Supervisors & Both Leads | `GATE2` (`STEP-U24`) | `OPEN` |
+| `DEC-U13` | **Optional `8–16` shadow-detector `LiRA` check (`Protocol p. 7`, `STEP-U30`):** Opt A: run `8–16` `640px` shadow detectors on **`1` site (`site-B`) and `1` class (`class-HC05_Implant`) request** (`~8–11` GPU hrs); Opt B: skip if GPU quota exhausted and disclose per Protocol p. 10. | **Opt A (`1` site + `1` class shadow `LiRA`)** whenever Week 9 cumulative GPU balance retains `>= 10` hours. | Shabah & Anik | `GATE3` (`STEP-U30`) | `OPEN` |
+| `DEC-U14` | **Public code, report, and weight release licensing:** Opt A: `MIT` license for `odunlearn` extensions, `scripts_opg`, configs, and `reports_tracked/` CSV/JSONs; reproduction scripts for public OPG sources; `CC-BY-NC-SA-4.0` research-only gate for pooled weights trained on `DS0002`/`DS0004`. | **Opt A** — confirms open-science reproducibility while strictly honoring upstream `NC-SA` terms. | Anik & Ms Faiza Feroz | `GATE4` (`STEP-U36`) | `OPEN` |
+| `DEC-U15` | **Final co-authorship order & `CRediT` role sign-off:** Confirm exact author order and `CRediT` statements across Akhtaruzzaman Anik, Mahajub Al Shabah, Israt Jahan, and Ms Faiza Feroz (Corresponding Author). | Written unanimous confirmation prior to portal submission. | All Authors | `GATE5` (`STEP-U42`) | `OPEN` |
+| `DEC-U16` | **Qualitative figure `CC-BY-4.0` pixel whitelist:** Restrict all rendered radiograph figures (`FIG-U01`, `FIG-U06`) strictly to `{DS0001, DS0003, DS0005, DS0006}`, excluding `DS0002` (`CC-BY-NC-SA`) and `DS0004` (`CC-BY-NC`). | **Hardcoded programmatic assertion** in `scripts_opg/build_publication_figures.py` (`STEP-U33`–`U34`). | Anik & Shabah | `STEP-U33` | **`LOCKED`** (`2026-11-27`) |
+
+---
+
+<a id="os-02"></a>
+# 2. Repository architecture, folder contracts, and scientific lineage
+
+## 2.1 Canonical workspace layout (`E:\OPG_Unlearning\`)
 
 ```text
 E:\OPG_Unlearning\
-├── README.md                                  # Project overview, verified custody summary & quickstart
-├── EAU_RESEARCH_OPERATING_SYSTEM.md           # THIS DOCUMENT: Supreme Q1 scientific & governance constitution
-├── EAU_PROJECT_EXECUTION_BLUEPRINT.md         # Companion 30-step sequential execution manual (18 fields/step)
-├── .gitignore                                 # Strict pixel/checkpoint/pickle/zip blocklist
-├── .gitattributes                             # Deterministic LF line endings for scripts, configs & CSVs
-├── .venv\                                     # Local Python 3.14.6 venv (ultralytics==8.4.216, pytest) [UNTRACKED]
+├── EAU_RESEARCH_OPERATING_SYSTEM.md           # THIS HANDBOOK (DOC-EAU-ROS-001 v2.0.0)
+├── EAU_PROJECT_EXECUTION_BLUEPRINT.md         # 12-stage, 42-step execution manual (DOC-EAU-PEB-001 v2.0.0)
+├── README.md                                  # Quickstart, verified custody hashes & license notice
+├── .gitignore                                 # Strict pixel, checkpoint, pickle, PDF, zip & runs/ blocklist
+├── .gitattributes                             # Deterministic LF line endings across OS platforms
+├── .venv\                                     # Local Python 3.14.6 venv (ultralytics==8.4.216, pytest) [OFF-GIT]
 │
-├── 00_Protocol\                               # Tier-1 Frozen Pre-Registration Custody
-│   ├── Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf
-│   ├── odunlearn_original_snapshot.zip        # Untouched original zip [UNTRACKED via *.zip]
-│   ├── gate1_config_freeze.json               # Created at STEP-U14 (SHA-256 lock of study_opg.yaml)
-│   └── deviation_log.md                       # Formal log of every post-snapshot / post-Gate-1 change (DEV-0001+)
+├── 00_Protocol\                               # Tier-1 Pre-Registration & Deviation Custody
+│   ├── Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf  [LOCAL OFF-GIT]
+│   ├── odunlearn_original_snapshot.zip        # Untouched upstream code archive [LOCAL OFF-GIT]
+│   ├── gate1_config_freeze.json               # Created at STEP-U17 (SHA-256 lock of study_opg.yaml)
+│   └── deviation_log.md                       # Chronological DEV-0001+ audit trail [TRACKED]
 │
-├── 01_Project_Management\                     # Live Governance Registries & Gate Audits
-│   ├── dashboard.md                           # Live stage/step/gate status board
-│   ├── team_roles.md                          # Anik vs Shabah weekly ownership & handoff contract
-│   ├── gates.csv                              # GATE0..GATE5 formal pass/fail ledger
+├── 01_Project_Management\                     # Governance Registries, Dashboards & Gate Reviews
+│   ├── dashboard.md                           # Live stage, step (STEP-U01..U42), and gate status board
+│   ├── team_roles.md                          # Anik vs Shabah ownership & 12-week handoff contract
+│   ├── gates.csv                              # GATE0..GATE5 formal assessment ledger
 │   ├── decisions.csv                          # DEC-U01..DEC-U16 decision registry
 │   ├── risk_register.csv                      # RISK-U01..RISK-U15 proactive mitigation ledger
-│   ├── compute_ledger.csv                     # Every Kaggle/local GPU session logged with SHA-256 & hours
-│   └── reviews\                               # Gate sign-off packets (GATE0_review.md .. GATE5_review.md)
+│   ├── compute_ledger.csv                     # Session-level GPU-hour & checkpoint SHA-256 ledger
+│   └── reviews\                               # Gate packets (GATE0_review.md..GATE5_review.md), smoke & model manifests
 │
-├── 02_Literature\                             # Dual-Layer Evidence Base
-│   ├── opg_background_phase1\                 # Migrated Phase 1 OPG literature (42 PDFs + Phase1_Final_Report.md)
-│   └── unlearning_systematic_search\          # NEW Weeks 1–2 Systematic Detector & Medical Unlearning Review
-│       ├── search_log.md                      # Exact PRISMA-2020 database strings, dates & hit counts
-│       ├── papers.csv                         # Master deduplicated bibliography & inclusion status
-│       ├── screening.csv                      # Two-reviewer title/abstract + full-text exclusion reasons
-│       ├── gap_synthesis_matrix.md            # UGAP01..UGAP06 formal comparison table for Manuscript §2
-│       ├── papers\                            # Downloaded unlearning PDFs [UNTRACKED via *.pdf rule]
-│       └── summaries\                         # Structured 1-paper-per-MD technical extraction cards
+├── 02_Literature\                             # Dual-Layer Bibliographic Evidence Base
+│   ├── opg_background_phase1\                 # Migrated Phase 1 OPG literature metadata & Phase1_Final_Report.md
+│   └── unlearning_systematic_search\          # Stage S02 PRISMA-2020 Detector & Medical Unlearning Review
+│       ├── search_protocol.md                 # Created at STEP-U07 (queries, eligibility, appraisal rules)
+│       ├── search_log.md                      # Created at STEP-U08 (exact DB strings, UTC timestamps, counts)
+│       ├── papers.csv                         # Master deduplicated bibliography (UPAP0001..UPAPnnnn)
+│       ├── screening.csv                      # Two-reviewer Stage 1 & Stage 2 decisions + exclusion codes
+│       ├── gap_synthesis_matrix.md            # Created at STEP-U10 (UGAP01..UGAP06 falsifiable matrix)
+│       ├── papers\                            # Local full-text PDFs [OFF-GIT via *.pdf]
+│       └── summaries\                         # >=25 structured extraction cards (UPAPxxxx_<Author>_<Year>.md)
 │
-├── 03_Data_Custody\                           # Cryptographic Data Provenance & Audits (No Raw Pixels!)
+├── 03_Data_Custody\                           # Cryptographic Provenance & Manifests (Zero Raw Pixels!)
 │   ├── classes.csv                            # Frozen Phase 1 class map (SHA-256: c3f91dfc...)
 │   ├── opg_manifest.csv                       # Local 7,457-row canonical OPG manifest
-│   ├── export_summary.json                    # Step 3 canonical export ledger
-│   ├── harmonise_audit.json                   # Step 3 34/34 index & 21,167-box audit (PASS)
-│   ├── real_requests_audit.json               # Step 4 9/9 real request denominator table
-│   ├── kaggle_bundle_manifest.json            # Step 5 bundle SHA-256 (caf2f463...) & byte size
-│   ├── splits\                                # Frozen SPLIT0001..SPLIT0006 CSVs
+│   ├── export_summary.json                    # STEP-U03 canonical export & hygiene ledger
+│   ├── harmonise_audit.json                   # STEP-U03 34/34 index & 21,167-box audit (PASS)
+│   ├── real_requests_audit.json               # STEP-U04 9/9 real request denominator table
+│   ├── kaggle_bundle_manifest.json            # STEP-U05 zip SHA-256 (caf2f463...) & byte count
+│   ├── voc_manifest_audit.json                # Created at STEP-U29 (PASCAL VOC co-occurrence & split audit)
+│   ├── splits\                                # Frozen SPLIT0001..SPLIT0006 manifests
 │   ├── metadata\                              # datasets.csv, releases.csv, licenses\, QC reports, transform_ledgers
 │   └── phase1_ref_code\                       # Frozen reference preprocessing_phase1.py & annotation_schema_phase1.py
 │
-├── data\                                      # Heavy Pixel & Archive Storage [100% GIT-UNTRACKED]
+├── data\                                      # Heavy Pixel & Bundle Storage [100% OFF-GIT]
 │   ├── canonical_opg\                         # 7,457 preprocessed OPGs + 7,457 source .txt labels (6.01 GB)
-│   ├── voc_cooccur\                           # Created in STEP-U24: PASCAL VOC co-occurrence benchmark
-│   ├── qa_canonical_6site_overlays.jpg        # Visual QC contact sheet from Step 3
-│   └── odunlearn_opg_canonical_7457.zip       # Single portable 6.014 GB Kaggle upload archive
+│   ├── voc_cooccur\                           # Created at STEP-U29: 5-class PASCAL VOC + 3 synthetic sites
+│   ├── qa_canonical_6site_overlays.jpg        # STEP-U03 visual bounding-box QA contact sheet
+│   └── odunlearn_opg_canonical_7457.zip       # Single portable 6.014 GB Private Kaggle upload bundle
 │
-├── odunlearn\                                 # Core Research Package (Editable Install in .venv)
-│   ├── requirements.txt                       # Core dependency pins (ultralytics==8.4.216)
+├── odunlearn\                                 # Core Research Package (ultralytics==8.4.216)
+│   ├── requirements.txt                       # Core dependency pins
 │   ├── configs\                               # smoke.yaml, harmonise_toy.yaml, harmonise_opg.yaml, study_opg.yaml
+│   │                                          # (+ study_opg_gslora.yaml, study_opg_yolov8s.yaml, study_voc.yaml)
 │   ├── odunlearn\                             # runner.py, data.py, loaders.py, masking.py, heads.py, train.py,
-│   │   │                                      # style.py, evaluate.py, mia.py, relearn.py, stats.py
-│   │   └── unlearn\                           # methods.py, projection.py (+ gslora.py added in STEP-U21)
+│   │   │                                      # style.py, evaluate.py, mia.py, relearn.py, stats.py [UNMODIFIED]
+│   │   └── unlearn\                           # methods.py, projection.py (+ gslora.py added at STEP-U25)
 │   ├── scripts\                               # run_study.py, summarise.py, make_manifest.py, make_toy_data.py
-│   └── tests\                                 # test_core.py (12 passing unit tests + test_gslora.py in STEP-U21)
+│   ├── tests\                                 # test_core.py (12 unit tests) + test_gslora.py (STEP-U25)
+│   └── runs\                                  # Default off-Git Study workdirs (opg_study, opg_yolov8s, voc_yolo11s) [OFF-GIT]
 │
-├── scripts_opg\                               # Project-Specific Custody, Kaggle, Stats & Figure Automation
-│   ├── export_canonical_opg.py                # Step 3 canonical exporter
-│   ├── audit_harmonise.py                     # Step 3 34/34 class & leakage auditor
-│   ├── verify_real_requests.py                # Step 4 9-request denominator verifier
-│   ├── build_kaggle_bundle.py                 # Step 5 portable Kaggle zip builder
-│   ├── check_git_custody.py                   # Zero-leakage Git guard
-│   ├── validate_eau_repo.py                   # Step 6 comprehensive repository & registry validator
-│   ├── calibrate_style_siteA_val.py           # Created in STEP-U12 (Rule 2 Site A val calibration)
-│   ├── run_friedman_nemenyi.py                # Created in STEP-U26 (Q1 omnibus + post-hoc CD stats)
-│   └── build_publication_figures.py           # Created in STEP-U27 (Vector SVG/PDF FIG-U01..FIG-U08)
+├── scripts_opg\                               # Project-Specific Custody, Kaggle, Stats & Publication Automation
+│   ├── export_canonical_opg.py                # STEP-U03 canonical exporter
+│   ├── audit_harmonise.py                     # STEP-U03 34/34 class & leakage auditor
+│   ├── verify_real_requests.py                # STEP-U04 9-request denominator verifier
+│   ├── build_kaggle_bundle.py                 # STEP-U05 portable Kaggle zip builder
+│   ├── check_git_custody.py                   # Zero-leakage Git guard (enforces tracked_forbidden_count == 0)
+│   ├── validate_eau_repo.py                   # Comprehensive structure, hash, CSV, step & link validator
+│   └── ...                                    # Operational scripts added in Stages S03–S11 (see §2.2)
 │
-├── runs\ & odunlearn\runs\                    # Off-Git Experiment Store (Protocol Rule 3: 100% Git-Ignored; synced to Tier-3 Vault)
-│   ├── smoke_t4\                              # STEP-U09 real-data 2-epoch smoke outputs
-│   ├── opg_study\                             # Primary 3-seed YOLO11s workdir (study_opg.yaml: ../runs/opg_study):
-│   │   │                                      # seed<k>/original/model.pt, seed<k>/<rid>/gold/model.pt (+ train_info.json),
-│   │   │                                      # seed<k>/<rid>/<method>/{model.pt, records_*.pkl, result.json},
-│   │   │                                      # results.jsonl (402 rows across 3 seeds) & report/{results_flat.csv, endpoints.csv, hypotheses.json}
-│   ├── opg_yolov8s\                           # STEP-U23 second-architecture study workdir
-│   ├── voc_yolo11s\                           # STEP-U24 non-dental natural-scene generality study workdir
-│   └── lira_shadow\                           # STEP-U25 optional 8-16 shadow-model calibration workdir
+├── runs\                                      # Auxiliary Off-Git Store (smoke_t4, lira_shadow, figures_pdf, manuscript_pdf) [OFF-GIT]
 │
-├── 04_Analysis_Figures\                       # Git-Tracked Statistical Reports, Tables & Publication Vector Graphics
-│   ├── reports_tracked\                       # Synced text-only copies of report/{results_flat.csv, endpoints.csv, hypotheses.json}
-│   ├── figures\                               # FIG-U01..FIG-U08 (.svg, 300+ DPI / vector)
-│   └── tables\                                # TAB-U01..TAB-U07 (.csv + .tex + .md) & friedman_nemenyi_report.json
+├── 04_Analysis_Figures\                       # Git-Tracked Flat Reports, Statistical Tables & Vector Graphics
+│   ├── reports_tracked\                       # Synced text outputs from scripts/summarise.py:
+│   │                                          # {seed0, opg_yolo11s, opg_with_gslora, opg_yolov8s, voc_yolo11s}/
+│   │                                          #   ├── results_flat.csv
+│   │                                          #   ├── endpoints.csv
+│   │                                          #   └── hypotheses.json
+│   ├── tables\                                # TAB-U01..TAB-U07 (.csv + .md + .tex) & friedman_nemenyi_report.json
+│   └── figures\                               # FIG-U01..FIG-U08 (.svg vector tracked) & figure_license_audit.json
 │
-└── 05_Paper_Writing\                          # Q1 Manuscript, Supplementary Material & Checklists
-    ├── manuscript\                            # Main LaTeX / Markdown sections (Abstract .. Conclusion)
-    ├── supplement\                            # Extended per-site tables, proofs, hyperparameter sensitivity
-    ├── checklists\                            # CLAIM_2024_checklist.md, NeurIPS_repro_checklist.md
-    └── cover_letter_and_highlights\           # Journal cover letter, graphical abstract, conflict/ethics statements
+└── 05_Paper_Writing\                          # Q1 Manuscript, Electronic Supplement & Submission Checklists
+    ├── manuscript\                            # main.tex, Manuscript_Master.md, references.bib
+    ├── supplement\                            # supplement.tex / supplement.md (extended per-site & proof tables)
+    ├── checklists\                            # claim_traceability.csv, CLAIM_2024_checklist.md, ML_repro_checklist.md
+    └── cover_letter_and_highlights\           # cover_letter.md, highlights.md, declarations.md
 ```
 
 ---
 
-### 2.2 Fourteen-Directory Ownership & Custody Contract Matrix
+## 2.2 Fourteen-folder ownership and custody contracts
 
-| Path | Primary Writer | Read Consumers | Allowed Tracked Content | Strictly Forbidden Content | Git Policy |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `00_Protocol/` | Supervisor / Both | All scripts & steps | `deviation_log.md`, `gate1_config_freeze.json` (`.pdf` & `.zip` kept local off-Git per `check_git_custody.py`) | Silent edits to PDF/snapshot; undocumented deviations | Metadata Tracked (`.pdf`/`.zip` Off-Git) |
-| `01_Project_Management/` | Both Leads | Supervisor & Validator | `.csv` registries, `.md` dashboards & gate review packets | Unverified `PASS` statuses; orphaned IDs | 100% Tracked |
-| `02_Literature/opg_background_phase1/` | Frozen Migration | Manuscript §1/§4 | Phase 1 `.csv`, `.md`, `Phase1_Final_Report.md` | Raw PDFs in Git (`*.pdf` ignored except `00_Protocol/`) | Metadata Tracked |
-| `02_Literature/unlearning_systematic_search/` | **Shabah** | Both Leads & Supervisors | `search_log.md`, `papers.csv`, `screening.csv`, `summaries/*.md`, `gap_synthesis_matrix.md` | Copyrighted full-text PDFs in Git (`papers/*.pdf` local only) | Metadata & Summaries Tracked |
-| `03_Data_Custody/` | **Anik** | `odunlearn`, `scripts_opg` | `classes.csv`, `opg_manifest.csv`, audit `.json`s, `splits/*.csv`, `metadata/` | Any `.jpg/.png` image or `.pt` weight | 100% Tracked |
-| `data/` | **Anik** (`export` / `bundle`) | `odunlearn` training/eval | **NONE** | Tracked images, zips, or VOC pixels in Git | **100% Git-Ignored** |
-| `odunlearn/configs/` | Both (Frozen at `GATE1`) | `scripts/run_study.py` | `.yaml` study & harmonisation configs | Ad-hoc post-Gate-1 edits without `deviation_log.md` | 100% Tracked |
-| `odunlearn/odunlearn/` | Shared (`unlearn/gslora.py`: Shabah) | `pytest`, Kaggle runners | Pure Python modules passing `pytest` (`stats.py` 100% untouched per `Rule 4`) | Hardcoded absolute user paths; broken unit tests | 100% Tracked |
-| `odunlearn/tests/` | Both Leads | CI / `validate_eau_repo.py` | Deterministic CPU unit tests (`< 30s` runtime) | Tests requiring `6 GB` real dataset to pass | 100% Tracked |
-| `scripts_opg/` | **Anik** (`custody`) / **Shabah** (`stats`) | CLI execution | Standalone reproducible CLI scripts with `--help` | Interactive-only notebooks with hidden state | 100% Tracked |
-| `runs/` & `odunlearn/runs/` | Kaggle / Local GPU | `summarise.py`, `scripts_opg` | **NONE in Git** (Protocol Rule 3 off-Git research store: `seed<k>/**/model.pt`, `records_*.pkl`, `results.jsonl`) | Any `.pt`, `.pkl`, or `.jpg` staged in Git | **100% Git-Ignored (Synced to Tier-3 Vault; flat CSV/JSON reports mirrored to `04_Analysis_Figures/reports_tracked/`)** |
-| `04_Analysis_Figures/` | **Shabah** & **Anik** | `05_Paper_Writing/` | `reports_tracked/{results_flat.csv, endpoints.csv, hypotheses.json}`, vector `.svg`, `.tex`/`.csv`/`.md` tables | Manual PowerPoint screenshots; `DS0002`/`DS0004` pixels | Vector SVGs, Reports & Tables Tracked |
-| `05_Paper_Writing/` | Both Leads + Supervisors | Journal Submission | `.tex`/`.md`, `.bib`, CLAIM-2024 & Repro checklists | Uncited claims; numbers diverging from `endpoints.csv` / `hypotheses.json` | 100% Tracked |
-| `e:\Thesis Phase 1\` | **NOBODY (FROZEN)** | Read-only historical ref | Frozen at `commit 2b97d59` | **ANY write, edit, stage, or commit** | **External Frozen Repo** |
+| Canonical home | Primary owner / consumers | Allowed Git-tracked contents | Strictly forbidden in Git (`check_git_custody.py`) |
+| :--- | :--- | :--- | :--- |
+| `00_Protocol/` | Supervisor & Both Leads / all steps | `deviation_log.md`, `gate1_config_freeze.json` | `.pdf` and `.zip` stay local off-Git; zero undocumented edits to snapshot baseline |
+| `01_Project_Management/` | Both Leads / Supervisor & validator | `gates.csv`, `decisions.csv`, `risk_register.csv`, `compute_ledger.csv`, `dashboard.md`, `team_roles.md`, `reviews/*.md`, `reviews/*_manifest.json` | Unverified `PASS` flags; raw patient linkage; binary logs |
+| `02_Literature/opg_background_phase1/` | Frozen migration / Manuscript §1 & §4 | Migrated Phase 1 `.csv`, `.md`, `Phase1_Final_Report.md` | Copyrighted `.pdf` files (`*.pdf` ignored) |
+| `02_Literature/unlearning_systematic_search/` | **Shabah** / Both Leads & Supervisors | `search_protocol.md`, `search_log.md`, `papers.csv`, `screening.csv`, `summaries/UPAP*.md`, `gap_synthesis_matrix.md` | Full-text `.pdf`s in `papers/` (local off-Git only); unread/invented citations |
+| `03_Data_Custody/` | **Anik** / `odunlearn` & `scripts_opg` | `classes.csv`, `opg_manifest.csv`, audit `.json`s, `splits/*.csv`, `metadata/*.csv`, `licenses/`, `phase1_ref_code/*.py` | Raw images (`.jpg/.png`), `.pt` weights, or exported label `.txt` trees |
+| `data/` | **Anik** / training & figure scripts | **NONE (`0` files in Git)** | `100%` Git-ignored (`canonical_opg/`, `voc_cooccur/`, `*.jpg`, `*.zip`) |
+| `odunlearn/configs/` | Shared (Frozen at `GATE1`) / `Study` | `smoke.yaml`, `harmonise_*.yaml`, `study_opg.yaml`, additive `study_*.yaml` | Editing `study_opg.yaml` after `GATE1` without `DEV-xxxx` + supervisor co-sign |
+| `odunlearn/odunlearn/` | Shared (`unlearn/gslora.py`: **Shabah**) | Pure Python modules passing `pytest` | Modifying `stats.py` (`Rule 4` violation!); hardcoded absolute user paths |
+| `odunlearn/scripts/` & `tests/` | Shared / CLI & CI | `run_study.py`, `summarise.py`, deterministic CPU unit tests (`< 30s`) | Unit tests requiring the `6 GB` real OPG archive to execute |
+| `scripts_opg/` | **Anik** (custody/train) & **Shabah** (stats/audit) | Standalone CLI Python/PowerShell/Bash scripts asserting `OPG_Unlearning` root | Stateful notebooks hiding hyperparameters; scripts touching `e:\Thesis Phase 1\` |
+| `odunlearn/runs/` & `runs/` | Kaggle / local GPU runners | **NONE (`0` files in Git — Protocol Rule 3 Off-Git Store)** | `100%` Git-ignored (`model.pt`, `records_*.pkl`, `results.jsonl`, `.pdf` proofs) |
+| `04_Analysis_Figures/` | **Shabah** (stats/tables) & **Anik** (figures/audit) | `reports_tracked/**/*.{csv,json}`, `tables/*.{csv,md,tex}`, `figures/*.svg`, `figure_license_audit.json` | Raster screenshots; `DS0002`/`DS0004` pixels; `.pdf` files in Git |
+| `05_Paper_Writing/` | Both Leads + Supervisors / submission | `.tex`, `.md`, `.bib`, `claim_traceability.csv`, `CLAIM-2024` & Repro checklists | Uncited numerical claims; compiled `.pdf`s in Git (export PDFs to `runs/manuscript_pdf/`) |
+| `e:\Thesis Phase 1\` | **NOBODY (100% FROZEN)** | Read-only historical reference (`commit 2b97d59`) | **ANY write, edit, stage, commit, or file move** |
 
 ---
 
-### 2.3 Immutable End-to-End Scientific Lineage Chain
+## 2.3 Immutable end-to-end scientific lineage chain
 
-Every single number or figure panel appearing in the submitted Q1 manuscript must trace unbrokenly backward through `11` verifiable links:
+Every quantitative value, statistical $p$-value, rank, or visual panel in the manuscript traces deterministically through `11` auditable stages:
 
 ```text
-[1. Raw Public Cohort DS0001..DS0006 + License]
-        │  (Phase 1 Frozen Custody: datasets.csv + transform_ledger.csv)
-        ▼
-[2. Patient/Component-Grouped Split SPLIT0001..SPLIT0006 + classes.csv (SHA-256: c3f91dfc...)]
-        │  (scripts_opg/export_canonical_opg.py -> export_summary.json)
-        ▼
-[3. Canonical 7,457 OPG Pool + Portable Bundle odunlearn_opg_canonical_7457.zip (SHA-256: caf2f463...)]
-        │  (scripts_opg/audit_harmonise.py -> harmonise_audit.json: 34/34 EXACT_MATCH, 21,167 boxes)
-        ▼
-[4. Harmonised Pooled Tree (data.py:materialise_pooled) + Dynamic In-Memory Site Masking (masking.REGISTRY)]
-        │  (Gate 1 Frozen study_opg.yaml + gate1_config_freeze.json)
-        ▼
-[5. Masked Base Detector Training (Original + 9 Gold Oracles x 3 Seeds -> seed<k>/.../model.pt + train_info.json)]
-        │  (Checkpoint SHA-256 & seconds logged in 01_Project_Management/compute_ledger.csv)
-        ▼
-[6. Equal-Budget Unlearning Execution (EAU + Baselines + GS-LoRA + Ablations via unlearn/methods.py)]
-        │  (5 epochs over forget, BS=8, AdamW 1e-4, frozen BN)
-        ▼
-[7. Site-Filtered Detection, Gold-Calibrated MIA & 3-Epoch Relearning (evaluate.py, mia.py, relearn.py)]
-        │  (Cached records_*.pkl -> deduplicated results.jsonl in off-Git research store)
-        ▼
-[8. Mechanical Hypothesis Verdict & Endpoint Aggregation (odunlearn/scripts/summarise.py -> report/{results_flat.csv, endpoints.csv, hypotheses.json})]
-        │  (+ GroupID paired_gap_ci & scripts_opg/run_friedman_nemenyi.py -> 04_Analysis_Figures/)
-        ▼
-[9. Automated Publication Tables & Vector Figures (scripts_opg/build_publication_figures.py)]
-        │  (04_Analysis_Figures/tables/TAB-U01..U07 & figures/FIG-U01..U08)
-        ▼
-[10. Claim-by-Claim Manuscript Verification & CLAIM-2024 Audit (05_Paper_Writing/)]
-        │
-        ▼
-[11. Supervisor Gate 5 Sign-Off & Q1 Journal Submission]
+[1. Public Cohorts DS0001..DS0006 + Licenses]
+      │  (03_Data_Custody/metadata/datasets.csv + transform_ledger.csv)
+      ▼
+[2. Frozen Grouped Splits SPLIT0001..SPLIT0006 + classes.csv (SHA-256: c3f91dfc...)]
+      │  (scripts_opg/export_canonical_opg.py -> 03_Data_Custody/export_summary.json)
+      ▼
+[3. Canonical 7,457 OPGs + Portable Zip odunlearn_opg_canonical_7457.zip (SHA-256: caf2f463...)]
+      │  (scripts_opg/audit_harmonise.py -> harmonise_audit.json: 34/34 EXACT_MATCH, 21,167 boxes)
+      ▼
+[4. Harmonised Pooled Tree (data.py:materialise_pooled) + Dynamic In-Memory Masking (masking.REGISTRY)]
+      │  (Gate-1 Frozen study_opg.yaml -> 00_Protocol/gate1_config_freeze.json)
+      ▼
+[5. Masked Base & Gold Detector Training (train.py -> seed<k>/original/model.pt & seed<k>/<rid>/gold/model.pt + train_info.json)]
+      │  (SHA-256 & training seconds logged in compute_ledger.csv + reviews/*_models_manifest.json)
+      ▼
+[6. Equal-Budget Unlearning (unlearn/methods.py + unlearn/projection.py + unlearn/gslora.py)]
+      │  (5 epochs over forget, BS=8, AdamW 1e-4, clip 10.0, set_bn_eval)
+      ▼
+[7. Site-Filtered Eval, Gold-Calibrated MIA, Bernoulli KL & 3-Epoch Relearning (evaluate.py, mia.py, relearn.py)]
+      │  (Off-Git records_*.pkl -> deduplicated 402-row results.jsonl in Tier-2/Tier-3 research store)
+      ▼
+[8. Unmodified Mechanical Aggregation (odunlearn/scripts/summarise.py -> results_flat.csv, endpoints.csv, hypotheses.json)]
+      │  (Mirrored to Git-tracked 04_Analysis_Figures/reports_tracked/)
+      ▼
+[9. GroupID Paired Bootstrap + Friedman/Nemenyi/Wilcoxon Engine (scripts_opg/run_friedman_nemenyi.py)]
+      │  (04_Analysis_Figures/tables/friedman_nemenyi_report.json + TAB-U01..TAB-U07)
+      ▼
+[10. Automated Vector Figures & CC-BY-4.0 Audit (scripts_opg/build_publication_figures.py -> FIG-U01..FIG-U08.svg)]
+      │
+      ▼
+[11. Claim-Verified Manuscript (audit_manuscript_numbers.py == 0 diffs) -> GATE5 Supervisor Sign-Off -> Q1 Submission]
 ```
 
-**Hard Audit Rule:** Any manuscript sentence quoting an `mAP@50`, `A_goldcal`, `tpr@1%`, `KL_forget`, `relearn` trajectory, `p`-value, or `Speedup` ratio that cannot be regenerated automatically from `results.jsonl` -> `04_Analysis_Figures/reports_tracked/{results_flat.csv, endpoints.csv, hypotheses.json}` fails `GATE4` automatically.
+**Foreign-Key Integrity Rule:** Every `TAB-Uxx` cell and `CLAIM-Uxxxx` prose number must resolve to an exact row/column in `04_Analysis_Figures/reports_tracked/` or `friedman_nemenyi_report.json`, which in turn resolves to checkpoint `SHA-256` entries in `compute_ledger.csv` and `01_Project_Management/reviews/*_models_manifest.json`. Unresolved lineage blocks `GATE4`.
 
 ---
 
-### 2.4 Dual-Workspace Isolation Law (Zero Contamination of Phase 1)
+## 2.4 Dual-workspace isolation law
 
-Because the IDE workspace may simultaneously view `e:\Thesis Phase 1\` while research executes in `E:\OPG_Unlearning\`, every automated script and shell session must obey two mechanical safeguards:
-1. All `scripts_opg/*.py` scripts resolve paths relative to `Path(__file__).resolve().parents[1]` (`E:\OPG_Unlearning\`) and explicitly assert `root.name == "OPG_Unlearning"`.
-2. At the close of every operational step (`STEP-U01`–`STEP-U30`), `git -C "e:\Thesis Phase 1" status --porcelain` must return **empty string (`""`)**, proving zero accidental writes to the frozen Phase 1 defense repository.
+1. Every Python script inside `scripts_opg/` must resolve its workspace root via `root = Path(__file__).resolve().parents[1]` and execute `assert root.name == "OPG_Unlearning"`.
+2. Every operational session closes by verifying `git -C "e:\Thesis Phase 1" status --porcelain` returns empty (`""`).
 
 ---
 
-## 3. Systematic Detector & Medical Unlearning Literature Operating System (Weeks 1–2)
+<a id="os-03"></a>
+# 3. Systematic detector and medical unlearning literature workflow
 
-Per **Rule 5 (`PF14`)**, Mahajub Al Shabah leads a rigorous, PRISMA-2020-compliant systematic methodological review in `02_Literature/unlearning_systematic_search/` during Weeks 1–2 (`STEP-U07`–`STEP-U08`), **prior to freezing `study_opg.yaml` at Gate 1**. Whereas Phase 1 synthesized `42` dental OPG detection papers (preserved in `02_Literature/opg_background_phase1/`), this review maps the **dense-prediction, object-detection, and medical-imaging machine unlearning landscape (2019–2026)**.
+## 3.1 PRISMA-2020 search design and boolean query blocks
 
-### 3.1 PRISMA-2020 Search Scope, Databases & Exact Boolean Queries
-
-Search execution must query **four complementary bibliographic sources** on a recorded UTC date logged in `02_Literature/unlearning_systematic_search/search_log.md`:
+Per **Rule 5** (`PF03`, `PF14`), Stage `S02` (`STEP-U07`–`STEP-U10`) conducts a formal, falsifiable systematic review in `02_Literature/unlearning_systematic_search/` **before** any novelty claim or Gate-1 configuration freeze. Searches cover `2019-01-01` through the recorded 2026 search cutoff date across four complementary sources:
 1. **Scopus / IEEE Xplore / CVF Open Access** (CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, AAAI)
-2. **PubMed / MEDLINE** (Medical imaging & clinical AI unlearning)
-3. **arXiv (`cs.CV`, `cs.LG`, `cs.CR`, `eess.IV`)** (2024–2026 preprints on object detection & dense unlearning, given rapid field velocity)
-4. **Forward & Backward Snowballing** (Semantic Scholar / Google Scholar citation graph from the `14` mandatory seed papers in `§3.2`)
+2. **PubMed / MEDLINE** (clinical radiology, dental, CT/MRI, histopathology, and federated hospital unlearning)
+3. **arXiv (`cs.CV`, `cs.LG`, `cs.CR`, `eess.IV`)** (essential for 2025–2026 detector/medical benchmarks including `Lethe` `arXiv:2608.01094` and `UOD-Bench`)
+4. **Bidirectional Citation Snowballing** (Semantic Scholar / Google Scholar backward references and forward citations from `SEED-01`–`SEED-16`)
 
-**Canonical Boolean Query Block (`Query-U1`: Object Detection & Dense Prediction Unlearning):**
-```text
-("machine unlearning" OR "selective forgetting" OR "concept erasure" OR "data removal" OR "cohort unlearning" OR "class unlearning")
-AND
-("object detection" OR "dense prediction" OR "YOLO" OR "Faster R-CNN" OR "DETR" OR "bounding box" OR "semantic segmentation" OR "instance segmentation")
-```
+**Exact Query Blocks (adapted to each database's field syntax and logged verbatim in `search_log.md`):**
 
-**Canonical Boolean Query Block (`Query-U2`: Medical Imaging & Multi-Site Clinical Unlearning):**
-```text
-("machine unlearning" OR "federated unlearning" OR "hospital unlearning" OR "client unlearning")
-AND
-("medical imaging" OR "radiograph" OR "X-ray" OR "panoramic" OR "dental" OR "CT" OR "MRI" OR "histopathology" OR "dermoscopy")
-```
-
-**Canonical Boolean Query Block (`Query-U3`: Unlearning Durability, Relearning & Privacy Evaluation):**
-```text
-("machine unlearning")
-AND
-("relearning attack" OR "jogging" OR "fine-tuning attack" OR "LiRA" OR "likelihood ratio attack" OR "gradient projection" OR "BatchNorm")
-```
+- **`Query-U1` (Object Detection & Dense Spatial Unlearning):**
+  ```text
+  ("machine unlearning" OR "selective forgetting" OR "class unlearning" OR "concept erasure" OR "data removal" OR "regional unlearning")
+  AND
+  ("object detection" OR "dense prediction" OR "YOLO" OR "Faster R-CNN" OR "DETR" OR "bounding box" OR "open-vocabulary detection" OR "instance segmentation")
+  ```
+- **`Query-U2` (Medical Imaging & Multi-Hospital / Federated Cohort Unlearning):**
+  ```text
+  ("machine unlearning" OR "federated unlearning" OR "client unlearning" OR "hospital unlearning" OR "cohort removal")
+  AND
+  ("medical imaging" OR "radiograph" OR "X-ray" OR "panoramic" OR "orthopantomogram" OR "dental" OR "CT" OR "MRI" OR "histopathology")
+  ```
+- **`Query-U3` (Parameter-Efficient Adapter, Subspace & Domain/BatchNorm Unlearning):**
+  ```text
+  ("machine unlearning")
+  AND
+  ("LoRA" OR "low-rank adaptation" OR "group sparse" OR "gradient projection" OR "orthogonal subspace" OR "BatchNorm" OR "domain shift")
+  ```
+- **`Query-U4` (Unlearning Evaluation, Calibrated MIA & Adversarial Relearning Durability):**
+  ```text
+  ("machine unlearning")
+  AND
+  ("relearning" OR "fine-tuning attack" OR "jogging" OR "LiRA" OR "likelihood ratio attack" OR "calibrated membership inference")
+  ```
 
 ---
 
-### 3.2 Mandatory Seed Corpus (`16` Core Methodological Anchors — Protocol p. 1 Priority First)
+## 3.2 Mandatory `16`-paper seed corpus (`SEED-01`–`SEED-16`)
 
-Per Protocol PDF p. 1 (*"Prior work to read first: GS-LoRA (CVPR 2024, class forgetting on COCO detection), the CVPR 2026 open-vocabulary detector unlearning paper (UOD-Bench), DELETE (CVPR 2025, decoupled distillation), SCU (AAAI 2026) and the Lethe federated medical unlearning benchmark (arXiv 2608.01094)"*), the systematic literature synthesis **must locate, verify, and extract** all `16` anchors below into `summaries/`:
+The five works named on `Protocol PDF p. 1` (`SEED-01`–`SEED-05`) have **highest priority** and must be read in full before `STEP-U10` locks `DEC-U09`:
 
-| Seed ID | Method / Paper Anchor | Primary Venue / Domain | Role in `EAU` Paper & Experimental Design |
+| Seed ID | Citation anchor | Venue / domain | Specific technical extraction required for `EAU` |
 | :--- | :--- | :--- | :--- |
-| `SEED-01` | **Zhao et al. (2024)** — ***GS-LoRA (Group-Sparse LoRA, incl. Class Forgetting on COCO Detection)*** | **CVPR 2024** | **Protocol #1 Priority & Mandatory Weeks 8–9 SOTA baseline (`STEP-U21`–`STEP-U22`)**; verify its published COCO object-detection adapter equations before coding `unlearn/gslora.py`. |
-| `SEED-02` | ***UOD-Bench* (2026)** — *Open-Vocabulary / Dense Object Detector Unlearning Benchmark* | **CVPR 2026** | **Protocol #2 Priority (`Rule 5`)**: compare open-vocabulary/regional detector unlearning assumptions against partial-label multi-hospital + sub-image co-occurrence (`UGAP01`, `UGAP03`). |
-| `SEED-03` | ***DELETE* (2025)** — *Decoupled Logit Distillation for Class Unlearning* | **CVPR 2025** | **Protocol #3 Priority**: contrast classifier decoupled logit distillation against `EAU`'s anchor-grid voting mask + DFL box preservation + logit `SmoothL1` (`DP1`–`DP3`). |
-| `SEED-04` | ***SCU* (2026)** — *Selective / Subspace Concept Unlearning* | **AAAI 2026** | **Protocol #4 Priority**: contrast concept/subspace erasure against `EAU`'s channel-space `RetainProjector` (`eigh` covariance GPM) + `StyleBank`. |
-| `SEED-05` | ***Lethe* (`arXiv:2608.01094`, 2026)** — *Federated Medical Unlearning Benchmark* | **arXiv 2026 (Medical)** | **Protocol #5 Priority**: defines the **`Lethe` regime** for `H1` (when site removal is invisible in task mAP and measurable only via MIA) and shows even gold retrained models relearn classes within a few epochs (`H4`, `relearn.py:3`). |
-| `SEED-06` | **Kurmanji et al. (2023)** — *SCRUB* | NeurIPS | Shipped baseline `scrub` (`unlearn/methods.py:209`); alternating forget-KL maximisation + retain-KL minimisation; lacks spatial anchor decoupling. |
-| `SEED-07` | **Fan et al. (2024)** — *SalUn (Saliency Unlearning)* | ICLR | Shipped baseline `salun` (`unlearn/methods.py:186`); top-`50%` forget-gradient weight saliency mask + random relabeling; toy smoke `dFr = 0.017` vs `0.002` for `EAU`. |
-| `SEED-08` | **Thudi et al. / Golatkar / NegGrad+** — *Bounded Gradient Ascent + Retain Descent* | NeurIPS / ICML | Shipped baseline `grad_ascent` (`unlearn/methods.py:164`, `alpha=0.5, ascent_cap=5.0`); image/box ascent expected to collapse co-occurring utility. |
-| `SEED-09` | **Bourtoule et al. (2021)** — *SISA Training* | IEEE S&P | Exact sharded unlearning foundation; explain why hospital-sharded SISA destroys cross-site rare-class pooling (`HC05_Implant`) in dense detectors. |
-| `SEED-10` | **Golatkar et al. (2020)** — *Eternal Sunshine / Fisher Scrubbing* | CVPR | Hessian/Fisher scrubbing family; prohibitive memory cost across dense multi-scale detection heads. |
-| `SEED-11` | **Saha et al. (2021)** — *Gradient Projection Memory (`GPM`)* | ICLR | Theoretical foundation of `EAU`'s channel-space `RetainProjector` (`unlearn/projection.py`): `eigh` covariance basis capturing `>= 95%` retain activation energy. |
-| `SEED-12` | **Carlini et al. (2022)** — *Membership Inference Attacks From First Principles (`LiRA`)* | IEEE S&P | Theoretical anchor for single-reference `gold_cal` (`loss_gold - loss_model`), `tpr@1%` / `tpr@5%` reporting, and optional `8–16` shadow-detector `LiRA` (`STEP-U25`). |
-| `SEED-13` | **Łucki et al. / Lynch et al. / Tarun et al. (2024)** — *Adversarial Relearning & Unlearning Fragility* | ICML / NeurIPS | Theoretical framing alongside `Lethe` for **`H4` relearning curves** and why head-only forgetting (`proj_head: false` or `suppress`) recovers within `1–3` epochs. |
-| `SEED-14` | **Li et al. (2017 / AdaBN)** & **Ioffe & Szegedy (2015)** — *Domain-Specific BatchNorm Statistics* | Pattern Recognition / ICML | Theoretical anchor for pre-unlearning `bn_recalibrate` (`DP4`, `H3`) and why multi-scanner domain signatures leak through running BN moments. |
-| `SEED-15` | **Clinical & Radiographic Machine Unlearning (`2023–2026`)** | MedIA / MICCAI / IEEE TMI | Position `EAU` within clinical X-ray, CT/MRI, and hospital cohort unlearning; verify panoramic dental detection unlearning gap (`Rule 5`). |
-| `SEED-16` | **Demšar (2006)** — *Statistical Comparisons of Classifiers over Multiple Data Sets* | JMLR | Canonical reference for Weeks 10 `Friedman` omnibus + `Nemenyi` critical-difference (`CD`) post-hoc rank analysis (`Protocol p. 7`). |
+| `SEED-01` | **Zhao et al. (2024)** — *GS-LoRA: Group-Sparse LoRA for Machine Unlearning* | **CVPR 2024** | **Protocol #1 Priority:** Extract exact group-lasso objective, rank/alpha settings, and **published COCO object-detection class-forgetting adapter placement** to govern `unlearn/gslora.py` (`STEP-U25`). |
+| `SEED-02` | ***UOD-Bench* (2026)** — *Open-Vocabulary / Object Detector Unlearning Benchmark* | **CVPR 2026** | **Protocol #2 Priority:** Audit task taxonomy, detector architectures, co-occurrence metrics, and whether partial-label multi-site or BN entanglement is addressed. |
+| `SEED-03` | ***DELETE* (2025)** — *Decoupled Logit Distillation for Class Unlearning* | **CVPR 2025** | **Protocol #3 Priority:** Compare classifier logit decoupling vs `EAU`'s anchor-grid voting mask (`IoU >= 0.30`), background mean + logit `SmoothL1`, and retained DFL KL (`DP1`–`DP3`). |
+| `SEED-04` | ***SCU* (2026)** — *Selective / Subspace Concept Unlearning* | **AAAI 2026** | **Protocol #4 Priority:** Compare subspace/gradient surgery mechanics against `EAU`'s channel-covariance `RetainProjector` (`eigh`, `energy=0.95`). |
+| `SEED-05` | ***Lethe* (`arXiv:2608.01094`, 2026)** — *Federated Medical Unlearning Benchmark* | **arXiv 2026** | **Protocol #5 Priority:** Extract exact definition of the **`Lethe` regime** (`H1`: site removal invisible in task mAP, visible only in MIA) and gold-model class recovery dynamics under `3`-epoch relearning (`H4`, `relearn.py:3`). |
+| `SEED-06` | **Kurmanji et al. (2023)** — *Towards Unbounded Machine Unlearning (`SCRUB`)* | NeurIPS 2023 | Verify alternating max-KL / min-KL teacher-student equations instantiated in `unlearn/methods.py:209-225`. |
+| `SEED-07` | **Fan et al. (2024)** — *SalUn: Empowering Machine Unlearning via Gradient-Based Weight Saliency* | ICLR 2024 | Verify top-`50%` forget-gradient magnitude mask + random-relabel equations instantiated in `unlearn/methods.py:186-201`. |
+| `SEED-08` | **Golatkar / Thudi / Kurmanji (`NegGrad+`)** — *Bounded Gradient Ascent + Retain Descent* | NeurIPS / ICML | Theoretical baseline for `grad_ascent` (`alpha=0.5, ascent_cap=5.0`, `unlearn/methods.py:164-175`) and Streisand over-unlearning. |
+| `SEED-09` | **Bourtoule et al. (2021)** — *Machine Unlearning (`SISA`)* | IEEE S&P 2021 | Explain why sharding by hospital destroys rare cross-site classes (`HC05_Implant` exists only on Sites `A` and `E`) and feature synergy. |
+| `SEED-10` | **Golatkar et al. (2020)** — *Eternal Sunshine of the Spotless Net* | CVPR 2020 | Contrast tractable channel-covariance projection against intractable full-network Fisher/Hessian inversion on `33,600`-anchor heads. |
+| `SEED-11` | **Saha et al. (2021)** — *Gradient Projection Memory (`GPM`) for Continual Learning* | ICLR 2021 | Mathematical foundation of `RetainProjector` (`unlearn/projection.py`) and justification for our channel-space covariance approximation (`Protocol pp. 5, 10`). |
+| `SEED-12` | **Carlini et al. (2022)** — *Membership Inference Attacks From First Principles (`LiRA`)* | IEEE S&P 2022 | Justify difficulty-calibrated `loss_gold - loss_model`, mandatory low-FPR reporting (`tpr@1%`, `tpr@5%`), and `8–16` shadow-detector `LiRA` (`STEP-U30`). |
+| `SEED-13` | **Łucki et al. / Lynch et al. (2024)** — *Adversarial Relearning & Unlearning Fragility* | ICML / NeurIPS | Mechanistic explanation of `H4` rapid `1`-epoch recovery when representation layers remain intact (`proj_head: false` vs `proj_head: true`). |
+| `SEED-14` | **Li et al. (2018, `AdaBN`) & Ioffe & Szegedy (2015)** — *Domain-Specific BatchNorm Statistics* | Pattern Recognition | Theoretical basis for pre-unlearning cumulative-average retain `bn_recalibrate` (`DP4`) and frozen BN during unlearning (`set_bn_eval`). |
+| `SEED-15` | **Medical Imaging Unlearning Corpus (`2023–2026`)** | MedIA / IEEE TMI / MICCAI | Verify what tasks (classification/segmentation vs 2D box detection) and modalities (chest X-ray, MRI, pathology vs dental OPG) prior clinical unlearning covers. |
+| `SEED-16` | **Demšar (2006)** — *Statistical Comparisons of Classifiers over Multiple Data Sets* | JMLR | Exact formulas for Iman–Davenport `Friedman` $F_F$, Nemenyi post-hoc `CD`, and Holm step-down Wilcoxon comparisons (`Protocol p. 7`). |
 
 ---
 
-### 3.3 Deduplication, Two-Stage Screening & Full-Text Extraction Protocol
+## 3.3 Deduplication, two-stage screening, quality appraisal, and extraction
 
-1. **Deduplication:** Normalize `DOI` (lowercase, stripped prefix) and normalized title Levenshtein ratio (`>= 0.94`) into `02_Literature/unlearning_systematic_search/papers.csv` (`UPAP0001`..`UPAPnnnn`).
-2. **Stage 1 Screening (Title & Abstract):** Both team members screen against explicit inclusion/exclusion codes logged in `screening.csv`:
-   - **Include (`INC`):** Proposes, evaluates, or attacks machine unlearning in (a) object detection / segmentation / dense prediction, (b) medical imaging (site/patient/class removal), or (c) foundational gradient/subspace/adapter/relearning/MIA methodology directly instantiated in our study.
-   - **Exclude (`EXC-LLM`):** Pure autoregressive LLM text/token unlearning with no vision, spatial, or subspace transferability.
-   - **Exclude (`EXC-GEN`):** Pure text-to-image diffusion prompt erasure (`Stable Diffusion` celebrity/NSFW erasure) unless introducing an adapter/subspace mechanism comparable to `GS-LoRA`.
-   - **Exclude (`EXC-NONPEER`):** Unverified blog posts, non-archival student reports without empirical benchmarks, or retracted articles.
-3. **Stage 2 Full-Text Extraction (`summaries/UPAPxxxx_<FirstAuthor>_<Year>.md`):** Every included core paper (`target 25–40` core papers) receives a structured extraction card recording:
-   - `Task Granularity` (`Image Classification` / `Semantic Seg` / `2D Object Detection` / `Federated Site`)
-   - `Unlearning Granularity` (`Sample` / `Class` / `Site-Domain`)
-   - `Spatial Co-Occurrence Handling` (`None - whole image` / `Box mask` / `Anchor-level`)
-   - `BatchNorm / Domain Shift Handling` (`Ignored` / `Frozen` / `Recalibrated` / `Style-marginalised`)
-   - `Evaluation Rigor` (`Retrain Gold?`, `Calibrated MIA / Low-FPR?`, `Relearning Attack?`, `Multi-seed CI?`)
-   - `Direct Implication for EAU`
+1. **Deduplication (`STEP-U08`):** Normalize `DOI` (lowercase, stripped URL prefix) and normalized title similarity (`>= 0.94`). Link arXiv preprints to published conference/journal versions under a single canonical `UPAPxxxx` record in `papers.csv` (`DuplicateOf` noted rather than double-counted).
+2. **Two-Stage Screening (`STEP-U09`):** Both Shabah (Reviewer 1) and Anik (Reviewer 2 / tie-breaker) log explicit codes in `screening.csv`:
+   - `INC-DET`: Direct 2D/3D object detection or dense spatial unlearning study.
+   - `INC-MED`: Medical/clinical imaging cohort, patient, or concept unlearning study.
+   - `INC-METH`: Core optimization, adapter (`GS-LoRA`), subspace (`GPM`), privacy (`LiRA`), BN (`AdaBN`), or statistical (`Demšar`) anchor instantiated in our pipeline.
+   - `EXC-LLM`: Autoregressive text/LLM token unlearning without spatial/vision transferability.
+   - `EXC-DIFF`: Text-to-image diffusion prompt erasure (`Stable Diffusion` style/celebrity erasure) lacking discriminative detector relevance.
+   - `EXC-TASK`: Generic continual learning or domain adaptation with zero forgetting/removal objective.
+   - `EXC-NONARCH`: Unverified blog posts, retracted preprints, or non-empirical summaries.
+3. **Full-Text Extraction & Methodological Quality Appraisal (`summaries/UPAPxxxx_<Author>_<Year>.md`):** Every included core paper (`target >= 25` studies) is appraised across `7` objective dimensions (never citation count): (i) task & spatial granularity, (ii) unlearning granularity (`sample` / `class` / `site`), (iii) co-occurring object protection, (iv) partial-label & BN handling, (v) exact retrained gold oracle presence, (vi) calibrated low-FPR MIA presence, and (vii) relearning durability test presence. Write `not reported` whenever a primary paper omits a detail.
 
 ---
 
-### 3.4 Methodological Gap-Testing Matrix (`UGAP01`–`UGAP06`)
+## 3.4 Falsifiable methodological gap-verification matrix (`UGAP01`–`UGAP06`)
 
-The literature review is structured as a **falsifiable gap test**, not passive summarization. `gap_synthesis_matrix.md` (`TAB-U01` in the paper) scores all prior work across six structural axes:
+Following Phase 1's strict gap-testing discipline, `UGAP01`–`UGAP06` are treated as **falsifiable literature propositions** tested in `STEP-U10` (`gap_synthesis_matrix.md` -> `TAB-U01`), with honest outcomes recorded as `supported-within-search`, `narrowed`, or `refuted`:
 
-| Gap ID | Structural Axis | Failure Mode of Existing Classifier / Naive Unlearning | How `EAU` & Our Study Resolve and Test It |
+| Gap ID | Structural axis | What `STEP-U09`–`U10` must test in prior literature | Possible honest outcome & `EAU` positioning |
 | :--- | :--- | :--- | :--- |
-| `UGAP01` | **Sub-Image Spatial Co-Occurrence** | Image-level gradient ascent / KL divergence (`NegGrad+`, `SCRUB`, `SalUn`) penalises the entire feature map or all anchors on $x \in \mathcal{D}_f$, destroying retained lesions co-occurring on the same radiograph. | Anchor-level voting mask $V_m$ (`IoU >= 0.30` or center-in-box) + separate region-balanced normalisation (`H2`, `Fc` vs `Fr`, `eau` vs `eau@no_decouple`). |
-| `UGAP02` | **Rank-Sensitive Detection Metric (`AP`) vs Probability Matching** | Standard probability-space KL on heavily imbalanced background sigmoid outputs (`p ~ 1e-4`) leaves top-ranked false-positive ordering distorted or numerically underflows. | Logit-space `SmoothL1` matching (`logit_weight=1.0`) + retained `DFL` distribution KL (`Design Point 2`). |
-| `UGAP03` | **Partial-Label Multi-Hospital Pooling** | Unannotated concepts on single-pathology cohorts (`Site D` periapical-only, `Site F` caries-only) act as false background during both base training and retain distillation. | `_MaskedBCE` site-concept mask during training + **per-image median logit distillation** on retain images (`Design Point 5`). |
-| `UGAP04` | **Scanner Photometry & BatchNorm Leakage** | Even after output suppression, site identity persists in BatchNorm running moments and scanner contrast/noise signatures; worse, running BN recalibration *after* unlearning resurrects forgotten detections (`0.0004 -> 0.025`). | **Pre-unlearning** cumulative-average retain `bn_recalibrate` (`Design Point 4`) + `StyleBank` retain-style marginalisation (`H3a`, `H3`). |
-| `UGAP05` | **Cosmetic Output Suppression vs True Unlearning** | Setting classifier bias to `-50` (`Suppress`) drives `F -> 0` instantaneously while leaving internal representations, calibrated MIA vulnerability, or 1-epoch relearning completely intact. | Explicit negative control `Suppress` (`H5`) + `gold_cal` MIA (`TPR@1%FPR`) + `3`-epoch adversarial relearning curve (`H4`). |
-| `UGAP06` | **Single-Task Toy Evaluation Without Gold Retraining** | Many unlearning papers omit exact retrained-from-scratch gold models across multiple seeds or test only synthetic CIFAR/MNIST splits. | `30` exact retrained-from-scratch gold detectors per architecture across `6` real clinical sites + `2` clinical classes + `10%` sample + `GS-LoRA` + `YOLOv8s` + `PASCAL VOC`. |
+| `UGAP01` | **Sub-image spatial co-occurrence** | Do `GS-LoRA` (COCO detection), `UOD-Bench`, or regional unlearning papers decouple voting anchors (`center ∪ IoU >= 0.30`) while preserving retained DFL box distributions on the same image? | Even where box-level detection unlearning exists (`GS-LoRA`, `UOD-Bench`), contrast exact anchor-voting + DFL preservation + partial-label hospital pooling honestly without claiming no detector unlearning exists! |
+| `UGAP02` | **Rank-based `AP` vs probability matching** | Do prior distillation unlearners (`SCRUB`, `DELETE`) address sigmoid vanishing gradients at `conf = 0.001` tail ranks in anchor-free detectors? | Position `DP1` (region-balanced `w_f=4.0`) + `DP2` (raw logit `SmoothL1`) as concrete engineering necessities verified by smoke/ablation evidence. |
+| `UGAP03` | **Partial-label multi-hospital pooling** | Does any prior detector or medical unlearning benchmark pool heterogeneous clinics with distinct annotated class subsets (`_MaskedBCE` + per-image median retain distillation `DP5`)? | Strong candidate for `supported-within-search`; verify carefully against `Lethe` and federated medical imaging papers. |
+| `UGAP04` | **Scanner photometry & BatchNorm timing** | Do prior site/client unlearning works test zero-step restyled teachers (`H3a`) or discover that *post-hoc* BN recalibration resurrects forgotten classes (`DP4`: `0.0004 -> 0.025`)? | Contrast `AdaBN` / federated BN reset against `EAU`'s pre-unlearning cumulative-average retain BN recalibration + `StyleBank`. |
+| `UGAP05` | **Superficial head suppression vs true gold parity** | How many detector/class unlearning papers report `AP_forget -> 0` without testing `suppress` (`bias = -50`), `KL_forget`, `tpr@1%` calibrated MIA, or `3`-epoch relearning? | Frame our multi-axis gold-distance protocol (`dF, dN, dR, dFc, dFr, dA, A_goldcal, KL_forget, d_relearn`) as a rigorous benchmark contribution even where hypotheses fail! |
+| `UGAP06` | **Multi-seed exact gold oracles across site, class & sample** | Do existing studies train `30` exact multi-seed gold detectors per architecture across `6` clinical cohorts + `2` architectures + natural scenes? | Quantify exact oracle scale (`30` `YOLO11s` + `YOLOv8s` + `VOC`) and non-parametric `Friedman + Nemenyi` statistical power. |
 
 ---
 
-### 3.5 Novelty Claim Discipline & Forbidden Overclaims
+## 3.5 Novelty claim discipline and forbidden overclaims
 
-To survive rigorous Q1 peer review without provoking reviewer backlash:
-- **Permitted, Evidence-Backed Claims:**
-  1. First systematic benchmark of **site, class, and sample machine unlearning** on a multi-institutional clinical object detection pool (`6` dental radiography cohorts, `7,457` OPGs) with **partial-label site masking** and **exact multi-seed gold retraining oracles**.
-  2. Formal characterization of the **three entanglement modes in dense detectors** (sub-image object co-occurrence, scanner/BatchNorm domain statistics, and shared neck/head parameter subspaces) alongside the **five critical engineering design points** required to prevent catastrophic retain collapse or post-hoc BN resurrection.
-  3. Honest, pre-registered empirical audit of **style-driven memorisation (`H3a`)** and **feature-space relearning fragility (`H4`)**, verified across two detector architectures (`YOLO11s`, `YOLOv8s`), an adapted CVPR-2024 baseline (`GS-LoRA`), and natural-scene co-occurring objects (`PASCAL VOC`).
-- **Strictly Forbidden Overclaims:**
-  - **NEVER** claim *"provable / certified $(\epsilon, \delta)$ unlearning"* — `EAU` is an **empirical, approximate deep detector unlearning algorithm** audited against gold retraining.
-  - **NEVER** claim *"first machine unlearning paper in medical imaging"* — prior works exist in medical classification/segmentation; our novelty is specifically **entanglement-aware dense object detection unlearning across partial-label multi-site cohorts, co-occurring sub-image classes, and adversarial relearning audits**.
-  - **NEVER** claim clinical readiness or diagnostic superiority over radiologists.
+- **Mandatory Pre-Condition (`Rule 5`):** Zero `"first"` claims appear anywhere until `gap_synthesis_matrix.md` (`STEP-U10`) is reviewed at `GATE0`. Because `GS-LoRA` (CVPR 2024) and `UOD-Bench` (CVPR 2026) already study object-detection unlearning, **never claim "first object detection unlearning method."** Instead, state bounded, verifiable contributions: *(i)* unified multi-granularity (**site, class, and sample**) unlearning on a **partial-label multi-institutional clinical detector pool**, *(ii)* mechanistic isolation of **entanglement modes and five dense-head design points (`DP1`–`DP5`)**, and *(iii)* pre-registered, gold-calibrated evaluation including **honest negative/fragility reporting (`Lethe` regime & `H4` relearning)**.
+- **Forbidden Overclaims:** Never claim $(\epsilon,\delta)$-DP certification, legal GDPR compliance certification on its own, irreversible weight erasure if `H4` rebounds, or clinical diagnostic readiness.
 
 ---
 
-## 4. Multi-Site Data Custody, Pooling, Partial-Label Masking & Verified Baseline Ledger
+<a id="os-04"></a>
+# 4. Multi-site data custody, canonical hygiene, partial-label masking, and split OS
 
-### 4.1 Verified Six-Cohort Canonical OPG Pool (`7,457` Images, `7,451` `GroupID`s)
+## 4.1 Verified six-cohort canonical OPG pool (`7,457` radiographs, `7,451` `GroupID`s)
 
-All data provenance inherits deterministically from Phase 1's patient/component-grouped custody (`03_Data_Custody/splits/SPLIT0001..SPLIT0006`) and was programmatically verified in Step 3 (`03_Data_Custody/harmonise_audit.json`, `status = PASS`). No raw uncurated folders (`45.7 GB` raw archives) are ever mounted by `odunlearn`; strictly the **`7,457` canonical preprocessed radiographs** (`6.014 GB`) are included.
+All data custody inherits from Phase 1's audited releases (`REL0001`–`REL0006`) and grouped partitions (`SPLIT0001`–`SPLIT0006`), verified programmatically in `STEP-U03` ([`03_Data_Custody/harmonise_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/harmonise_audit.json), `status: PASS`). Raw `45.7 GB` uncurated archives remain untouched outside `E:\OPG_Unlearning\`.
 
-| Site ID | Phase 1 Dataset / Release | Clinical Origin & Population | License | Train OPGs | Val OPGs | Internal Test OPGs | External Holdout | Total Canonical OPGs | Annotated Shared Concepts (`HC01`–`HC05` Mask) | Special Hygiene / Custody Properties |
-| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
-| **Site A** | `DS0001` / `REL0001` (UMFIH) | Cluj-Napoca, Romania (Adult clinical) | `CC-BY-4.0` | `994` | `214` | `208` | `178` | **`1,594`** | **All 5:** `HC01, HC02, HC03, HC04, HC05` `[1,1,1,1,1]` | `CLS0012` (`0` instances) dropped in Phase 1; `178` chronological `2024` external holdout; **Site A `val` (`214`) is the sole `StyleBank` calibration split (`Rule 2`)**. |
-| **Site B** | `DS0002` / `REL0002` (DENTEX) | Istanbul, Türkiye (Multi-expert challenge) | `CC-BY-NC-SA-4.0` | `493` | `106` | `106` | `0` | **`705`** | **3 of 5:** `HC01, HC02, HC03` `[1,1,1,0,0]` | Preserves `27` `reviewed_empty` true-negative OPGs (`0` boxes); whole-tooth caries boxes; **non-commercial share-alike license**. |
-| **Site C** | `DS0003` / `REL0003` (BDC/BDR) | Dhaka, Bangladesh (Adult clinical) | `CC-BY-4.0` | `163` | `34` | `33` | `0` | **`230`** | **4 of 5:** `HC01, HC02, HC03, HC04` `[1,1,1,1,0]` | EXIF metadata stripped + box-safe corner clinic watermark masked; `1` RGBA image (`v60.png`) converted to 3-channel RGB; selective `Healthy_Tooth` dropped (`null`). |
-| **Site D** | `DS0004` / `REL0004` (Hanoi PAI) | Hanoi, Vietnam (Endodontic PAI 3–5) | `CC-BY-NC-4.0` | `2,707` | `578` | `578` | `0` | **`3,863`** | **1 of 5:** `HC02` only `[0,1,0,0,0]` | Largest cohort (`51.8%` of pool) yet single-concept annotated (`PAI 3/4/5 -> HC02_Periapical`); **stress-tests majority-cohort unlearning (`site-D` removes `53.0%` of train!)**. |
-| **Site E** | `DS0005` / `REL0005` (AU-OPG) | Ajman, UAE (Adult clinical, OBB->AABB) | `CC-BY-4.0` | `628` | `134` | `133` | `0` | **`895`** | **4 of 5:** `HC01, HC03, HC04, HC05` `[1,0,1,1,1]` | Oriented boxes (`OBB`) converted to tight `AABB` in `REL0005`; second source of `HC05_Implant` alongside Site A. |
-| **Site F** | `DS0006` / `REL0006` (MD-OPG) | Mashhad, Iran (Pediatric mixed dentition) | `CC-BY-4.0` | `121` | `25` | `24` | `0` | **`170`** | **1 of 5:** `HC01` only `[1,0,0,0,0]` | `66.2%` black letterbox border autocropped with exact bounding-box rescaling; smallest & pediatric domain-shifted site (`site-F`). |
-| **POOLED** | **`SPLIT0001`–`SPLIT0006`** | **6 Countries, 6 Scanners/Clinics** | **Mixed (`NC-SA` bound)** | **`5,106`** | **`1,091`** | **`1,082`** | **`178`** | **`7,457`** | **Site-specific binary mask $m(s) \in \{0,1\}^5$** | **`7,451` unique `GroupID`s; `0` cross-split leaks; `0` missing files; `0` invalid boxes.** |
+| Site | Phase 1 IDs & cohort | Country & clinical context | License | Train | Val | Test | External | Total OPGs | Annotated shared concepts & mask $m(s)$ | Verified hygiene & cohort properties |
+| :---: | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- | :--- |
+| **`A`** | `DS0001` / `REL0001` (UMFIH) | Cluj-Napoca, Romania (Adult university clinic) | `CC-BY-4.0` | `994` | `214` | `208` | `178` | **`1,594`** | `HC01..HC05` `[1,1,1,1,1]` | `CLS0012` (`0` boxes) excluded in Phase 1; `178` `2024` chronological `external` holdout kept unused by default; **`Site A val` (`214`) is sole `Rule 2` calibration split**. |
+| **`B`** | `DS0002` / `REL0002` (DENTEX) | Istanbul, Türkiye (Challenge multi-expert) | `CC-BY-NC-SA-4.0` | `493` | `106` | `106` | `0` | **`705`** | `HC01, HC02, HC03` `[1,1,1,0,0]` | Retains `27` `reviewed_empty` true-negative OPGs; tooth-level caries boxes; **authentic `NC-SA` license-withdrawal test case (`PF14`)**. |
+| **`C`** | `DS0003` / `REL0003` (BDC/BDR) | Dhaka, Bangladesh (Adult clinical) | `CC-BY-4.0` | `163` | `34` | `33` | `0` | **`230`** | `HC01..HC04` `[1,1,1,1,0]` | EXIF stripped + box-safe corner clinic watermark masked; `1` RGBA image (`v60.png`) converted to 3-channel RGB; selective `Healthy_Tooth` dropped. |
+| **`D`** | `DS0004` / `REL0004` (Hanoi PAI) | Hanoi, Vietnam (Endodontic PAI 3–5) | `CC-BY-NC-4.0` | `2,707` | `578` | `578` | `0` | **`3,863`** | `HC02` only `[0,1,0,0,0]` | **`51.8%` of pool (`53.0%` of train)** yet single-class annotated (`PAI 3–5 -> HC02_Periapical`); `CC-BY-NC` pixel-figure exclusion; stress-tests majority-cohort removal (`|D_f| > |D_r|`). |
+| **`E`** | `DS0005` / `REL0005` (AU-OPG) | Ajman, UAE (Adult clinical, OBB->AABB) | `CC-BY-4.0` | `628` | `134` | `133` | `0` | **`895`** | `HC01, HC03, HC04, HC05` `[1,0,1,1,1]` | Oriented bounding boxes (`OBB`) converted to tight `AABB` in `REL0005`; second of only two cohorts annotating `HC05_Implant` (with Site `A`). |
+| **`F`** | `DS0006` / `REL0006` (MD-OPG) | Mashhad, Iran (Pediatric mixed dentition) | `CC-BY-4.0` | `121` | `25` | `24` | `0` | **`170`** | `HC01` only `[1,0,0,0,0]` | `66.2%` black letterbox border autocropped with exact normalized box rescaling; `5.37%` Phase 1 mAP@0.50 -> **natural corrective-unlearning case (`PF14`)**. |
+| **ALL** | **`SPLIT0001`–`0006`** | **6 Countries, 6 Distinct Scanners** | **Mixed (`NC-SA` bound)** | **`5,106`** | **`1,091`** | **`1,082`** | **`178`** | **`7,457`** | **Dynamic per-site mask** | **`7,451` unique `GroupID`s; `0` straddling groups; `0` missing files; `0` out-of-bounds boxes.** |
 
 ---
 
-### 4.2 Verified `34/34` Local-to-Harmonised Class Mapping (`harmonise_opg.yaml` ↔ `classes.csv`)
+## 4.2 Verified `34/34` local-to-harmonised class mapping (`harmonise_opg.yaml` ↔ `classes.csv`)
 
-Every single local class index in `odunlearn/configs/harmonise_opg.yaml` (`SHA-256: 89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a`) was programmatically cross-checked in Step 3 against `03_Data_Custody/classes.csv` (`SHA-256: c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`), confirming **`34/34` `EXACT_MATCH` entries**:
+Audited in `03_Data_Custody/harmonise_audit.json` (`verified_class_indices = "34/34"`):
 
-| Site (`Track`) | Local YOLO Index | Phase 1 `ClassID` | Source Class Name | Harmonised Target (`HC01`–`HC05` or `null`) | Pooled Index (`0`–`4`) | Verification Status |
-| :--- | :---: | :--- | :--- | :--- | :---: | :--- |
+| Site (`Track`) | Local index | Phase 1 `ClassID` | Source class name | Harmonised target (`HC01`–`HC05` or `null`) | Pooled index | Audit status |
+| :---: | :---: | :--- | :--- | :--- | :---: | :---: |
 | `A` (`TrackA`) | `0` | `CLS0001` | `DS0001_Implant` | `HC05_Implant` | `4` | `EXACT_MATCH` |
-| `A` (`TrackA`) | `1..3` | `CLS0002..0004` | `Prosthetic_Restoration`, `Obturation`, `Endodontic_Treatment` | `null` (dropped, non-shared) | — | `EXACT_MATCH` |
+| `A` (`TrackA`) | `1, 2, 3` | `CLS0002..0004` | `Prosthetic_Restoration`, `Obturation`, `Endodontic_Treatment` | `null` (non-shared restorative, dropped) | — | `EXACT_MATCH` |
 | `A` (`TrackA`) | `4` | `CLS0005` | `DS0001_Carious_Lesion` | `HC01_Caries` | `0` | `EXACT_MATCH` |
-| `A` (`TrackA`) | `5` | `CLS0006` | `DS0001_Bone_Resorption` | `null` (dropped, non-shared) | — | `EXACT_MATCH` |
+| `A` (`TrackA`) | `5` | `CLS0006` | `DS0001_Bone_Resorption` | `null` (single-site, dropped) | — | `EXACT_MATCH` |
 | `A` (`TrackA`) | `6` | `CLS0007` | `DS0001_Impacted_Tooth` | `HC03_Impacted` | `2` | `EXACT_MATCH` |
 | `A` (`TrackA`) | `7` | `CLS0008` | `DS0001_Apical_Periodontitis` | `HC02_Periapical` | `1` | `EXACT_MATCH` |
 | `A` (`TrackA`) | `8` | `CLS0009` | `DS0001_Root_Fragment` | `HC04_ResidualRoot` | `3` | `EXACT_MATCH` |
-| `A` (`TrackA`) | `9..12` | `CLS0010,11,13,14` | `Furcation`, `Apical_Surgery`, `Orthodontic_Device`, `Surgical_Device` | `null` (dropped; `CLS0012` excluded) | — | `EXACT_MATCH` |
+| `A` (`TrackA`) | `9..12` | `CLS0010,11,13,14` | `Furcation`, `Apical_Surgery`, `Orthodontic_Device`, `Surgical_Device` | `null` (single-site; `CLS0012` dropped in Phase 1) | — | `EXACT_MATCH` |
 | `B` (`TrackB`) | `0` | `CLS0015` | `DS0002_Impacted` | `HC03_Impacted` | `2` | `EXACT_MATCH` |
 | `B` (`TrackB`) | `1` | `CLS0016` | `DS0002_Caries` | `HC01_Caries` | `0` | `EXACT_MATCH` |
 | `B` (`TrackB`) | `2` | `CLS0017` | `DS0002_Periapical_Lesion` | `HC02_Periapical` | `1` | `EXACT_MATCH` |
@@ -539,624 +532,929 @@ Every single local class index in `odunlearn/configs/harmonise_opg.yaml` (`SHA-2
 | `C` (`TrackC`) | `0` | `CLS0019` | `DS0003_Caries_Tooth` | `HC01_Caries` | `0` | `EXACT_MATCH` |
 | `C` (`TrackC`) | `1` | `CLS0020` | `DS0003_Infection_Tooth` | `HC02_Periapical` | `1` | `EXACT_MATCH` |
 | `C` (`TrackC`) | `2` | `CLS0021` | `DS0003_Impacted_Tooth` | `HC03_Impacted` | `2` | `EXACT_MATCH` |
-| `C` (`TrackC`) | `3` | `CLS0022` | `DS0003_Fractured_Tooth` | `null` (dropped, single-site) | — | `EXACT_MATCH` |
+| `C` (`TrackC`) | `3` | `CLS0022` | `DS0003_Fractured_Tooth` | `null` (single-site, dropped) | — | `EXACT_MATCH` |
 | `C` (`TrackC`) | `4` | `CLS0023` | `DS0003_BDC_BDR` | `HC04_ResidualRoot` | `3` | `EXACT_MATCH` |
 | `C` (`TrackC`) | `5` | `CLS0024` | `DS0003_Healthy_Tooth` | `null` (selective negative, dropped) | — | `EXACT_MATCH` |
-| `D` (`TrackD`) | `0..2` | `CLS0025..0027` | `DS0004_PAI_3`, `DS0004_PAI_4`, `DS0004_PAI_5` | `HC02_Periapical` | `1` | `EXACT_MATCH` |
-| `E` (`TrackE`) | `0..1` | `CLS0028..0029` | `DS0005_Filled_Tooth`, `DS0005_Crowned_Tooth` | `null` (dropped, non-shared) | — | `EXACT_MATCH` |
+| `D` (`TrackD`) | `0, 1, 2` | `CLS0025..0027` | `DS0004_PAI_3`, `DS0004_PAI_4`, `DS0004_PAI_5` | `HC02_Periapical` | `1` | `EXACT_MATCH` |
+| `E` (`TrackE`) | `0, 1` | `CLS0028..0029` | `DS0005_Filled_Tooth`, `DS0005_Crowned_Tooth` | `null` (non-shared restorative, dropped) | — | `EXACT_MATCH` |
 | `E` (`TrackE`) | `2` | `CLS0030` | `DS0005_Retained_Root` | `HC04_ResidualRoot` | `3` | `EXACT_MATCH` |
 | `E` (`TrackE`) | `3` | `CLS0031` | `DS0005_Cavitated_Tooth` | `HC01_Caries` | `0` | `EXACT_MATCH` |
 | `E` (`TrackE`) | `4` | `CLS0032` | `DS0005_Implant` | `HC05_Implant` | `4` | `EXACT_MATCH` |
 | `E` (`TrackE`) | `5` | `CLS0033` | `DS0005_Impacted_Tooth` | `HC03_Impacted` | `2` | `EXACT_MATCH` |
-| `F` (`TrackF`) | `0..1` | `CLS0034..0035` | `DS0006_Proximal_Caries`, `DS0006_Occlusal_Caries` | `HC01_Caries` | `0` | `EXACT_MATCH` |
-
-**Critical Distinction (`null` vs Unannotated Shared Class):** When a source class maps to `null` (e.g., `DS0001_Obturation`), its bounding box is dropped because `Obturation` is **not** one of the `5` output channels of the pooled detector. Conversely, when a site does **not** annotate one of the `5` shared classes (e.g., `Site D` never annotates `HC01_Caries`, `HC03_Impacted`, `HC04_ResidualRoot`, or `HC05_Implant`), `_MaskedBCE` zeroes out BCE loss on those `4` channels for every `Site D` image so unannotated implants/caries on `Site D` radiographs are **never** penalised as background!
+| `F` (`TrackF`) | `0, 1` | `CLS0034..0035` | `DS0006_Proximal_Caries`, `DS0006_Occlusal_Caries` | `HC01_Caries` | `0` | `EXACT_MATCH` |
 
 ---
 
-### 4.3 Harmonised `HC01`–`HC05` Box Distribution & Taxonomic Heterogeneity Disclosure
+## 4.3 Harmonised `HC01`–`HC05` box distribution and taxonomic heterogeneity disclosure
 
-Across the `7,457` canonical OPGs, `41,103` source-track annotations map cleanly to **`21,167` harmonised `HC01`–`HC05` bounding boxes**:
-
-| Pooled Index | Harmonised Concept ID | Total Boxes (`7,457` OPGs) | Contributing Sites | Box Granularity & Clinical Unlearning Role |
-| :---: | :--- | ---: | :--- | :--- |
-| `0` | `HC01_Caries` | **`7,703`** | `A, B, C, E, F` (`5` sites) | **High-entanglement class target (`class-HC01_Caries`)**: combines focal radiolucency boxes (`A, F`) with whole-tooth/crown boxes (`B, C, E`) and co-occurs heavily with retained classes on `69.8%` of its training images. |
-| `1` | `HC02_Periapical` | **`7,890`** | `A, B, C, D` (`4` sites) | Largest pathology concept (`37.3%` of pooled boxes); heavily dominated by `Site D` (`PAI 3–5`), making `site-D` unlearning a direct stress test of retained `A/B/C` periapical generalisation. |
-| `2` | `HC03_Impacted` | **`2,266`** | `A, B, C, E` (`4` sites) | High-agreement whole-tooth morphological concept (`Phase 1` benchmark `> 86%`–`96%` `AP@50`); crucial co-occurring retained structure during `HC01` / `HC05` unlearning. |
-| `3` | `HC04_ResidualRoot` | **`2,302`** | `A, C, E` (`3` sites) | Retained root fragments / `BDC-BDR`; tests retention stability on medium-prevalence pathology. |
-| `4` | `HC05_Implant` | **`1,006`** | `A, E` (`2` sites only) | **Low-entanglement / high-contrast class target (`class-HC05_Implant`)**: bright metallic fixtures annotated only on `Site A` and `Site E`; contrasts sharply with radiolucent `HC01_Caries`. |
-| **Total** | **`5` Shared Concepts** | **`21,167`** | **All `6` Sites** | **Zero out-of-bounds boxes (`0` invalid); verified visually in `data/qa_canonical_6site_overlays.jpg`.** |
-
-**Mandatory Manuscript Disclosure (`Taxonomic Heterogeneity`):** Following Phase 1's discovery, Manuscript §3.1 and §4.2 must explicitly note that `HC01_Caries` pools focal lesion boxes (`Sites A, F`) with tooth-level caries boxes (`Sites B, C, E`). In an unlearning study, this heterogeneity is an **analytic asset**: it mirrors real multi-hospital consortia where inconsistent box conventions motivate selective class/cohort unlearning, and all `|F - F_gold|` and `|R - R_gold|` comparisons remain 100% controlled because `original`, `gold`, and `unlearned` models are evaluated against the identical site-consistent ground truth.
+| Pooled index | Harmonised class | Total boxes (`7,457` OPGs) | Annotating sites | Unannotated sites (masked `0` in `_MaskedBCE` & dropped at eval) | Morphological & entanglement profile |
+| :---: | :--- | ---: | :---: | :---: | :--- |
+| `0` | `HC01_Caries` | **`7,703`** | `A, B, C, E, F` (`5`) | `D` (`3,863` OPGs) | Subtle radiolucency; **lesion-level boxes in `A, F` vs whole-tooth boxes in `B, C, E` (`PF09`)**; `69.8%` of Caries train OPGs co-host retained boxes (`H2` high-entanglement target). |
+| `1` | `HC02_Periapical` | **`7,890`** | `A, B, C, D` (`4`) | `E, F` (`1,065` OPGs) | Apical radiolucency / PAI 3–5; heavily represented in `Site D`, testing cross-site retention on `A, B, C` when `site-D` is removed. |
+| `2` | `HC03_Impacted` | **`2,266`** | `A, B, C, E` (`4`) | `D, F` (`4,033` OPGs) | High-agreement unerupted/impacted whole-tooth target; key co-occurring retained structure on adult OPGs. |
+| `3` | `HC04_ResidualRoot` | **`2,302`** | `A, C, E` (`3`) | `B, D, F` (`4,738` OPGs) | Retained root fragments / `BDC-BDR`; medium-support retained pathology. |
+| `4` | `HC05_Implant` | **`1,006`** | `A, E` (`2`) | `B, C, D, F` (`4,968` OPGs) | Radiopaque titanium fixture; spatially isolated & high-contrast (`H2` low-entanglement contrast target; removing `site-A` or `site-E` leaves only `1` implant site!). |
+| **Total** | **`5` Shared Classes** | **`21,167`** | **All `6` Sites** | **Handled via `masking.REGISTRY`** | **Mapped from `41,103` source boxes (`19,936` non-shared `null` boxes cleanly stripped).** |
 
 ---
 
-### 4.4 Verified Real Unlearning Request Denominators (`9/9` Requests, Seed `0`)
+## 4.4 Verified real unlearning request denominators (`9/9` requests, Seed `0`)
 
-Verified programmatically in Step 4 (`scripts_opg/verify_real_requests.py` -> `03_Data_Custody/real_requests_audit.json`) across the `5,106` train, `1,091` val, and `1,082` internal test OPGs:
+Verified in [`03_Data_Custody/real_requests_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/real_requests_audit.json) (`full_train = 5,106`, `full_val = 1,091`, `internal_test = 1,082`):
 
-| Request ID (`rid`) | Request Family | `gold_train` | `gold_val` | Forget Set `|D_f|` (Train) | Retain Set `|D_r|` (Train) | MIA `nonmember` (Val+Test) | `test_forget` (`F` Eval) | `test_retain` (`R` Eval) | Unlearning Step Budget (`5 * ceil(|D_f|/8)`) | Scientific Stress-Test Role |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `site-A` | Site (`Romania`) | `4,112` | `877` | `994` | `4,112` | `422` (`214v+208t`) | `208` | `874` | `625` steps | Full 5-class hospital removal (`19.5%` of train; leaves `Site E` as sole `Implant` teacher!). |
-| `site-B` | Site (`Türkiye`) | `4,613` | `985` | `493` | `4,613` | `212` (`106v+106t`) | `106` | `976` | `310` steps | Authentic `CC-BY-NC-SA` license-revocation scenario (`9.7%` of train; includes `27` empty OPGs). |
-| `site-C` | Site (`Bangladesh`) | `4,943` | `1,057` | `163` | `4,943` | `67` (`34v+33t`) | `33` | `1,049` | `105` steps | Small adult clinical cohort removal (`3.2%` of train). |
-| `site-D` | Site (`Vietnam`) | `2,399` | `513` | **`2,707`** | `2,399` | `1,156` (`578v+578t`) | `578` | `504` | `1,695` steps | **Extreme majority-site removal (`53.0%` of train!)** — tests whether approximate unlearning holds when `|D_f| > |D_r|`. |
-| `site-E` | Site (`UAE`) | `4,478` | `957` | `628` | `4,478` | `267` (`134v+133t`) | `133` | `949` | `395` steps | Removes second `Implant` cohort (`12.3%` of train; leaves `Site A` as sole `Implant` site). |
-| `site-F` | Site (`Iran Ped.`) | `4,985` | `1,066` | **`121`** | `4,985` | `49` (`25v+24t`) | `24` | `1,058` | `80` steps | **Corrective pediatric/domain-outlier removal (`2.4%` of train)**; smallest forget budget (`80` steps). |
-| `class-HC05_Implant` | Class (`index 4`) | `5,106`* | `1,091`* | `216` | `4,890` | `47` (test w/ `HC05`) | `47` | `1,082` | `135` steps | High-contrast metallic fixture erasure; `gold` strips `HC05` boxes on all `5,106` train OPGs (`class_gold_mode: negative`). |
-| `class-HC01_Caries` | Class (`index 0`) | `5,106`* | `1,091`* | **`1,549`** | `3,557` | `327` (test w/ `HC01`) | `327` | `1,082` | `970` steps | **Maximum spatial entanglement test (`H2`)**: subtle radiolucency across `30.3%` of train OPGs with massive co-occurring retained pathology. |
-| `sample-0.1-s0` | Sample (`10%`, s0) | `4,595` | `1,091` | `511` | `4,595` | `1,082` (all test) | `1,082` | `1,082` | `320` steps | Stratified `10%` patient/image right-to-be-forgotten baseline (`|D_f|=511` across all 6 sites). |
-
-*\*Note on Class Gold Training (`PF08`):* Under `class_gold_mode: negative`, `gold_train` keeps all `5,106` radiographs (`gold_val = 1,091`) with target-class boxes deleted from `.txt` labels, ensuring the gold oracle learns to treat implants/caries as background while keeping every co-occurring retained lesion on those exact radiographs.
+| Request ID (`rid`) | Kind | `gold_train` | `gold_val` | `forget` (`|D_f|`) | `retain` (`|D_r|`) | `nonmember` (`MIA` neg) | `test_forget` | `test_retain` | Unlearn steps (`5 * ceil(|D_f|/8)`) | Analytical role in benchmark |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `site-A` | `site` | `4,112` | `877` | `994` (`19.5%`) | `4,112` | `422` (`214v+208t`) | `208` | `874` | `625` | Removes largest full-5-class hospital; leaves `Site E` as sole `HC05` teacher. |
+| `site-B` | `site` | `4,613` | `985` | `493` (`9.7%`) | `4,613` | `212` (`106v+106t`) | `106` | `976` | `310` | Authentic `CC-BY-NC-SA` license-withdrawal scenario (`DENTEX`); selected site for shadow `LiRA`. |
+| `site-C` | `site` | `4,943` | `1,057` | `163` (`3.2%`) | `4,943` | `67` (`34v+33t`) | `33` | `1,049` | `105` | Small adult clinical cohort removal (`Bangladesh`). |
+| `site-D` | `site` | `2,399` | `513` | **`2,707` (`53.0%`)** | `2,399` | `1,156` (`578v+578t`) | `578` | `504` | `1,695` | **Extreme majority-cohort removal (`|D_f| > |D_r|`)** — tests boundary of approximate unlearning. |
+| `site-E` | `site` | `4,478` | `957` | `628` (`12.3%`) | `4,478` | `267` (`134v+133t`) | `133` | `949` | `395` | Removes UAE cohort (`OBB->AABB`); leaves `Site A` as sole `HC05` teacher. |
+| `site-F` | `site` | `4,985` | `1,066` | **`121` (`2.4%`)** | `4,985` | `49` (`25v+24t`) | `24` | `1,058` | `80` | **Corrective pediatric outlier removal (`5.37%` Phase 1 mAP)**; smallest step budget (`80` steps). |
+| `class-HC05_Implant` | `class` | `5,106` (`neg`) | `1,091` (`neg`) | `216` (`4.2%`) | `4,890` | `47` (`test` w/ `HC05`) | `47` | `1,082` | `135` | High-contrast spatially isolated class removal (`H2` easy localiser + shadow `LiRA` class target). |
+| `class-HC01_Caries` | `class` | `5,106` (`neg`) | `1,091` (`neg`) | **`1,549` (`30.3%`)** | `3,557` | `327` (`test` w/ `HC01`) | `327` | `1,082` | `970` | **Primary `H2` high-entanglement testbed** (`1,081 / 1,549 = 69.8%` of forget train OPGs carry retained boxes!). |
+| `sample-0.1-s<k>` | `sample` | `4,595` | `1,091` | `511` (`10.0%`) | `4,595` | `1,082` (all `test`) | `1,082` | `1,082` | `320` | Site-stratified `10%` `GroupID` subset (`seed 0` counts shown) + **`H5` non-inferiority negative control**. |
 
 ---
 
-### 4.5 Partial-Label Site-Masking Mathematics (`REGISTRY` & `_MaskedBCE` in `masking.py`)
+## 4.5 Partial-label site-masking mathematics (`masking.REGISTRY` & `_MaskedBCE`)
 
-Let $\mathcal{C} = \{0, 1, 2, 3, 4\}$ denote the `5` shared harmonised concepts (`HC01`–`HC05`), and let each image $x_i$ originate from site $s_i \in \{A, B, C, D, E, F\}$ with known annotated concept subset $\mathcal{C}_{s_i} \subseteq \mathcal{C}$ defined in `harmonise_opg.yaml` (`site_classes`) and binary indicator vector $m(s_i) \in \{0, 1\}^5$. For a batch of $B$ images evaluated across $M$ spatial anchor locations (e.g., $M = 33{,}600$ at $1280\times 1280$ across strides $\{8, 16, 32\}$), Ultralytics `v8DetectionLoss` produces raw classification logits $Z \in \mathbb{R}^{B \times M \times 5}$ and task-aligned soft target scores $T \in [0, 1]^{B \times M \times 5}$.
-
-Standard `BCEWithLogitsLoss(reduction='none')` penalises every channel $c \in \mathcal{C}$ where $T_{b,a,c} = 0$, falsely teaching the detector that unannotated implants on `Site B` or unannotated caries on `Site D` are negative background. `odunlearn/odunlearn/masking.py:21-92` hooks `v8DetectionLoss.bce` with `_MaskedBCE`:
-
-$$\mathcal{L}_{\text{cls}}^{\text{masked}}(Z, T; m) = \frac{1}{\max\left(\sum_{b,a,c} T_{b,a,c},\; 1\right)} \sum_{b=1}^{B} \sum_{a=1}^{M} \sum_{c=0}^{4} m_{b,c} \cdot \ell_{\text{BCE}}\!\left(Z_{b,a,c},\, T_{b,a,c}\right)$$
-
-where:
-1. `_Registry` (`masking.REGISTRY`) is configured in memory with `(site_of, site_classes, nc=5, global_ignore)` (`masking.py:27-36`, indexing both symlink/pooled paths and `os.path.realpath`). During `MaskedDetectionLoss.__call__`, `REGISTRY.mask_for(batch["im_file"], device)` builds the `(B, 1, 5)` mask tensor on the fly (zeroing any `global_ignore` channels as well when `class_gold_mode == "ignore"`) and attaches it to `self.bce.mask` (`masking.py:72-78`)—requiring **zero extra `.npy` mask files on disk**.
-2. Bounding-box regression ($\mathcal{L}_{\text{box}}$, CIoU) and Distribution Focal Loss ($\mathcal{L}_{\text{dfl}}$) operate exclusively on positive matched ground-truth anchors (`fg_mask`), which by construction belong only to annotated classes ($m_{b,c} = 1$) and therefore require no modification.
-3. On checkpoint save (`train.py:44, 63`), `to_plain(model)` (`masking.py:86-92`) strips the `MaskedDetectionModel` subclass back to stock `ultralytics.nn.tasks.DetectionModel` so saved `model.pt` files load cleanly in stock Ultralytics with zero custom pickle dependencies.
+Let $\mathcal{C} = \{0, 1, 2, 3, 4\}$ index `HC01`–`HC05`, and let site $s \in \{A,\dots,F\}$ annotate subset $\mathcal{C}_s \subseteq \mathcal{C}$ (`harmonise_opg.yaml:site_classes`) with binary indicator $m_c(s) = \mathbb{I}[c \in \mathcal{C}_s]$. In [`odunlearn/odunlearn/masking.py`](file:///E:/OPG_Unlearning/odunlearn/odunlearn/masking.py#L21-L92):
+1. `REGISTRY.configure(site_of, site_classes, nc=5, global_ignore)` indexes both symlink/hardlink pooled paths and `os.path.realpath(k)` in memory.
+2. When `MaskedDetectionLoss.__call__(preds, batch)` executes (`masking.py:72-78`), `REGISTRY.mask_for(batch["im_file"], device)` builds tensor $M \in \{0, 1\}^{B \times 1 \times 5}$ with $M_{b, 1, c} = m_c(s_{x_b}) \cdot \mathbb{I}[c \notin \mathcal{G}_{\text{ignore}}]$ and assigns `self.bce.mask = M`.
+3. `_MaskedBCE.forward(pred, target)` (`masking.py:60-64`) computes elementwise `BCEWithLogitsLoss(reduction="none")` and multiplies by $M$ across all $A$ spatial anchors before Ultralytics `v8DetectionLoss` normalises by target score sum:
+   $$\mathcal{L}_{\text{cls}}^{\text{masked}}(Z, T; M) = \frac{1}{\max\!\left(\sum_{b,a,c} T_{b,a,c},\; 1\right)} \sum_{b=1}^{B} \sum_{a=1}^{A} \sum_{c=0}^{4} M_{b,1,c} \cdot \ell_{\text{BCE}}\!\left(Z_{b,a,c},\, T_{b,a,c}\right)$$
+4. Because positive ground-truth boxes in `batch` exist only for annotated classes ($M_{b,1,c} = 1$), Ultralytics' foreground-matched CIoU box loss ($\mathcal{L}_{\text{box}}$) and Distribution Focal Loss ($\mathcal{L}_{\text{dfl}}$) require zero modification.
 
 ---
 
-### 4.6 Canonical Image Hygiene (`DS0003` EXIF/Watermark, `DS0006` Autocrop, `27` Reviewed Empties)
+## 4.6 Canonical image hygiene and dataset change-control
 
-Step 3 (`scripts_opg/export_canonical_opg.py`) enforced deterministic pixel-and-box hygiene prior to building `odunlearn_opg_canonical_7457.zip`:
-1. **`DS0003` (Site C, `230` OPGs):** Re-encoded via fresh pixel buffer to strip all camera/clinic EXIF tags and applied Phase 1's deterministic corner watermark blackout mask strictly outside ground-truth bounding boxes (`0` box intersections), plus converted `1` 4-channel RGBA image (`v60.png`) to 3-channel RGB so `StyleBank` tensor broadcasting `(3, H, W)` never mismatches channel dimensions.
-2. **`DS0006` (Site F, `170` OPGs):** Cropped away the `66.2%` black letterbox padding recorded in `REL0006/transform_ledger.csv` and transformed every normalized YOLO box $(x_c, y_c, w, h)$ into cropped image coordinates, clamping strictly to $[0, 1]$ (`0` degenerate boxes). Without this step, `StyleBank` gamma/noise perturbations on `66%` pure-black border pixels would create artificial framing signatures!
-3. **`DS0002` (Site B, `27` `reviewed_empty` OPGs):** Preserved all `27` pathology-free radiographs with empty `.txt` files (`0` bytes) and `[1, 1, 1, 0, 0]` site masks so true-negative background specificity is faithfully represented in both base training and `site-B` unlearning.
+Verified in `STEP-U03` (`03_Data_Custody/export_summary.json`):
+- **`DS0003` (`Site C`, `230` OPGs):** Re-encoded from pixel arrays to strip EXIF tags, applied Phase 1's deterministic corner clinic-watermark blackout outside all ground-truth boxes (`0` box overlaps), and converted `1` 4-channel RGBA radiograph (`v60.png`) to 3-channel RGB so `(B, 3, H, W)` `StyleBank` ops never channel-fault.
+- **`DS0006` (`Site F`, `170` OPGs):** Applied `REL0006/transform_ledger.csv` tight autocrop removing `66.2%` pure-black letterbox framing and rescaled all normalized YOLO $(x_c, y_c, w, h)$ coordinates into cropped $[0, 1]^4$ bounds (`0` degenerate or clipped-zero boxes).
+- **`DS0002` (`Site B`, `27` `reviewed_empty` OPGs):** Preserved `0`-byte `.txt` label files for all `27` true-negative radiographs so background false-positive calibration is preserved.
 
----
-
-### 4.7 Dataset Change-Control & Off-Git Custody Verification
-
-- **Immutable Checksums:**
-  - `03_Data_Custody/classes.csv`: `c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`
-  - `odunlearn/configs/harmonise_opg.yaml`: `89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a`
-  - `data/odunlearn_opg_canonical_7457.zip`: `caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194` (`6,457,111,149` bytes)
-- **Zero-Modification Law:** Canonical images and `.txt` labels inside `data/canonical_opg/` and `odunlearn_opg_canonical_7457.zip` are **frozen for the entire duration of the project**. Any change to canonical pixels or `harmonise_opg.yaml` invalidates all downstream checkpoints and requires supervisor re-authorization + full recomputation from `STEP-U03`.
-
----
-
-## 5. Mathematical Specification of `EAU`, Unlearning Requests, Fairness Invariants & Baselines
-
-### 5.1 Formal Taxonomy of Dense Detector Unlearning Requests & Gold Retrained Oracles
-
-Let $\mathcal{D}_{\text{train}} = \{(x_i, B_i, s_i)\}_{i=1}^{5106}$ denote the pooled multi-site training corpus, where $B_i = \{(b_{i,k}, c_{i,k})\}_{k=1}^{K_i}$ are harmonised bounding boxes in $\mathcal{C} = \{0,\dots,4\}$, and let $f_{\theta_0}$ be the **original pooled detector** trained from pretrained initialization $\theta_{\text{init}}$ (`yolo11s.pt`) on $\mathcal{D}_{\text{train}}$ under `_MaskedBCE`. An unlearning request $r = (\text{kind}, \text{target})$ partitions supervision and defines an exact **retrained-from-scratch gold oracle** $f_{\theta_{\text{gold}}(r)}$ trained from the identical $\theta_{\text{init}}$ and random seed:
-
-1. **Site Unlearning (`kind = site`, target $s^* \in \{A,\dots,F\}$):**
-   - Forget set: $\mathcal{D}_f = \{(x_i, B_i, s_i) \in \mathcal{D}_{\text{train}} : s_i = s^*\}$.
-   - Retain set: $\mathcal{D}_r = \{(x_i, B_i, s_i) \in \mathcal{D}_{\text{train}} : s_i \neq s^*\}$.
-   - Gold oracle $f_{\theta_{\text{gold}}}$: trained from $\theta_{\text{init}}$ on $\mathcal{D}_r$, with site $s^*$ validation images also excluded from `gold_val` so gold never model-selects on $s^*$ (`Protocol p. 4`, `runner.py:91-105`).
-2. **Class Unlearning (`kind = class`, target $c^* \in \{\text{HC05\_Implant}, \text{HC01\_Caries}\}$):**
-   - Forget image set: $\mathcal{D}_f = \{x_i \in \mathcal{D}_{\text{train}} : \exists (b, c) \in B_i \text{ with } c = c^*\}$, partitioned per image into **forgotten boxes** $B_{i,f} = \{(b,c) \in B_i : c = c^*\}$ and **co-occurring retained boxes** $B_{i,r} = \{(b,c) \in B_i : c \neq c^*\}$.
-   - Pure retain image set: $\mathcal{D}_r = \{x_i \in \mathcal{D}_{\text{train}} : \nexists (b, c) \in B_i \text{ with } c = c^*\}$.
-   - Gold oracle $f_{\theta_{\text{gold}}}$ (`class_gold_mode: negative`, default in `study_opg.yaml:10`): `write_class_removed_labels` (`runner.py:97-104`) strips $B_{i,f}$ boxes across **all** `5,106` training and `1,091` validation images while keeping site masks active (`global_ignore = None`), training channel $c^*$ to predict negative background while keeping every co-occurring lesion $B_{i,r}$ supervised! (Alternative `class_gold_mode: ignore` sets `global_ignore = [c*]`).
-3. **Sample Unlearning (`kind = sample`, target fraction $\rho = 0.10$):**
-   - Forget set: site-stratified random $10\%$ `GroupID` subset $\mathcal{D}_f \subset \mathcal{D}_{\text{train}}$ ($|\mathcal{D}_f| = 511$ for seed `0`), sampled deterministically per seed (`Protocol p. 4`).
-   - Retain set: $\mathcal{D}_r = \mathcal{D}_{\text{train}} \setminus \mathcal{D}_f$ ($|\mathcal{D}_r| = 4,595$).
-   - Gold oracle $f_{\theta_{\text{gold}}}$: trained from $\theta_{\text{init}}$ on $\mathcal{D}_r$.
-
----
-
-### 5.2 Complete Mathematical Formulation of Entanglement-Aware Unlearning (`EAU`)
-
-Given frozen teacher $f_{\text{teach}} \leftarrow \text{copy}(f_{\theta_0})$ in `eval()` mode (`odunlearn/odunlearn/unlearn/methods.py:249-364`), `EAU` produces unlearned parameters $\theta_U$ in **three sequential stages** within the identical 5-epoch forget step budget:
-
-#### Stage I — Pre-Unlearning Cumulative-Average Retain BatchNorm Recalibration (`bn_recal = True`)
-Before taking a single gradient step (`unlearn/methods.py:136-151, 306-311`), all `BatchNorm2d` layers reset running statistics and pass up to `max_batches = 200` retain batches through the network under cumulative moving average (`momentum = None`, i.e., exact $1/t$ running mean/variance) before restoring momentum and locking all BN layers back into `eval()` mode (`set_bn_eval`):
-
-$$\mu_{\text{BN}}^{(\ell)} \leftarrow \frac{1}{T_{\text{BN}}} \sum_{t=1}^{T_{\text{BN}}} \widehat{\mu}_t^{(\ell)}(\mathcal{D}_r), \qquad \left(\sigma_{\text{BN}}^{(\ell)}\right)^2 \leftarrow \frac{1}{T_{\text{BN}}} \sum_{t=1}^{T_{\text{BN}}} \left(\widehat{\sigma}_t^{(\ell)}(\mathcal{D}_r)\right)^2$$
-
-*Why Stage I must precede gradient steps (`Design Point 4`, Protocol p. 10):* Re-estimating BN *after* unlearning shifts activation distributions entering the detection head and **undid class forgetting in smoke testing (`Implant` score at voting anchors jumped `0.0004 -> 0.025`)**. Running `bn_recalibrate` *before* step `1` (`bn_recal: true` across `eau` in `study_opg.yaml:50`) anchors head optimization directly to retain statistics.
-
-#### Stage II — Channel-Space Retain-Subspace Gradient Projection (`RetainProjector`, `unlearn/projection.py:15-73`)
-For every standard (`groups == 1`) `Conv2d` module $l$ in neck blocks `model.<idx>` with $\text{idx} \ge \text{proj\_from} = 11$ up to (by default **not** including, `proj_head = include_head = False`) the final `Detect` block, forward hooks sample up to `max_pos = 4096` spatial input-channel vectors $X_l \in \mathbb{R}^{N_l \times C_{\text{in},l}}$ per batch across `proj_batches = 16` retain batches and accumulate the symmetric input-channel covariance $C_l = \sum X_l^\top X_l \in \mathbb{R}^{C_{\text{in},l} \times C_{\text{in},l}}$. Eigendecomposition `torch.linalg.eigh(C_l)` sorted in descending eigenvalue order $\lambda_{l,1} \ge \dots \ge \lambda_{l,C_{\text{in},l}} \ge 0$ selects rank $k_l$ capturing $\tau = 0.95$ (`proj_energy = 0.95`) of retain energy while always leaving at least one free direction ($k_l \le C_{\text{in},l} - 1$):
-
-$$k_l = \min\!\left(C_{\text{in},l} - 1,\; \left|\left\{r : \frac{\sum_{j=1}^{r} \lambda_{l,j}}{\sum_{j=1}^{C_{\text{in},l}} \lambda_{l,j}} < 0.95\right\}\right| + 1\right), \qquad U_l \in \mathbb{R}^{C_{\text{in},l} \times k_l}$$
-
-During every unlearning step, permuted weight gradients $G_l \in \mathbb{R}^{C_{\text{out},l} \times k_h \times k_w \times C_{\text{in},l}}$ are projected onto the orthogonal complement along the input-channel axis **prior to `clip_grad_norm_` and `optimizer.step()`** (`projection.py:62-70`; a fast channel-space approximation of `GPM` that deliberately avoids giant spatial-patch Kronecker matrices):
-
-$$G_l^{\perp} \leftarrow G_l - \left(G_l U_l\right) U_l^\top$$
-
-#### Stage III — Entanglement-Decoupled Objective per Unlearning Request Family (`unlearn/methods.py:249-360`)
-
-Let `raw_outputs` (`heads.py:13-36`, version-tolerant across Ultralytics `8.3`/`8.4` `one2many` heads) extract pre-sigmoid class logits $z_\theta(x) \in \mathbb{R}^{B \times M \times 5}$, probabilities $q_\theta(x) = \sigma(z_\theta(x))$, DFL distribution logits $d_\theta(x) \in \mathbb{R}^{B \times M \times 4 \cdot \text{reg\_max}}$, anchor grid centers $a_m$, and strides, with per-entry soft binary cross-entropy $\ell_{\text{bce}}(z, q) = \text{BCEWithLogits}(z, q)$ (`heads.py:90-91`) and 4-side DFL KL divergence $\ell_{\text{DFL}}(d_s, d_t)$ (`heads.py:94-99`).
-
-##### Case A: Class Unlearning (`kind == "class"`, target channel $c^*$) — Spatially Decoupled Voting Targets (`H2`)
-1. **Voting Anchor Mask (`Design Point 3`, `heads.py:64-87, 111-126`, `methods.py:256-261`):** `region_masks` partitions anchors into geometric forget-box ($F_m$), retain-box ($R_m$, with `overlap = "retain"` protecting points shared by both a forget and a retain box!), and background ($B_m$). `voting_mask` defines the **voting forget region** $V_m(x) = 1$ iff anchor center $a_m$ lies inside a ground-truth $c^*$ box **OR** the frozen teacher's DFL-decoded box $\hat{b}_{\text{teach}, m}(x)$ overlaps a $c^*$ box at $\text{IoU} \ge 0.30$ (`vote_iou = 0.30`). Voters are excluded from background ($B_m \leftarrow B_m \land \neg V_m$). (In ablation `eau@no_decouple`, $q_{\text{tgt}, :, c^*}$ is collapsed globally across the whole image to $\min(\text{mean}_m q_{\text{teach}, m, c^*}, 0.01)$ with zero box protection, `methods.py:268-272`!)
-2. **Teacher Background Mean Target & Soft Target Tensor (`methods.py:262-267`):** At voting points $V_m(x) = 1$, **only** channel $c^*$ is altered to the teacher's **mean** probability over true background anchors on that same image, while non-$c^*$ channels everywhere and retained-object DFL distributions ($R_m$) keep the teacher's exact predictions:
-   $$\bar{q}_{\text{bg}, c^*}(x) = \frac{\sum_{m : B_m(x)=1} q_{\text{teach}, m, c^*}(x)}{\max\!\left(\sum_{m} B_m(x),\, 1\right)}, \qquad q_{\text{tgt}, m, c}(x) = \begin{cases} \bar{q}_{\text{bg}, c^*}(x) & \text{if } c = c^* \text{ and } V_m(x) = 1 \\ q_{\text{teach}, m, c}(x) & \text{otherwise} \end{cases}$$
-3. **Region-Balanced Soft-BCE + Logit-Space `SmoothL1` + Retained `DFL-KL` (`Design Points 1 & 2`, `methods.py:328-345`):** Letting $\bar{\ell}_m(x) = \frac{1}{5}\sum_{c=0}^{4}\ell_{\text{bce}}(z_{\theta, m, c}(x), q_{\text{tgt}, m, c}(x))$, forget voters ($V_m=1$) and non-voters ($1 - V_m$) are normalised **separately** (`forget_weight` $w_f = 4.0$) and augmented with `SmoothL1` in raw logit space (`logit_weight = 1.0`) so forgotten anchors drop to background rank order:
-   $$\mathcal{L}_{\text{forget}}^{\text{cls}}(\theta; x) = \frac{\sum (1 - V_m)\bar{\ell}_m}{\max(\sum(1 - V_m), 1)} + w_f \frac{\sum V_m \bar{\ell}_m}{\sum V_m} + 1.0 \cdot \text{SmoothL1}_{m : V_m=1}\!\left(z_{\theta, m, c^*},\, \operatorname{logit}(\bar{q}_{\text{bg}, c^*})\right) + \frac{\sum R_m \,\ell_{\text{DFL}}(d_\theta, d_{\text{teach}})}{\max(\sum R_m, 1)}$$
-4. **Retain-Batch Loss with Per-Image Median Forget Distillation (`Design Point 5`, `methods.py:345-358`):** On paired retain batch $x_r \in \mathcal{D}_r$, `EAU` combines masked task loss $\mathcal{L}_{\text{task}}(x_r)$ with teacher distillation (`bce_soft` + confident `dfl_kl` where $\max_c q_{\text{teach}} > 0.25$), after replacing channel $c^*$'s teacher probabilities with their **per-image spatial median** $\operatorname{median}_m(q_{\text{teach}, m, c^*}(x_r))$—preventing unannotated real instances of $c^*$ on partial-label retain sites (`Site B` for Implant, `Site D` for Caries) from keeping $c^*$ alive!
-
-##### Case B: Site & Sample Unlearning (`kind in {"site", "sample"}`) — Style-Marginalised Teacher (`H3`, `methods.py:274-297`)
-On forget batch $x_f \in \mathcal{D}_f$:
-- Under **`site_target = "style"` (`EAU` default for BOTH `site` and `sample` requests in `study_opg.yaml:49`, `style_k = 2`):** `StyleBank` (`style.py`, fitted on `style_refs = 128` retain radiographs), draws $K = 2$ stochastic retain-style views $\tilde{x}_{f}^{(1)}, \tilde{x}_{f}^{(2)} \sim \mathcal{T}_{\text{style}}(x_f)$ (random retain histogram luminance/contrast matching, gamma, contrast, Gaussian blur, and sensor noise; geometry untouched so anchors align!). The student on the **clean** image $x_f$ is distilled toward the average of the $K=2$ restyled teacher passes (no labels used on $x_f$):
-  $$\bar{q}_{\text{style}}(x_f) = \frac{1}{K} \sum_{k=1}^{K} \sigma\!\left(z_{\text{teach}}(\tilde{x}_f^{(k)})\right), \qquad \bar{d}_{\text{style}}(x_f) = \log\!\left(\frac{1}{K}\sum_{k=1}^{K}\operatorname{softmax}\!\left(d_{\text{teach}}(\tilde{x}_f^{(k)})\right)\right)$$
-  $$\mathcal{L}_{\text{forget}}^{\text{site/smp}}(\theta; x_f) = \text{mean}\!\left(\ell_{\text{bce}}(z_\theta(x_f),\, \bar{q}_{\text{style}}(x_f))\right) + \frac{\sum \mathbb{I}[\max_c \bar{q}_{\text{style}} > 0.25]\,\ell_{\text{DFL}}(d_\theta(x_f),\, \bar{d}_{\text{style}}(x_f))}{\sum \mathbb{I}[\max_c \bar{q}_{\text{style}} > 0.25]}$$
-- Under **`site_target = "clean"` (`eau@target_clean` control)**: distils unperturbed $z_{\text{teach}}(x_f)$ (control that should not forget scanner style).
-- Under **`site_target = "background"` (`eau@target_background` control)**: sets target probabilities everywhere to $10^{-3}$ (over-forgetting control erasing transferable anatomy).
-- Every step optimizes $\lambda_f \mathcal{L}_{\text{forget}}(x_f) + \lambda_{\text{kd}} \mathcal{L}_{\text{kd}}(x_r) + \lambda_{\text{task}} \mathcal{L}_{\text{task}}(x_r)$ ($\lambda_f = \lambda_{\text{kd}} = \lambda_{\text{task}} = 1.0$), projects neck gradients via $G_l^{\perp}$ (`RetainProjector`), clips $\|\nabla\|_2 \le 10.0$, and steps `AdamW(lr=1e-4, wd=0)`.
-
----
-
-### 5.3 The Five Smoke-Discovered Engineering Design Points (Mandatory Paper Table)
-
-Per Protocol pp. 9–10 (`PF11`), naive detector unlearning failed on `4` empirical smoke-test defects plus `1` structural partial-label defect—all five are fixed in shipped `odunlearn` and **must appear as Manuscript Table 2 (`TAB-U02`)**:
-
-| # | Engineering Design Point | Exact Code Location | Naive Detector Failure Mode & Smoke Evidence | Quantitative / Structural Fix in `EAU` |
-| :---: | :--- | :--- | :--- | :--- |
-| **DP1** | **Region-Balanced Separate Normalisation (`w_f = 4.0`)** | `unlearn/methods.py:329-335` | Forget signal diluted across `~1,300`–`33,600` anchors per image (`Implant AP` stayed unchanged at `0.98` on toy data!). | Normalise forget-voter `bce_soft` over `fmask` (`V_m=1`) **independently** from `(1 - fmask)`, weighted by `forget_weight = 4.0`. |
-| **DP2** | **Logit-Space `SmoothL1` Matching (`logit_weight = 1.0`)** | `unlearn/methods.py:336-342` | `AP@50` is **rank-based** (`conf = 0.001`); BCE toward near-zero probability has vanishing sigmoid gradient, so scores fell yet still ranked above background! | Add `smooth_l1_loss(ss[..., c][sel], logit(q_bg))` in raw logit space so forgotten voters rank identically to background. |
-| **DP3** | **Dual-Criterion Voting Anchor Mask (`center ∪ IoU >= 0.30`)** | `heads.py:111-126`, `methods.py:259` | Purely geometric center-in-box masking left `14` high-scoring implant anchors **outside** small boxes still predicting the implant! | Define forget voters $V_m$ as anchors with center inside GT box **OR** teacher-decoded box `IoU >= 0.30` with GT forget box. |
-| **DP4** | **Pre-Unlearning Cumulative-Average Retain BN Recalibration** | `unlearn/methods.py:136-151, 306-311` | Running `bn_recalibrate` *after* unlearning shifted head input distributions and **undid forgetting** (voting-anchor implant score jumped `0.0004 -> 0.025`!). | Re-estimate BN on retain data (`momentum=None`, `<=200` batches) **before step `1`**, then freeze BN (`set_bn_eval`) during unlearning. |
-| **DP5** | **Per-Image Median Forget-Channel Distillation on $\mathcal{D}_r$** | `unlearn/methods.py:349-355` | Retain images from partial-label sites that do not annotate $c^*$ (`Site B` Implant, `Site D` Caries) still contain unlabelled $c^*$ objects where the teacher fires! | On retain batches $x_r$, replace teacher probabilities on channel $c^*$ with their **per-image spatial median** (`Implant AP -> 0.000`, `|dFr| = 0.002` vs `0.017` `SalUn`). |
-
----
-
-### 5.4 Equal-Budget Fairness Invariants Across All Unlearning Methods
-
-To guarantee Q1 reviewer immunity against *"unfair hyperparameter tuning or extra compute"* critiques (`PF09`), **every iterative unlearning method** (`finetune`, `grad_ascent`, `random_relabel`, `salun`, `scrub`, `eau`, `eau@*`, and `gslora`) enforces six identical invariants:
-1. **Identical Step Budget:** `steps = 5 * ceil(|D_f| / 8)` gradient updates (`epochs = 5` passes over `forget`, `batch = 8`). Even `finetune` (which touches only $\mathcal{D}_r$) runs for the exact `steps` count of $\mathcal{D}_f$ (`unlearn/methods.py:159-161`)!
-2. **Identical Optimiser & Learning Rate:** `torch.optim.AdamW(lr=1e-4, weight_decay=0.0)` (`unlearn/methods.py:108`).
-3. **Identical Gradient Clipping:** `clip_grad_norm_(student.parameters(), 10.0)` every step (`unlearn/methods.py:127`).
-4. **Identical BatchNorm Discipline:** `set_bn_eval(student)` active during all gradient updates (only `bn_recal` and `eau` variants with `bn_recal=True` execute the pre-step `<= 200`-batch retain forward pass, included inside `seconds` wall-clock timing).
-5. **Identical Augmentation Stream:** Deterministic generator `hflip` (`0.5` horizontal flip) on `(imgsz, imgsz)` tensors (`unlearn/methods.py:110-114`).
-6. **Zero Access to Held-Out Splits or Gold Oracles:** Neither `val`, `test`, nor `gold` checkpoints are ever passed into `Ctx` (`runner.py:176-180`).
-
----
-
-### 5.5 Complete Specification of Shipped Baselines, Ablations & `GS-LoRA` Extension
-
-| Row ID | Category | Exact Mechanism & Hyperparameters (`study_opg.yaml` & `unlearn/methods.py`) | Requests Executed (`runner.py:160-170`) | Primary Hypothesis / Control Role |
-| :--- | :--- | :--- | :--- | :--- |
-| `original` | Reference | Frozen pooled detector $f_{\theta_0}$ (`0` steps; evaluated & relearned as upper bound). | All `9` | Upper-bound leakage baseline; tests **`H1`** (`|F_orig - F_gold|` on sites). |
-| `gold` | Oracle | Retrained from `yolo11s.pt` (`100` ep, `patience=20`) without $\mathcal{D}_f$ (`negative` mode for class). | All `9` | Exact reference oracle (`F_gold, N_gold, R_gold, loss_gold, relearn_gold`). |
-| `probe_style` | Zero-Train Probe | Evaluates $f_{\theta_0}$ directly on `StyleBank`-restyled forget images (`0` weight updates). | `6` Site only | Gate-1 **`H3a`** decision rule (`>= 4/6` sites closer to gold than clean `original`). |
-| `finetune` | Retain Baseline | Trains on $\mathcal{D}_r$ only (`_MaskedBCE`, `steps = 5 * ceil(|D_f|/8)`). | All `9` | Standard cheap baseline + **`H5` sample negative control** (`eau` within `0.03` of `finetune`). |
-| `grad_ascent` | Ascent (`NegGrad+`) | Minimises $\alpha \mathcal{L}(\mathcal{D}_r) - (1-\alpha)\min(\mathcal{L}(\mathcal{D}_f), \text{cap})$ (`alpha=0.5, ascent_cap=5.0`). | All `9` | Classic bounded ascent; expected to damage co-occurring `Fr` (`H2`, `H3`). |
-| `random_relabel` | Relabel Baseline | Assigns random wrong classes $c' \neq c^*$ to forget boxes + $\mathcal{D}_r$ task loss. | All `9` | Standard class/sample relabeling comparator (`H2`, `H3`). |
-| `salun` | SOTA Vision (`ICLR'24`) | Top `50%` (`saliency_frac=0.5`) $|\nabla_\theta \mathcal{L}(\mathcal{D}_f)|$ parameter mask (`8` batches) + random relabel. | All `9` | Strong weight-saliency baseline without spatial anchor decoupling (`H2`, `H3`). |
-| `scrub` | SOTA Vision (`NeurIPS'23`) | Alternates bounded forget max-KL (`kl_cap=2.0`, `max_every=2`, first `50%` steps) with retain min-KL + task. | All `9` | Teacher-student baseline without voting-anchor decoupling (`H2`, `H3`). |
-| `bn_recal` | Domain Baseline | Zero gradient steps; runs cumulative-average `bn_recalibrate` (`<= 200` retain batches) only. | All `9` | Cheap site baseline isolating pure BatchNorm statistics (`H3`). |
-| `suppress` | Superficial Control | Zero gradient steps; zeroes `last.weight[c*]` and sets `last.bias[c*] = -50.0` in `Detect` (`cv3` & `one2one_cv3`). | `2` Class only | Superficial head surgery control (`Fc = 0`, yet exposed by `MIA` / `KL_forget` / `relearn`). |
-| **`eau`** | **Proposed Method** | Full `EAU` (`decouple=True, site_target=style, style_k=2, proj=True, proj_from=11, proj_energy=0.95, bn_recal=True, forget_weight=4.0`). | **All `9`** | **Primary pre-registered method (`H2, H3, H4, H5`).** |
-| `eau@no_decouple` | Ablation (`-C1`) | Sets `decouple=False` (collapses $c^*$ globally across whole forget image without box protection). | All `9` (active on Class) | Direct causal ablation of spatial decoupling (`H2`). |
-| `eau@target_clean` | Control (`-Style`) | Sets `site_target=clean` (distils unperturbed teacher on $\mathcal{D}_f$; identical to `eau` on Class). | All `9` (active on Site/Sample) | Negative control for style marginalisation (should not forget site). |
-| `eau@target_background` | Control (`Over-Forget`) | Sets `site_target=background` (pushes all forget-image anchors to `1e-3`; identical to `eau` on Class). | All `9` (active on Site/Sample) | Over-forgetting control erasing transferable shared pathology. |
-| `eau@no_proj` | Ablation (`-C3`) | Sets `proj=False` (disables `RetainProjector` channel-covariance projection). | All `9` | Component ablation quantifying retain-subspace protection (`R`, `Fr`). |
-| `eau@no_bnrecal` | Ablation (`-C4/DP4`) | Sets `bn_recal=False` (skips pre-unlearning retain BN recalibration). | All `9` | Component ablation quantifying pre-unlearning BN alignment (`DP4`). |
-| **`gslora`** | **Weeks 8–9 SOTA (`CVPR'24`)** | Injects rank-$r$ (`r=8, alpha=16`) Conv-LoRA adapters into YOLO neck/head `Conv2d` modules (`idx >= 11`) with frozen $W_0$ and group-lasso sparsity $\lambda_{\text{gs}} \sum_g \|B_g\|_F$ under the exact `5`-epoch step budget (`odunlearn/odunlearn/unlearn/gslora.py`, following Zhao et al. CVPR'24 COCO detection formulation). | All `9` OPG + VOC | Modern parameter-efficient detector unlearning comparator (`RQ5`, `STEP-U21`–`STEP-U22`). |
-
-*Row-Count Note (`runner.py:160-170`):* On `study_opg.yaml`, `runner.py` writes `15` rows per site request (`6 x 15 = 90`), `15` rows per class request (`2 x 15 = 30`, skipping `probe_style`), and `14` rows on sample (`1 x 14 = 14`, skipping `probe_style` & `suppress`), totaling **exactly `134` rows/seed (`402` rows across `3` seeds)** before adding `27` `gslora` rows (`429` total).
-
----
-
-### 5.6 Checkpoint Integrity, Deterministic Seeding & Interrupted-Run Recovery Policy
-
-1. **Deterministic Seed Discipline:** Every training (`train.py:36` `seed=seed, deterministic=True`), unlearning (`unlearn/methods.py:110, 382-383`), MIA, bootstrap, and relearning routine seeds Python `random`, `numpy`, and `torch` deterministically across `seeds = [0, 1, 2]`.
-2. **Idempotent Checkpoint & JSONL Resume (`odunlearn/odunlearn/runner.py` & `odunlearn/scripts/run_study.py`):**
-   - `Study` (`runner.py:3-10, 85-105, 170-172, 228-234`) writes plain Ultralytics checkpoints under `<workdir>/seed<k>/original/model.pt` (`+ train_info.json` with `"seconds"`), `<workdir>/seed<k>/<rid>/gold/model.pt` (`+ train_info.json`), and `<workdir>/seed<k>/<rid>/<method>/{model.pt, records_*.pkl, result.json}`, automatically skipping completed models/methods on resume and deduplicating `(seed, request, method)` rows in `<workdir>/results.jsonl`.
-   - `python odunlearn/scripts/summarise.py <workdir>/results.jsonl --out <workdir>/report` invokes **unmodified** `odunlearn.stats.report()` (`Rule 4`) to emit `results_flat.csv`, `endpoints.csv`, and `hypotheses.json` (mirrored to tracked `04_Analysis_Figures/reports_tracked/`).
-3. **Corrupted Run Quarantine:** Any run interrupted mid-unlearning before `result.json` is written (or mid-training before `model.pt` + `train_info.json` is written) must have its partial `<workdir>/seed<k>/...` leaf folder deleted before re-running `python odunlearn/scripts/run_study.py <cfg> --requests <rid> --methods <method>`.
-
----
-
-## 6. Evaluation, Pre-Registered Hypotheses (`H1`–`H5`), Privacy, Durability & Statistical OS
-
-### 6.1 Primary & Secondary Evaluation Metrics (`F, N, R, Fc, Fr, dA, A_goldcal, KL_forget, Speedup`)
-
-All detection metrics are computed by `odunlearn/odunlearn/evaluate.py` (`conf = 0.001`, `NMS IoU = 0.70`, `max_det = 300`, Ultralytics-identical greedy matching across `IoU = 0.50:0.95` via `ap_per_class`) with **strict per-image site-concept prediction filtering** (`d` on image $i$ is restricted to `site_classes[site]`, `evaluate.py:70-73`, preventing unannotated shared concepts on partial-label sites from generating phantom false positives), and flattened into endpoint columns by `odunlearn/odunlearn/stats.py:29-65` (`Protocol PDF p. 7`):
-
-| Symbol (`results_flat.csv` / `results.jsonl`) | Exact Definition in `stats.py` & `Protocol PDF p. 7` | Evaluation Subset & Aggregation | Ideal Target (Distance to Gold) |
-| :--- | :--- | :--- | :--- |
-| **`F`** (`metrics["forget/all"]["mAP50"]`) | **Site & Sample requests:** `mAP@50` on **forget-set training images (`forget` members)** (`stats.py:4, 41`). | Macro `mAP@50` over present annotated classes on `forget` (`|D_f|`). | **`dF = F - F_gold ≈ 0`** (*never "lower is better"; implants/lesions still transfer across sites!*). |
-| **`N`** (`metrics["nonmember/all"]["mAP50"]`) | **Site & Sample requests:** `mAP@50` on **forget-site held-out images (`nonmember` = `val + test` of site $s^*$)** (`stats.py:5, 41`; pure test `test_forget/all` also saved as `TF`). | Macro `mAP@50` on `nonmember`. | **`dN = N - N_gold ≈ 0`** (held-out generalisation parity). |
-| **`R`** (`test_retain/all` or `test_retain/retain_cls`) | **Retained utility:** on Site/Sample, `mAP@50` on `test_retain` (`test` images of retained sites); on Class, `mAP@50` of retained classes $c \neq c^*$ across all `1,082` test OPGs (`stats.py:6, 10, 39-41`). | Macro `mAP@50` over retained classes. | **`|dR| = |R - R_gold| <= 0.03`**. |
-| **`Fc`** & **`Fr`** (Class Co-Occurrence Endpoints) | **Class requests (`stats.py:8-9, 38-39`):** **`Fc`** = `test_forget/forget_cls` (`AP@50` of forgotten class $c^*$ on held-out test images containing $c^*$, plus `Fc_member = forget/forget_cls`); **`Fr`** = **`forget/retain_cls`** (`mAP@50` of **co-occurring retained classes $c \neq c^*$ on the forget training images**, plus `test_forget/retain_cls` in raw `metrics`). | Sub-image spatial entanglement split (`H2`). | **`|dFc| <= 0.05`** (`Fc -> Fc_gold ≈ 0`) while **`|dFr|` is minimal** (`0` entanglement damage). |
-| **`A` (`dA`)** & **`A_goldcal`** | **`A`** = `mia.uncal.auc` (uncalibrated loss MIA ROC AUC, forget members vs non-members; `dA = A - A_gold`); **`A_goldcal`** = `mia.gold_cal.auc` (gold-calibrated loss MIA ROC AUC, `stats.py:44-46`). | Per-image masked loss ROC (`mia.py:18-34`). | **`dA ≈ 0`** and **`A_goldcal ≈ 0.50`** (`tpr@1% ≈ 0.01`, `tpr@5% ≈ 0.05`). |
-| **`KL_forget`** (`divergence["forget"]`) | Mean per-anchor Bernoulli KL divergence `KL(p_gold || p_model)` over `div_batches = 50` forget batches (`evaluate.py:148-161`, `runner.py:187-190`; `test_retain` KL also logged). | Functional probability-map closeness to gold. | **`0.000`** (catches score-map distortion missed after NMS). |
-| **`d_relearn`** (`relearn[-1] - gold_relearn[-1]`) | Signed difference in `mAP@50` on `test_forget` **after `3` relearning epochs** minus gold's `3`-epoch relearned `mAP@50` (`stats.py:49, 62-63`, `Protocol p. 7`). | `3`-epoch fine-tune on forget (`lr=1e-4`, `max_images=400` eval). | **`d_relearn <= 0.05`** (`0` or below). |
-| **`seconds` & `Speedup`** | Wall-clock runtime `seconds` (`results.jsonl`) and ratio $T_{\text{gold}} / T_{\text{method}}$ (`train_info.json["seconds"] / row["seconds"]`). | Same GPU hardware tier (`Tesla T4`). | **`>= 10x`–`30x`** wall-clock speedup over retraining. |
-
-> **Why Reporting Both `0–1` (`AP@50`) and `%` Is Mandatory:** Internally, `odunlearn` (`results.jsonl`, `endpoints.csv`, `util_tol = 0.03`, `class_tol = 0.05`) stores all AP and AUC quantities on `[0, 1]`. In prose and Q1 manuscript tables, report `0–1` (3 decimal places, e.g., `0.642`) alongside `%` (`64.2%`) in executive summaries for clinical readability.
-
----
-
-### 6.2 Gold-Calibrated Membership Inference (`MIA`), Low-FPR Operating Points & Optional `LiRA`
-
-Standard uncalibrated loss attacks (`score_uncal(x) = -loss(theta_U, x)`) are confounded by intrinsic per-radiograph difficulty, which is why `stats.py` compares `A` directly to `A_gold` (`dA = A - A_gold`) AND computes difficulty-adjusted gold calibration (`Protocol p. 7`, `mia.py:18-34`):
-
-1. **Uncalibrated Gap (`dA`) & Gold-Calibrated Score (`A_goldcal`):**
-   $$s_{\text{uncal}}(x) = -\ell(\theta_U, x), \qquad s_{\text{cal}}(x) = \ell(\theta_{\text{gold}}, x) - \ell(\theta_U, x)$$
-   where $\ell(\theta, x)$ is the exact masked per-image detection loss (`evaluate.py:77-79`). Under `s_cal`, a model indistinguishable from gold yields `A_goldcal = 0.50`; under-forgetting yields `A_goldcal > 0.50`, whereas **over-forgetting** (`grad_ascent` / `eau@target_background`) drives $\ell(\theta_U, x) \gg \ell(\theta_{\text{gold}}, x)$ and pushes `A_goldcal < 0.50` (making over-unlearned models *easier* for an adversary to detect, `Protocol p. 6`!).
-2. **Low-FPR Privacy Operating Points (`Mandatory Q1 Privacy Table Columns`):** Following Carlini et al. (2022) and `Protocol p. 7`, `mia.py:33` records `tpr@1%` and `tpr@5%` for **both** `uncal` and `gold_cal` in `results.jsonl`, and our Q1 tables (`TAB-U03`, `TAB-U06`) report both operating points explicitly (`ideal: 0.01` and `0.05`).
-3. **Optional `8–16` Shadow-Detector `LiRA` Extension (`STEP-U25`, `DEC-U13`, `Protocol p. 7`):** Because full multi-shadow `LiRA` across all `9` requests is computationally prohibitive, `Protocol p. 7` specifies running `K ∈ [8, 16]` shadow detectors (`640px` `IN`/`OUT` random subsets) on **one site request (`site-B`) and one class request (`class-HC05_Implant`) only**, correlating parametric `LiRA` log-likelihood ratios against our single-reference `gold_cal` score.
-
----
-
-### 6.3 Relearning Durability Protocol (`H4`) & Feature-Space Persistence Diagnostics
-
-Even a gold detector retrained from scratch without a class re-acquires it within a few fine-tuning epochs (`Lethe, 2026`, `Protocol p. 7`), so **only the recovery difference relative to gold (`d_relearn`) is scientifically interpretable**. `odunlearn/odunlearn/relearn.py:14-35` and `runner.py:192-220` execute the identical protocol on `[eau, finetune, grad_ascent, scrub, salun, suppress]`, `original`, and `gold`:
-- Fine-tune a fresh copy of the model on `forget_loader` (`forget_relevant` boxes: target-class boxes only for class requests, all boxes for site/sample) for $E_{\text{rel}} = 3$ epochs (`AdamW`, `lr = 1e-4`, `batch = 8`, `hflip`, with **BatchNorm stats frozen via `set_bn_eval(m)`** at `relearn.py:27`).
-- Evaluate forget `mAP@50` on `test_forget` (capped at `max_images = 400` in `study_opg.yaml:66`) **before epoch 1 and after each epoch**, returning a **`4`-element trajectory `[F_ep0, F_ep1, F_ep2, F_ep3]`** (`relearn.py:24, 34`).
-- `stats.py:49, 62-63` extracts `relearn_final = curve[-1]` (`F_ep3`) and computes signed gap to gold:
-  $$d_{\text{relearn}}(\theta_U, \theta_{\text{gold}}) = F_{\text{ep3}}(\theta_U) - F_{\text{ep3}}(\theta_{\text{gold}})$$
-- **Scientific Interpretation (`PF13`, `Protocol p. 10` & `Rule 4`):** On toy smoke data, `EAU`'s forgotten implant class recovered to `0.99` AP after `1` epoch vs `0.74` for gold because `proj_head: false` (`include_head = False`) concentrates forgetting in the head while neck/backbone features stay intact. If real OPGs exhibit the same rapid rebound (`STEP-U17`), we report `H4` transparently (`do not claim durable erasure`, `Protocol p. 2`) AND test the Protocol p. 10 diagnostic (`proj_head: true` in `methods.py:320` and feature-level scrubbing, `DEC-U08`) to chart the **Utility–Durability Pareto curve (`FIG-U05`)**.
-
----
-
-### 6.4 Mechanical Hypothesis Decision Table (`H1, H3a, H3, H2, H5, H4` in `stats.py`)
-
-Per **Rule 4** and `Protocol PDF p. 2`, `odunlearn/odunlearn/stats.py:hypotheses()` (`lines 91-157`) evaluates six fixed decision rules mechanically (`util_tol = 0.03`, `class_tol = 0.05`, `relearn_tol = 0.05`):
-
-| ID | Pre-Registered Claim (`Protocol p. 2`) | Exact Mechanical Decision Rule in `odunlearn/odunlearn/stats.py` | Pre-Registered Contingency If Unsupported (`Protocol pp. 2, 11`) |
-| :--- | :--- | :--- | :--- |
-| **`H1`** | **Site forgetting is measurable in task metrics.** | On `site` requests, `mean_seed(|F_orig - F_gold|) > max(2 * sd_seed(F_gold), 0.02)` on **at least `4` of `6` sites** (`ceil(2*6/3)`). | Site analysis leans on membership inference (`MIA AUC` / `A_goldcal`); explicitly report we are in the **`Lethe` regime (`arXiv:2608.01094`)**. |
-| **`H3a`** | **Style-marginalised teacher predicts gold (`Gate 1` zero-training check).** | On `site` requests, `mean_seed(|dF(probe_style)|) < mean_seed(|dF(original)|)` on **at least `4` of `6` sites** (`0` training steps). | **Kill the `style` target before spending GPU time on `H3`** (`replace with non-style proxy or reframe as detector-unlearning benchmark`, `Protocol pp. 2, 11`). |
-| **`H3`** | **`EAU` is closest to gold on site requests.** | On **at least `4` of `6` sites**, `EAU` achieves the strictly lowest mean composite gap `score = mean(|dF|, |dN|, |dA|)` among `BASELINES` **and** `mean_seed(|dR(eau)|) <= 0.03`. | Paper becomes a **multi-institutional detector unlearning benchmark + negative site result** (leading with class entanglement if `H2` holds, `Protocol p. 11`). |
-| **`H2`** | **Spatial decoupling protects co-occurring retained objects.** | For **every** class request (`2/2`: `HC05_Implant` & `HC01_Caries`), `EAU` has strictly lower `mean_seed(|dFr|)` than `[grad_ascent, random_relabel, salun, scrub]` **and** `mean_seed(|dFc(eau)|) <= 0.05`. | Drop the spatial-entanglement advantage claim; report verbatim as a negative result (`Rule 4`). |
-| **`H5`** | **Sample-level negative control (no advantage claimed, non-inferiority).** | On `sample-0.1`, `EAU` is **never worse than `finetune` by more than `0.03`** on any primary absolute gap (`|dF(eau)| - |dF(finetune)| <= 0.03`, same for `|dR|` and `|dA|`). | Flag an `EAU` method defect on unstructured sample removal and diagnose which term (`style` vs `proj` vs `bn_recal`) caused regression. |
-| **`H4`** | **Forgetting is durable under `3`-epoch relearning.** | Across relearned requests, `mean(d_relearn(eau)) <= 0.05` (where `d_relearn = relearn_ep3(eau) - relearn_ep3(gold)`). | **Report fragility transparently; do NOT claim durable erasure**, and present `STEP-U17` `proj_head: true` / depth Pareto analysis (`Protocol pp. 2, 10`). |
-
-*Note on `Suppress` (`bias = -50.0`):* While `H5` in `stats.py` is the sample-level non-inferiority negative control above, `suppress` (`methods.py:233`, class requests) serves as our **superficial head-surgery baseline** (`Protocol p. 6`), demonstrating why `Fc = 0` alone is invalid when `MIA` / `KL_forget` / `1`-epoch relearning fail.
-
----
-
-### 6.5 Patient/Group-Clustered Bootstrap (`B = 1,000`) & Paired Gold-Gap Inference
-
-Because multiple radiographs from the same patient or near-duplicate clinical visit share `GroupID` (`7,457` OPGs across `7,451` `GroupID`s), image-level i.i.d. resampling slightly underestimates variance. `odunlearn/evaluate.py:bootstrap_ci()` and `paired_gap_ci()` resample **unique `GroupID` clusters with replacement** ($B = 1{,}000$ deterministic replicates, `seed = 0`):
-- **Single-Model Metric CI:** `[q_{2.5%}, q_{97.5%}]` percentile bootstrap interval over `GroupID` clusters.
-- **Paired Gold-Gap & Method-Difference CI (`paired_gap_ci`):** Resamples the **identical `GroupID` cluster draw** $b \in \{1,\dots,1000\}$ simultaneously for $(\theta_U, \theta_{\text{gold}})$ or $(\theta_{\text{EAU}}, \theta_{\text{baseline}})$, computing $\delta^{(b)} = M(\theta_1; \mathcal{G}^{(b)}) - M(\theta_2; \mathcal{G}^{(b)})$. This cancels shared patient/image difficulty variance and maximizes statistical power on smaller site test sets (`Site C = 33`, `Site F = 24`, `HC05 = 47`).
-
----
-
-### 6.6 Multi-Dataset / Multi-Request Non-Parametric Omnibus Testing (`Friedman + Nemenyi CD`)
-
-Per Supervisor Directive `Msg 2` (`PF17`) and Demšar (2006, *JMLR*), Q1 reviewers expect non-parametric multi-problem rank comparisons across all $N_{\text{blk}} = 27$ primary OPG experimental blocks (`9 requests x 3 seeds`, plus $N_{\text{all}}$ extended blocks including `VOC` and `YOLOv8s`). Implemented in `scripts_opg/run_friedman_nemenyi.py` (`STEP-U26`):
-1. **Composite Gold-Parity Rank Score per Block $i \in \{1,\dots,N_{\text{blk}}\}$:** Rank all $k$ competing methods (`finetune`, `grad_ascent`, `random_relabel`, `salun`, `scrub`, `bn_recal`, `gslora`, `eau`) separately on:
-   - Primary Composite Gold Error: $E_{\text{gold}}(m, i) = |\Delta F_{m,i}| + \max(0, -\Delta R_{m,i}) + |A_{\text{goldcal}, m, i} - 0.5|$ (lower is better $\implies$ rank $1$ is best; ties receive average ranks).
-   - Individual axes: $|\Delta F|$, $R$ (descending), $|A_{\text{goldcal}} - 0.5|$, and `KL_forget`.
-2. **Iman–Davenport Corrected Friedman Omnibus Statistic:** Let $R_j = \frac{1}{N_{\text{blk}}} \sum_{i=1}^{N_{\text{blk}}} r_i^j$ be the mean rank of method $j \in \{1,\dots,k\}$:
-   $$\chi_F^2 = \frac{12 N_{\text{blk}}}{k(k+1)} \left[\sum_{j=1}^{k} R_j^2 - \frac{k(k+1)^2}{4}\right], \qquad F_F = \frac{(N_{\text{blk}} - 1)\chi_F^2}{N_{\text{blk}}(k - 1) - \chi_F^2} \sim F_{(k-1,\; (k-1)(N_{\text{blk}}-1))}$$
-3. **Nemenyi Post-Hoc Critical Difference (`CD`) & Wilcoxon–Holm Sensitivity:** Whenever $F_F$ rejects the null at $\alpha = 0.05$, two methods differ significantly if $|R_{j_1} - R_{j_2}| > \text{CD}_\alpha$:
-   $$\text{CD}_{0.05} = q_{0.05, k} \sqrt{\frac{k(k+1)}{6 N_{\text{blk}}}}$$
-   Emit both the publication-ready **Critical Difference (`CD`) diagram (`FIG-U07`)** and pairwise **Wilcoxon signed-rank $p$-values with Holm–Bonferroni step-down correction** (`TAB-U05`).
-
----
-
-### 6.7 Qualitative Visual Audit & Entanglement Error Taxonomy
-
-Quantitative `AP@50` tables must be paired with structured visual evidence (`FIG-U06`, `STEP-U27`) drawn **strictly from `CC-BY-4.0` radiographs (`DS0001` Site A, `DS0003` Site C, `DS0005` Site E, `DS0006` Site F — NEVER `DS0002` or `DS0004`!)**:
-- **Failure Mode `ERR-U1` (Collateral Co-Occurrence Erasure):** Image-level `grad_ascent` / `scrub` / `eau@no_decouple` erases co-occurring `HC02_Periapical` or `HC03_Impacted` detections sitting adjacent to a forgotten `HC01_Caries` crown, whereas `EAU`'s voting mask surgically removes only the caries box while keeping neighbor confidence intact.
-- **Failure Mode `ERR-U2` (Partial-Label Phantom Resurrection):** Without `DP5` (per-image median distillation on $\mathcal{D}_r$), unlabelled implants/caries on partial-label retain sites keep firing at `conf > 0.40`.
-- **Failure Mode `ERR-U3` (Post-Hoc BN Resurrection):** Visual demonstration of `DP4` where recalibrating BN *after* head updates restores suppressed low-confidence boxes.
-- **Failure Mode `ERR-U4` (Cosmetic Suppression Illusion):** Overlay + anchor logit histogram showing `suppress` (`bias = -50`) merely shifts logits by a constant additive offset (recoverable in `10` gradient steps!), whereas `EAU` collapses spatial peak structure on forgotten regions to match `gold`.
-
----
-
-## 7. Generality Suite (`RQ5`), Reproducibility Levels (`R1`–`R4`) & Q1 Manuscript OS
-
-### 7.1 Weeks 8–9 Generality Roadmap (`GS-LoRA`, `YOLOv8s`, PASCAL VOC Co-Occurrence, Shadow `LiRA`)
-
-Per Supervisor Directive `Msg 2` (`PF17`), Weeks 8–9 transform the OPG thesis protocol into a general computer-vision + medical-imaging Q1 contribution via four targeted additions (`Stage S06`, `STEP-U21`–`STEP-U25`):
-
-1. **Addition 1 — SOTA Parameter-Efficient Baseline (`GS-LoRA`, Zhao et al., CVPR 2024; `STEP-U21`–`STEP-U22`):**
-   - Implement `odunlearn/odunlearn/unlearn/gslora.py` following Zhao et al.'s published **COCO object-detection class-forgetting** adapter formulation (`Protocol p. 1`), wrapping `Conv2d` layers in neck/head (`idx >= 11`) with low-rank adapters $\Delta W_g = \frac{\alpha}{r} B_g A_g$ ($r = 8, \alpha = 16$), freezing base weights $W_0$, and optimising forget divergence + retain loss + group-sparse penalty $\lambda_{\text{gs}} \sum_g \|B_g\|_F$ under the **exact same `5`-epoch step budget, `BS=8`, and `AdamW`**.
-   - Answers reviewer question: *"How does full-parameter projected unlearning (`EAU`) compare against CVPR-2024 group-sparse LoRA detector unlearning?"*
-2. **Addition 2 — Second Detector Architecture (`YOLOv8s`; `STEP-U23`):**
-   - Repeat OPG benchmark with `study.weights: yolov8s.pt` (`C2f` CSP blocks instead of `YOLO11s`'s `C3k2` + `C2PSA` attention neck) using identical `study_opg_yolov8s.yaml`.
-   - Proves `EAU` (`raw_outputs`, `voting_mask`, `StyleBank`, `RetainProjector`, `_MaskedBCE`) is **architecture-agnostic across anchor-free multi-scale FPN/PAN detectors**.
-3. **Addition 3 — Non-Dental Natural-Scene Co-Occurrence Benchmark (`PASCAL VOC 2007+2012`; `STEP-U24`):**
-   - Construct deterministic `5`-class high-co-occurrence benchmark (`person, chair, diningtable, bottle, pottedplant` — indoor scenes where `person` co-occurs with `chair/bottle/diningtable` in `> 65%` of images!) plus `3` synthetic acquisition/photometric "sites" (clean digital, warm low-light gamma/noise, cool compressed contrast) with realistic partial-label masks (`configs/study_voc.yaml`).
-   - Run `3` seeds across `site`, `class-person` / `class-bottle`, and `sample-0.1` requests (`< 10 GPU hrs` total at `640px`).
-   - Eliminates the #1 CV/PR rejection reason (*"Method only tested on dental X-rays"*).
-4. **Addition 4 — Shadow-Model `LiRA` Calibration Check (`STEP-U25`, `1 Site + 1 Class` per `Protocol p. 7`):**
-   - Train `8–16` `640px` shadow detectors on **one site (`site-B`) and one class (`class-HC05_Implant`) request** (`runs/lira_shadow/`) and compare per-image Gaussian `LiRA` scores against single-reference `gold_cal` loss difference (`mia.py`).
-
----
-
-### 7.2 Q1 Target Journal Matrix & Scope Fit Analysis
-
-Evaluated formally at **`GATE2` (`STEP-U20`, `DEC-U12`)** once 3-seed OPG empirical trends lock:
-
-| Tier / Option | Journal Title (Publisher) | Quartile / IF | Why `EAU` Fits Scope | Specific Reviewer Expectations Satisfied by This OS |
-| :--- | :--- | :--- | :--- | :--- |
-| **Primary Track A1** | ***Medical Image Analysis (MedIA)*** (Elsevier) | **Q1** (`IF ~10.7`) | Flagship methodological + multi-center clinical imaging venue; loves multi-hospital domain shift (`6` countries), partial labels, and rigorous statistical/ablation design. | Exact `30` gold models, `6` international clinics, `GroupID` paired bootstrap + `Friedman/Nemenyi`, `YOLOv8s` + `VOC` generality, `CLAIM-2024` checklist, honest `H3a`/`H4` reporting. |
-| **Primary Track A2** | ***IEEE Transactions on Medical Imaging (IEEE TMI)*** (IEEE) | **Q1** (`IF ~8.9`) | Premier mathematical + algorithmic medical imaging journal; prizes clean equations (`_MaskedBCE`, `GPM`, voting mask, `DP1–DP5`) and tight page-budget density. | Concise 10–12 page IEEE double-column math rigor + rich supplementary proofs/tables + open code reproducibility. |
-| **Primary Track B1** | ***Pattern Recognition*** (Elsevier) | **Q1** (`IF ~7.5`) | Ideal if framing foregrounds **general dense object detector unlearning** (`YOLO11s` + `YOLOv8s` + `PASCAL VOC` + `6-site OPG` + `GS-LoRA` + `Friedman CD` diagrams). | Broad CV + medical benchmark diversity, `Demšar (2006)` `Friedman + Nemenyi` CD plots (`FIG-U07`), exhaustive 5-component ablation study. |
-| **Strong Q1 Backups** | ***IEEE JBHI*** / ***Computerized Medical Imaging and Graphics (CMIG)*** / ***Computers in Biology and Medicine (CBM)*** | **Q1** (`IF ~6.5–7.0`) | Fast review cycles, strong appetite for multi-center dental/radiographic AI governance, privacy (`GDPR`), and MLOps lifecycle unlearning. | Ready-to-submit Elsevier/IEEE formatting, complete license & ethics custody (`PF23`). |
-
----
-
-### 7.3 Reproducibility Maturity Ladder (`R1`–`R4`) & Clean-Room Verification
-
-| Level | Maturity Name | Concrete Verification Criterion | Target Gate |
-| :---: | :--- | :--- | :---: |
-| **`R1`** | **Custody & Test Determinism** | `harmonise_audit.json = PASS` (`34/34`), `real_requests_audit.json` (`9/9`), `pytest` (`12/12` pass), `check_git_custody.py = PASS` (`0` forbidden tracked files). | **Achieved in Steps 3–5!** |
-| **`R2`** | **Pre-Registered Config Lock** | `study_opg.yaml` frozen with `SHA-256` in `00_Protocol/gate1_config_freeze.json` after Site-A-val-only calibration (`Rule 1` & `Rule 2`). | `GATE1` (`STEP-U14`) |
-| **`R3`** | **Multi-Seed Gold-Backed Execution** | All `402` primary `results.jsonl` rows (`134/seed x 3 seeds`) trace to logged checkpoint `SHA-256`s in `compute_ledger.csv` with zero manual edits and unmodified `stats.py` outputs (`results_flat.csv`, `endpoints.csv`, `hypotheses.json` per `Rule 4`). | `GATE2` (`STEP-U20`) & `GATE3` (`STEP-U25`) |
-| **`R4`** | **Clean-Room End-to-End Regeneration** | Fresh virtual environment regenerates every manuscript table (`TAB-U01`–`TAB-U07`), vector figure (`FIG-U01`–`FIG-U08` `.svg`), `reports_tracked/{results_flat.csv, endpoints.csv, hypotheses.json}`, and `friedman_nemenyi_report.json` in `< 2 minutes` with `0` discrepancies. | `GATE4` (`STEP-U28`) |
-
----
-
-### 7.4 Publication Figure (`FIG-U01`–`FIG-U08`) & Table (`TAB-U01`–`TAB-U07`) Specifications
-
-All publication figures are generated programmatically as crisp vector `.svg` and `.pdf` files (`300+ DPI` for any embedded `CC-BY-4.0` radiograph raster) via `scripts_opg/build_publication_figures.py`:
-- **`FIG-U01` (Conceptual & Architectural Teaser):** Three entanglement modes in multi-site dense detectors (Object Co-Occurrence on OPG, Scanner/BN Shift across 6 clinics, Neck/Head Parameter Subspace) + `EAU` 3-stage pipeline diagram (`bn_recal` -> `RetainProjector` -> Voting-Mask / `StyleBank` Distillation).
-- **`FIG-U02` (Pareto Frontier: Forget Parity `|dF|` vs Retain Utility `R` vs Compute `Speedup`):** 3-panel scatter/error-bar plot across Site (`6`), Class (`2`), and Sample (`1`) requests comparing `EAU`, `GS-LoRA`, `SCRUB`, `SalUn`, `GradAscent`, `Finetune`, and `Gold`.
-- **`FIG-U03` (`H2` Spatial Co-Occurrence Surgery Plot):** Paired slope/bar chart of `Fc` (forgotten class AP) vs `Fr` (co-occurring retained lesion AP on the **exact same test radiographs**) for `HC01_Caries` (`327` OPGs) and `HC05_Implant` (`47` OPGs), highlighting `EAU` vs `eau@no_decouple`, `GradAscent`, and `SCRUB`.
-- **`FIG-U04` (`H3a` & `H3` Site Scanner & BatchNorm Disentanglement):** Per-site (`A`–`F`) breakdown of `original` -> `probe_style` (`0`-step) -> `bn_recal` -> `eau@target_clean` -> `eau` relative to `gold`, alongside calibrated `MIA` `AUC_goldcal` and `TPR@1%FPR`.
-- **`FIG-U05` (`H4` & `H5` Adversarial Relearning Curves & Negative Control):** Epoch `0, 1, 2, 3` forget-AP recovery trajectories (`max_images = 400`) comparing `Gold`, `EAU`, `SCRUB`, `SalUn`, `Suppress` (`bias = -50`), plus `DEC-U08` backbone-projection diagnostic curve.
-- **`FIG-U06` (Qualitative Clinical Radiograph Overlays — `CC-BY-4.0` Strictly):** Multi-row visual comparison (`Ground Truth`, `Original`, `Gold`, `GradAscent`, `SCRUB`, `Suppress`, `EAU`) on `Site A` (`DS0001`), `Site C` (`DS0003`), and `Site E` (`DS0005`) radiographs illustrating surgical `HC01_Caries` / `HC05_Implant` removal with intact adjacent `HC02_Periapical` / `HC03_Impacted` detections.
-- **`FIG-U07` (Demšar Critical Difference `CD` Diagrams):** Non-parametric `Friedman + Nemenyi` average-rank `CD` plots (`alpha = 0.05`) across all `27` OPG `(request x seed)` blocks and extended `OPG + VOC + YOLOv8s` blocks.
-- **`FIG-U08` (Cross-Architecture & Natural-Scene Generality):** Side-by-side comparison of `YOLO11s` vs `YOLOv8s` on OPG and `YOLO11s` on `PASCAL VOC` co-occurring scenes.
-
-**Mandatory Publication Tables (`TAB-U01`–`TAB-U07`):**
-- **`TAB-U01`:** Systematic Literature Comparison & Gap Matrix (`UGAP01`–`UGAP06`).
-- **`TAB-U02`:** **The Five Smoke-Discovered Engineering Design Points (`DP1`–`DP5`)** — Naive Failure Mode, Mathematical Cause, Fix, and Empirical Ablation Delta (`PF11`).
-- **`TAB-U03`:** Main 3-Seed OPG Benchmark Table (`Site`, `Class`, `Sample` averages + `95%` `GroupID` CIs across `F, dF, R, dR, AUC_goldcal, TPR@1%FPR, KL_forget, Speedup` for all methods including `GS-LoRA`).
-- **`TAB-U04`:** Per-Site (`A`–`F`) & Co-Occurring Class (`Fc`, `Fr`) Granular Breakdown + Ablation Study (`eau` vs `5` ablations).
-- **`TAB-U05`:** Mechanical Pre-Registered Hypothesis Verdicts (`H1`–`H5` from unmodified `stats.py`) + `Friedman` $F_F$, Nemenyi `CD`, and Holm-corrected Wilcoxon $p$-values.
-- **`TAB-U06`:** Relearning Durability (`Epochs 1–3`, `d_relearn`) & Negative-Control (`Suppress`) Audit Table (+ Optional Shadow `LiRA` correlation).
-- **`TAB-U07`:** Cross-Architecture (`YOLOv8s`) & Cross-Domain (`PASCAL VOC`) Generality Table.
-
----
-
-### 7.5 CLAIM-2024, NeurIPS/CVPR Checklist, Authorship (`CRediT`) & `CC-BY-NC-SA` License Law
-
-1. **Dual Reporting Checklists (`STEP-U29`):** Complete item-by-item **CLAIM-2024** (Checklist for Artificial Intelligence in Medical Imaging, `Tejani et al., Radiology: AI 2024`) AND **NeurIPS/CVPR Paper Reproducibility Checklist** with exact manuscript page/section pointers stored in `05_Paper_Writing/checklists/`.
-2. **`CRediT` Authorship & Division of Labor:**
-   - **Akhtaruzzaman Anik:** Data Curation, Software (Data Custody, Masking/Bundle Pipeline, Training Infrastructure), Investigation (Base/Gold Detector Training, Architecture Scaling), Validation, Reproducibility Engineering, Writing – Original Draft (§3 Data/System, §4 Compute/Generality).
-   - **Mahajub Al Shabah:** Methodology (Literature Gap Synthesis, `GS-LoRA` Baseline, Unlearning Execution), Formal Analysis (`stats.py`, Bootstrap, `Friedman + Nemenyi`, `MIA`/`Relearn`), Visualization (`FIG-U01`–`FIG-U08`), Writing – Original Draft (§1–§2 Related Work, §4–§5 Experiments/Discussion).
-   - **Israt Jahan:** Supervision, Validation, Project Administration, Writing – Review & Editing.
-   - **Ms Faiza Feroz:** Conceptualization, Methodology (`EAU` Protocol & Reference Architecture), Supervision, Formal Pre-Registration Governance, Writing – Review & Editing (Corresponding Author).
-3. **Strict License Compliance (`PF23`):** Manuscript Ethics & Data Availability section must cite all `6` primary source dataset publications (`DS0001`–`DS0006`), state explicitly that all data are public retrospective de-identified secondary cohorts exempt from new human-subjects IRB recruitment, enforce the `CC-BY-4.0` figure-pixel whitelist (`DEC-U16`), and distribute code/scripts cleanly (`MIT`) without redistributing `CC-BY-NC-SA` raw images.
-
----
-
-## 8. Compute Budget Governance, Three-Tier Storage & Daily Research Operations
-
-### 8.1 GPU-Hour Accounting Model (`1280px` vs `640px`, Dual-Account Coordination)
-
-Both Anik and Shabah have independent Kaggle accounts (`~30 GPU hours/week` each on NVIDIA `Tesla T4 16 GB` = **`~60 GPU hours/week` combined team capacity**, or **`~360 GPU hours` across Weeks 3–8**):
-
-| Workload Component | Run Count | Est. T4 Time (`1280px`, `patience=20`) | Est. T4 Time (`640px` fallback) | Assigned Lead | Schedule Window |
-| :--- | :---: | :---: | :---: | :--- | :--- |
-| `STEP-U09` 2-Epoch Real OPG Smoke (`amp=False` vs `amp=True`) | `2` short runs | `0.4` GPU hrs | `0.2` GPU hrs | Anik | Week 2 |
-| `STEP-U11` Seed `0` `original` + `6` Site Golds (`A..F`) | `7` base trainings | `10.5`–`15.5` GPU hrs | `4.5`–`6.5` GPU hrs | Anik | Week 3 |
-| `STEP-U12`–`U13` Site-A-val Calibration + 6-Site `probe_style` (`GATE1`) | `0` trainings (eval only) | `0.8` GPU hrs | `0.4` GPU hrs | Shabah & Anik | Week 3–4 |
-| `STEP-U15` Seed `0` Class (`2`) + Sample (`1`) Golds | `3` base trainings | `5.0`–`7.5` GPU hrs | `2.0`–`3.0` GPU hrs | Anik | Week 4 |
-| `STEP-U16` Seed `0` All `15` Methods + `MIA` + `Relearn` (`9` requests) | `~115` short runs | `2.5`–`4.0` GPU hrs | `1.2`–`2.0` GPU hrs | Shabah | Week 4–5 |
-| `STEP-U18` Seeds `1 & 2` Base/Gold Trainings (`2 x 10 = 20` models) | `20` base trainings | `30.0`–`44.0` GPU hrs | `13.0`–`18.0` GPU hrs | Anik (`Seed 1`) + Shabah (`Seed 2`) | Weeks 5–6 |
-| `STEP-U19` Seeds `1 & 2` Unlearning + `MIA` + `Relearn` | `~230` short runs | `5.0`–`8.0` GPU hrs | `2.5`–`4.0` GPU hrs | Shabah | Week 6–7 |
-| `STEP-U22` `GS-LoRA` (`9` requests x `3` seeds) | `27` short runs | `1.5`–`2.5` GPU hrs | `1.0` GPU hr | Shabah | Week 8 |
-| `STEP-U23` `YOLOv8s` Second Architecture (`12` to `30` base + unlearn) | `12`–`30` base + unlearn | `18.0`–`45.0` GPU hrs | `10.0`–`18.0` GPU hrs | Anik & Shabah | Week 8–9 |
-| `STEP-U24` `PASCAL VOC` Co-Occurrence (`3` seeds at `640px`) | `15`–`18` fast runs | `7.0`–`10.0` GPU hrs (`640px`) | `7.0`–`10.0` GPU hrs | Anik & Shabah | Week 9 |
-| `STEP-U25` Optional `8–16` Shadow `LiRA` (`1` site + `1` class at `640px`) | `8`–`16` fast runs | `6.0`–`11.0` GPU hrs (`640px`) | `6.0`–`11.0` GPU hrs | Shabah | Week 9 |
-| **TOTAL PROJECT COMPUTE** | **Full Q1 Suite** | **`~87`–`148` GPU hrs** | **`~48`–`74` GPU hrs** | **Well inside `360` GPU-hr 6-week dual-Kaggle quota!** | **Weeks 2–9** |
-
----
-
-### 8.2 Kaggle 12-Hour Session Handoff, Bundle Mounting & `results.jsonl` Sync Protocol
-
-1. **Private Kaggle Dataset Setup & Symlink Bridge (`One-Time Upload`):** Anik uploads `data/odunlearn_opg_canonical_7457.zip` (`6.014 GB`, `SHA-256: caf2f463...`) as a **Private Kaggle Dataset** (`opg-canonical-7457`) shared solely with collaborator Shabah (`PF23` non-public raw data protection). Because frozen `study_opg.yaml` (`Rule 1`) references `manifest: ../data/opg_manifest.csv` and `workdir: ../runs/opg_study` relative to `odunlearn/configs/`, every Kaggle notebook symlinks `/kaggle/input/opg-canonical-7457/opg_manifest.csv` and `canonical_opg` into `OPG_Unlearning/odunlearn/data/` so `run_study.py` resolves all `7,457` images without modifying a single byte of `study_opg.yaml`.
-2. **Session Batch Sizing:** Never schedule more than **`3`–`4` `1280px` gold trainings per Kaggle notebook run** (`~6–8 hours`, safely under Kaggle's `12-hour` hard timeout).
-3. **Checkpoint Persistence & SHA-256 Handoff:** At the end of each Kaggle session:
-   - Export `<workdir>/seed<k>/original/model.pt`, `<workdir>/seed<k>/<rid>/gold/model.pt` (`+ train_info.json` recording `"seconds"`, `~19 MB` per `YOLO11s` checkpoint; `30` models = `~570 MB` total!), and `<workdir>/results.jsonl`.
-   - Verify `SHA-256` of downloaded `model.pt` checkpoints locally in the off-Git research store (`odunlearn/runs/opg_study/`), append session metrics to `01_Project_Management/compute_ledger.csv`, and mirror text outputs (`results_flat.csv, endpoints.csv, hypotheses.json`) generated by `scripts/summarise.py` into tracked `04_Analysis_Figures/reports_tracked/`.
-
----
-
-### 8.3 Three-Tier Storage Architecture & Backup Cadence
-
-- **Tier 1 (Git-Tracked Source, Reports & Scientific Ledger — `< 50 MB`):** `E:\OPG_Unlearning\` Git repo (`code`, `configs`, `00_Protocol` logs, `01_Project_Management`, `02_Literature` metadata/summaries, `03_Data_Custody` CSV/JSONs, `04_Analysis_Figures/reports_tracked/`, `tables/`, vector `.svg` `figures/`, `05_Paper_Writing`). Committed after every completed `STEP-Uxx` with `tracked_forbidden_count == 0`.
-- **Tier 2 (Local Heavy Off-Git Research Store — `~15–20 GB`, Protocol Rule 3):** `E:\OPG_Unlearning\data\canonical_opg\` (`6.01 GB`), `odunlearn_opg_canonical_7457.zip` (`6.01 GB`), `odunlearn/runs/` & `runs/` (`results.jsonl`, `seed<k>/**/model.pt` `~1.2 GB`, `records_*.pkl`, and print `.pdf` figure exports).
-- **Tier 3 (Off-Machine Redundant Backup — Private Cloud / Private Kaggle Dataset Artifact):** Weekly private backup of `results.jsonl`, configs, Git commit hashes, and `seed<k>/**/model.pt` (`~1.2 GB`) to institutional Google Drive + private Kaggle Dataset `eau-checkpoints-v1` (`Protocol Rule 3`) so hardware failure on `E:\` never forces `100`-hour GPU retraining!
-
----
-
-### 8.4 Daily Start-of-Session, Mid-Session & End-of-Session Operational Checklists
-
-- **Start of Session (`3 min`):**
-  1. Confirm active working directory is `E:\OPG_Unlearning\` (and `git -C "e:\Thesis Phase 1" status -s` is empty).
-  2. Read `01_Project_Management/dashboard.md` and verify all prerequisites & blocking `DEC-Uxx` / `GATEx` items for today's `STEP-Uxx` are `LOCKED` / `PASS`.
-  3. Activate `E:\OPG_Unlearning\.venv\Scripts\python.exe`.
-- **During Session:**
-  - Execute strictly the single authorized `STEP-Uxx` procedure from `EAU_PROJECT_EXECUTION_BLUEPRINT.md`. Never tune hyperparameters on held-out test metrics (`Rule 1`).
-- **End of Session (`5 min`):**
-  1. Run `python scripts_opg/check_git_custody.py` (`tracked_forbidden_count == 0`) and `python scripts_opg/validate_eau_repo.py`.
-  2. Update `01_Project_Management/dashboard.md` and `compute_ledger.csv` (if GPU used).
-  3. Commit clean tracked artifacts to local `main` in `E:\OPG_Unlearning\`.
-
----
-
-## 9. Quality Gate Matrix (`GATE0`–`GATE5`), Risk Register & Failure Recovery Protocols
-
-### 9.1 Six-Gate Governance Matrix (`GATE0`–`GATE5`)
-
-No downstream stage may start until its entry gate transitions from `NOT ASSESSED` to `PASS` in [`01_Project_Management/gates.csv`](file:///E:/OPG_Unlearning/01_Project_Management/gates.csv) with a written review artifact in `01_Project_Management/reviews/GATE<n>_review.md`:
-
-| Gate ID | Gate Name & Timing | Blocking Entry For | Quantitative & Procedural Pass Criteria | Sign-Off Authority |
-| :---: | :--- | :--- | :--- | :--- |
-| **`GATE0`** | **Readiness, Literature Search & Real-Data T4 Smoke Gate** (`End of Stage S02 / STEP-U10`, Week 2) | `Stage S03` (`STEP-U11` Seed 0 Base Training) | 1. Steps 1–6 custody & repo validation `PASS` (`34/34` classes, `9/9` requests, `12/12` `pytest`).<br>2. Systematic unlearning search (`STEP-U07`–`U08`) complete (`Rule 5`, `>= 25` core summaries, `GS-LoRA` spec verified).<br>3. `2`-epoch Kaggle T4 real-OPG smoke (`STEP-U09`) verifies `_MaskedBCE` loss finite, VRAM `< 15 GB`, epoch time measured, and `DEC-U01, DEC-U02, DEC-U03` `LOCKED`. | Anik, Shabah & Ms Faiza Feroz |
-| **`GATE1`** | **Style Calibration, `H3a` Probe & Pre-Registration Config Freeze Gate** (`End of Stage S03 / STEP-U14`, Week 4) | `Stage S04` (`STEP-U15`–`U16` Full Seed 0 Study) | 1. Seed `0` `original` + `6` site golds (`A..F`) trained (`seed0/.../model.pt` + `train_info.json`) & SHA-256 verified.<br>2. `StyleBank` calibrated **strictly on Site A `val` (`214` OPGs)** (`Rule 2`, `DEC-U06` `LOCKED`).<br>3. Zero-training 6-site `probe_style` (`H3a`: `>= 4/6` sites closer to gold) evaluated & `DEC-U07` branch co-signed (`kill style target or reframe if H3a fails`, `Protocol pp. 2, 11`).<br>4. **`study_opg.yaml` cryptographically frozen (`Rule 1`)** in `00_Protocol/gate1_config_freeze.json`. | **Ms Faiza Feroz (Mandatory Co-Sign)** |
-| **`GATE2`** | **3-Seed Primary OPG Completion, `H1`–`H5` Mechanical Audit & Venue Framing Lock** (`End of Stage S05 / STEP-U20`, Week 7) | `Stage S06` (`STEP-U21` Weeks 8–9 Generality Suite) | 1. All `30` `YOLO11s` base/gold models + all `402` 3-seed rows (`134/seed`) complete (`0` NaN/missing primary cells).<br>2. Unmodified `scripts/summarise.py` (`stats.py`, `Rule 4`) emits `results_flat.csv, endpoints.csv, hypotheses.json` (`H1, H3a, H3, H2, H5, H4` verdicts; if `H3` unsupported & `H2` supported, lead with class entanglement per `Protocol p. 11`).<br>3. `DEC-U08` (`H4` `proj_head: true` diagnostic), `DEC-U10` (`YOLOv8s` scope), `DEC-U11` (`VOC` config), and `DEC-U12` (Target Q1 Journal) `LOCKED`. | Ms Faiza Feroz, Israt Jahan, Anik & Shabah |
-| **`GATE3`** | **Generality & Extended SOTA Completion Gate** (`End of Stage S06 / STEP-U25`, Week 9) | `Stage S07` (`STEP-U26` Final Stats & Manuscript) | 1. `GS-LoRA` (`unlearn/gslora.py`) unit-tested (`pytest`) and evaluated across 3-seed OPG (`27` rows).<br>2. `YOLOv8s` second-architecture study & `PASCAL VOC` co-occurrence benchmark complete (`results.jsonl` + `report/` verified).<br>3. Optional shadow `LiRA` (`1` site + `1` class request, `DEC-U13`) completed or formally dispositioned. | Anik & Shabah |
-| **`GATE4`** | **Clean-Room Reproducibility (`R4`), Statistical & License Audit Gate** (`STEP-U28`, Week 11) | `STEP-U30` Final Submission | 1. Clean-room regeneration of all `TAB-U01`–`U07`, vector `FIG-U01`–`U08` (`.svg`), and `reports_tracked/` succeeds with `0` numerical discrepancies.<br>2. `FIG-U06` verified `100%` free of `DS0002`/`DS0004` pixels (`DEC-U16`).<br>3. `tracked_forbidden_count == 0` verified; CLAIM-2024 & Repro checklists `100%` populated. | Both Leads |
-| **`GATE5`** | **Supervisor Defense & Q1 Journal Submission Gate** (`STEP-U30`, Week 12) | Manuscript Submission & Archive Tag `v1.0.0-q1-submission` | 1. Full manuscript, supplement, cover letter, `CRediT` (`DEC-U15`), and data/code availability statements approved in writing by **Ms Faiza Feroz & Israt Jahan**.<br>2. Zero discrepancies between prose numbers and `endpoints.csv` / `hypotheses.json` / `friedman_nemenyi_report.json`. | **Ms Faiza Feroz & Israt Jahan** |
-
----
-
-### 9.2 Fifteen-Item Technical & Scientific Risk Register (`RISK-U01`–`RISK-U15`)
-
-Tracked live in [`01_Project_Management/risk_register.csv`](file:///E:/OPG_Unlearning/01_Project_Management/risk_register.csv):
-
-| Risk ID | Risk Category & Description | Likelihood | Impact | Pre-Built Mitigation & Early Trigger | Fallback / Recovery Action |
-| :--- | :--- | :---: | :---: | :--- | :--- |
-| `RISK-U01` | **FP32 (`amp=False`) VRAM OOM or `>3 hr` runtime at `1280px` on `16 GB` T4** | Medium | High | Test in `STEP-U09` (`2`-epoch T4 smoke) before any full training starts. | Lock `amp=True` uniformly for all `original` + `gold` runs (`DEC-U02`, `DEV-0002`) or `batch=4` with LR linear scaling. |
-| `RISK-U02` | **`StyleBank` Overshoot on Real Clinical Scanners (`H3a` `dF << -0.03`)** | Medium | Medium | Toy smoke flagged `-0.15` overshoot (`PF13`). Calibrate perturbation bounds strictly on **Site A `val` (`214` OPGs)** in `STEP-U12` (`Rule 2`). | Narrow `gamma`/`blur`/`noise` intervals so `probe_style` stays conservative; compare against `eau@target_clean`. |
-| `RISK-U03` | **`H3a` Null Result on Real OPGs (`< 4/6` Sites Closer to Gold)** | Medium | Low (Scientific!) | Gate-1 zero-training `probe_style` check (`STEP-U13`) before spending GPU hours on `H3`. | Per Protocol pp. 2 & 11, kill `style` target before `H3` or reframe as detector unlearning benchmark + class-entanglement study (`Rule 4`). |
-| `RISK-U04` | **Rapid 1-Epoch Relearning (`H4` Fragility) Due to Intact Head/Backbone Features** | High | Medium | Anticipated in Protocol p. 10 (`PF13`) because `proj_head: false` (`include_head=False`) leaves features recoverable. | Report `H4` fragility verbatim (`do not claim durable erasure`, `Rule 4`) and run `DEC-U08` (`STEP-U17`: built-in `proj_head: true` + `proj_from` sweep) to map the **Utility–Durability Pareto curve**. |
-| `RISK-U05` | **Majority-Cohort Removal Breakdown on `site-D` (`|D_f|=2,707 > |D_r|=2,399`)** | Medium | Medium | `site-D` removes `53.0%` of training images (`PF16`), testing extreme regime where approximate unlearning assumptions strain. | Analyze `site-D` both inside `4/6`-site `H3` rule and in stratified small/medium-site (`A,B,C,E,F`) vs majority-site (`D`) sub-analysis (`TAB-U04`). |
-| `RISK-U06` | **Small Test Denominator Variance (`Site F = 24`, `Site C = 33`, `HC05 = 47`)** | High | Medium | Single-site test sets have wide marginal CIs. | Use `paired_gap_ci` (`GroupID`-paired bootstrap cancelling image difficulty) + `Friedman + Nemenyi` rank aggregation (`Protocol p. 7`). |
-| `RISK-U07` | **Kaggle `12-Hour` Kernel Timeout Mid-Training** | Medium | Low | Cap every Kaggle notebook batch at `<= 3–4` models (`~6–8 hrs`); `train.py` auto-skips existing `seed<k>/.../model.pt`. | Export completed `model.pt` + `train_info.json` weights, delete partial incomplete leaf folder, and resume remaining requests cleanly. |
-| `RISK-U08` | **Silent `results.jsonl` Duplicate or Out-of-Sync Merge Across Dual Accounts** | Medium | High | Anik (`Seed 1`) and Shabah (`Seed 2`) run on separate Kaggle accounts. | Partition work strictly by **disjoint `seed`**, deduplicate `(seed, request, method)` keys (`402` total 3-seed rows), and verify checkpoint `SHA-256`s. |
-| `RISK-U09` | **Partial-Label False-Negative Leakage on `PASCAL VOC` or `GS-LoRA`** | Low | High | Custom baseline (`unlearn/gslora.py`) or `VOC` config might bypass `_MaskedBCE`. | Enforce `test_gslora.py` unit test verifying `masking.REGISTRY` active and zero gradient on masked channels (`STEP-U21`). |
-| `RISK-U10` | **Commercial Publisher Copyright Violation via `DS0002` / `DS0004` Figure Pixels** | Low | Critical | `DS0002` (`CC-BY-NC-SA`) & `DS0004` (`CC-BY-NC`) forbid commercial sublicensing (`PF23`). | `DEC-U16` hardcodes whitelist `{DS0001, DS0003, DS0005, DS0006}` in `build_publication_figures.py` (`GATE4` check). |
-| `RISK-U11` | **Accidental Git Commit of `.pt`, `.pkl`, `.jpg`, `.pdf`, `.zip`, or `runs/` Artifacts** | Low | High | Large binaries bloat Git history and risk raw patient radiograph exposure. | `.gitignore` + mandatory `scripts_opg/check_git_custody.py` execution at every step close (`tracked_forbidden_count == 0`). |
-| `RISK-U12` | **Accidental Modification of Frozen Phase 1 Workspace (`e:\Thesis Phase 1\`)** | Low | Critical | IDE workspace points to `e:\Thesis Phase 1\`. | Dual-Workspace Isolation Law (`§2.4`): scripts assert `OPG_Unlearning` root; check `git -C "e:\Thesis Phase 1" status -s` at step close. |
-| `RISK-U13` | **Ultralytics Version Drift Across Local `.venv` and Kaggle Kernels** | Medium | High | Newer Ultralytics versions alter `v8DetectionLoss` or `C3k2` module attribute names (`cv2`/`cv3`/`dfl`). | Pin **`ultralytics==8.4.216`** identically in every Kaggle setup cell (`pip install ultralytics==8.4.216`) matching Step 4 `.venv`! |
-| `RISK-U14` | **Streisand Over-Unlearning on `GradAscent` / `SCRUB` Causing `NaN` Losses** | Low | Low | Unbounded ascent explodes detector logits. | Already mitigated in `unlearn/methods.py` via `ascent_cap = 5.0`, `kl_cap = 2.0`, and `clip_grad_norm_(10.0)`. |
-| `RISK-U15` | **Reviewer Critique That `gold_cal` MIA Uses Only `1` Reference Gold Model** | Medium | Medium | Privacy specialists often ask how `1`-gold loss calibration relates to `N`-shadow `LiRA`. | Execute `STEP-U25` (`8–16` shadow models at `640px` on `1` site + `1` class request per `Protocol p. 7`) + report `tpr@1%` & `tpr@5%` everywhere. |
-
----
-
-### 9.3 Pre-Registered Gate Failure & Hypothesis Outcome Playbooks (`Protocol PDF pp. 2, 10–11`)
-
-1. **Playbook A — If `GATE0` T4 Smoke Shows `1280px` FP32 (`amp=False`) Exceeds `16 GB` VRAM or `2.5 hrs/model`:**
-   - Do **not** drop image resolution to `640px` first; test `amp=True` (`FP16` mixed precision) on the exact `2`-epoch real-OPG smoke (`STEP-U09`). If `amp=True` cuts runtime by `~45%` and VRAM to `< 9 GB` with clean convergence, lock `DEC-U02 = Opt B (amp=True)` across **all** `original` and `gold` models before `STEP-U11` and record `DEV-0002` in `00_Protocol/deviation_log.md`.
-2. **Playbook B — If `H1` Is Unsupported (`< 4/6` Sites Differ in Task `mAP50`) OR `GATE1` (`H3a` `probe_style`) Fails (`< 4/6` Sites Closer to Gold):**
-   - **If `H1` fails:** Per Protocol p. 2, explicitly report that multi-site dental detectors operate in the **`Lethe` regime (`arXiv:2608.01094`)** where site memorisation manifests primarily in membership inference (`A`, `A_goldcal`, `tpr@1%`) rather than task `mAP50`.
-   - **If `GATE1` (`H3a`) fails even after Site-A-val calibration (`Rule 2`):** **Never** peek at or tune on Sites `B`–`F`. Per Protocol pp. 2 & 11, co-decide with Ms Faiza Feroz at `GATE1` (`DEC-U07`) to **kill the `style` target before spending GPU time on `H3`** (replacing with a non-style proxy logged in `deviation_log.md`, or reframing the study as a comprehensive multi-institutional detector unlearning benchmark + class-entanglement paper).
-3. **Playbook C — If `GATE2` Shows `H3` Unsupported on Sites While `H2` Spatial Decoupling Is Supported (`Protocol p. 11`):**
-   - Lead the Q1 manuscript narrative with **class-level sub-image spatial entanglement (`H2`: `Fc` vs `Fr` across OPG + `PASCAL VOC` + `YOLOv8s` + `GS-LoRA`)** while presenting the `6`-cohort clinical site experiments transparently as a rigorous benchmark + negative result (`Rule 4`).
-4. **Playbook D — If `STEP-U17` / `GATE2` Shows `EAU` Fails `H4` (`mean d_relearn > 0.05`) Due to 1-Epoch Recovery (`Protocol p. 10`):**
-   - Report `H4: not supported` verbatim in `TAB-U05` (`Rule 4`) and **never claim durable erasure**. Run the Protocol p. 10 diagnostic in `STEP-U17` (`DEC-U08`: setting built-in `proj_head: true` in `methods.py:320` and/or a feature-level forget term across `proj_from` depths in a separate diagnostic YAML) to map the fundamental **Utility (`R`) vs Relearning Durability (`d_relearn`) Pareto curve (`FIG-U05`)**.
-
----
-
-## 10. Operational Template Library (`TU01`–`TU18`)
-
-All operational logs, literature cards, gate reviews, and deviation records created during `STEP-U06`–`STEP-U30` must instantiate the standardized templates below:
-
-- **`TU01` — Formal Protocol Deviation Entry (`00_Protocol/deviation_log.md`):**
-  ```markdown
-  ### DEV-XXXX — <Concise Title>
-  - **Date:** YYYY-MM-DD | **Step:** STEP-UXX | **Author:** <Name>
-  - **Affected File(s):** `<path:lines>`
-  - **Original Protocol / Snapshot Behavior:** <Exact baseline>
-  - **Deviation Applied:** <Exact change>
-  - **Scientific Impact Assessment:** <Semantic vs Non-Semantic; effect on H1–H5 fairness>
-  - **Verification Evidence:** `<pytest / audit JSON / hash>`
-  - **Supervisor Approval:** <Approved / Pending Gate X>
-  ```
-- **`TU02` — Literature Extraction Card (`02_Literature/unlearning_systematic_search/summaries/UPAPxxxx.md`):**
-  ```markdown
-  # UPAPxxxx — <FirstAuthor et al. (Year)>: <Title>
-  - **Venue & DOI/arXiv:** <Venue> | `<DOI>`
-  - **Task & Granularity:** <Classification / Detection / Seg> | <Sample / Class / Site>
-  - **Core Mathematical Objective:** <Equations & trainable parameters>
-  - **Entanglement Handling:** Object (`UGAP01`): <...> | Partial-Label (`UGAP03`): <...> | Scanner/BN (`UGAP04`): <...>
-  - **Evaluation Protocol:** Gold Retrain? <Y/N> | Calibrated MIA / Low-FPR? <Y/N> | Relearn Attack? <Y/N>
-  - **Positioning vs EAU:** <2-3 rigorous sentences for Manuscript §2>
-  ```
-- **`TU03` — PRISMA-2020 Search Log Entry (`02_Literature/unlearning_systematic_search/search_log.md`):** Records `Database`, `UTC Timestamp`, `Exact Query String`, `Filters`, `Raw Hits`, `Deduplicated Added`, and `Executor`.
-- **`TU04` — Kaggle T4 Execution & Checksum Receipt (`01_Project_Management/compute_ledger.csv` row):** Captures `RunID`, `Account` (`Anik`/`Shabah`), `GPU` (`Tesla T4`), `StepID`, `ConfigHash`, `ModelTag`, `EpochsCompleted`, `WallClockHours`, `BestValMetric`, `CheckpointSHA256`, `SyncedToLocal` (`TRUE`/`FALSE`).
-- **`TU05` — Site-A-Val Style Calibration Report (`01_Project_Management/reviews/STEP_U12_style_calibration.md`):** Logs candidate perturbation grids tested strictly on `Site A val (214 OPGs)`, `F_val(original)`, `F_val(gold)`, `F_val(probe_style)`, `dF_val`, and confirms `0` test/other-site reads (`Rule 2`).
-- **`TU06` — Gate 1 Cryptographic Config Freeze Manifest (`00_Protocol/gate1_config_freeze.json`):** JSON recording `frozen_at_utc`, `study_opg_yaml_sha256`, `harmonise_opg_yaml_sha256`, `classes_csv_sha256`, `bundle_zip_sha256`, `git_commit_sha`, and `approved_by`.
-- **`TU07` — Formal Gate Review Packet (`01_Project_Management/reviews/GATE<n>_review.md`):** Checklist of every criterion from `§9.1`, attached JSON/CSV evidence links, open risk review, `DEC-Uxx` lock confirmations, verdict (`PASS` / `CONDITIONAL` / `BLOCKED`), and supervisor sign-off block.
-- **`TU08` — Interrupted Kaggle Run Quarantine & Resume Note:** Documents deleted partial `model.pt`/`records_*.pkl` paths, verified intact lines in `results.jsonl`, and resumed `odunlearn/scripts/run_study.py` invocation.
-- **`TU09` — `GS-LoRA` Adapter Parity Specification (`01_Project_Management/reviews/STEP_U21_gslora_spec.md`):** Maps Zhao et al. (CVPR 2024) equations to `YOLO11s` `model.11..22` `Conv2d` modules, parameter count (`trainable %`), group-lasso $\lambda_{\text{gs}}$, and equal-step-budget proof.
-- **`TU10` — `PASCAL VOC` Co-Occurrence & Synthetic Site Manifest (`03_Data_Custody/voc_manifest_audit.json`):** Records `5` VOC classes, co-occurrence matrix (`%` images with `>=2` classes), `3` synthetic domain transforms, masks, and split counts.
-- **`TU11` — Shadow `LiRA` Calibration Report (`04_Analysis_Figures/reports_tracked/lira_vs_goldcal_summary.json`):** Logs `N_shadows` (`8–16` on `1` site + `1` class request per `Protocol p. 7`), per-image Gaussian `LiRA` AUC, `tpr@1%`, and Spearman $\rho$ / Pearson $r$ vs `gold_cal`.
-- **`TU12` — Non-Parametric Statistical Report (`04_Analysis_Figures/tables/friedman_nemenyi_report.json`):** Stores $N_{\text{blk}}$, $k$, mean ranks $R_j$, $\chi_F^2$, Iman–Davenport $F_F$, $p$-value, $\text{CD}_{0.05}$, and Holm-adjusted pairwise Wilcoxon table.
-- **`TU13` — Qualitative Radiograph License Verification Manifest (`04_Analysis_Figures/figures/figure_license_audit.json`):** Lists every `ImageID`, `DatasetID`, `Site`, and `License` (`CC-BY-4.0` asserted) rendered in `FIG-U01` and `FIG-U06`.
-- **`TU14` — Claim-to-Artifact Traceability Matrix (`05_Paper_Writing/checklists/claim_traceability.csv`):** Maps every numerical claim in Abstract, Intro, Results, and Conclusion to `ArtifactFile` (`endpoints.csv` / `hypotheses.json` / `TAB-Uxx`), `Key`, `ScriptGenerator`, and `VerifiedValue`.
-- **`TU15` — CLAIM-2024 Medical Imaging Checklist (`05_Paper_Writing/checklists/CLAIM_2024_checklist.md`)**: Complete 42-item radiology AI reporting table.
-- **`TU16` — NeurIPS / CVPR Reproducibility Checklist (`05_Paper_Writing/checklists/ML_repro_checklist.md`)**: Complete compute, seed, error-bar, asset-license, and code-release audit.
-- **`TU17` — Supervisor Weekly Sync Brief (`01_Project_Management/reviews/weekly_sync_Wxx.md`)**: Concise 1-page progress, GPU hours burned, `H1`–`H5` telemetry, and decisions needing Ms Faiza Feroz / Israt Jahan sign-off.
-- **`TU18` — Clean-Room Reproduction Script (`scripts_opg/reproduce_tables_and_figures.ps1` / `.sh`)**: Single command regenerating `reports_tracked/{results_flat.csv, endpoints.csv, hypotheses.json}`, `friedman_nemenyi_report.json`, `TAB-U01`–`U07`, and vector `FIG-U01`–`U08` (`.svg`).
-
----
-
-## Appendix A: Canonical Identifier Catalog
-
-| Prefix | Entity Type | Format & Range | Authoritative Registry / Location |
-| :--- | :--- | :--- | :--- |
-| `PF01`–`PF25` | Source-Grounded Protocol/Code/Custody Fact | `PF\d{2}` | `EAU_RESEARCH_OPERATING_SYSTEM.md` §1.2 |
-| `RQ1`–`RQ5` | Research Question | `RQ[1-5]` | `EAU_RESEARCH_OPERATING_SYSTEM.md` §1.3 |
-| `H1, H2, H3a, H3, H4, H5` | Pre-Registered Statistical Hypothesis | Exact Protocol ID | `odunlearn/stats.py` & OS §6.4 |
-| `DP1`–`DP5` | Detector Unlearning Engineering Design Point | `DP[1-5]` | `EAU_RESEARCH_OPERATING_SYSTEM.md` §5.3 & `TAB-U02` |
-| `S01`–`S07` | Execution Stage | `S0[1-7]` | `EAU_PROJECT_EXECUTION_BLUEPRINT.md` |
-| `STEP-U01`–`STEP-U30` | Granular Sequential Execution Step | `STEP-U\d{2}` | `EAU_PROJECT_EXECUTION_BLUEPRINT.md` |
-| `GATE0`–`GATE5` | Quality & Pre-Registration Governance Gate | `GATE[0-5]` | `01_Project_Management/gates.csv` |
-| `DEC-U01`–`DEC-U16` | Engineering / Framing Decision | `DEC-U\d{2}` | `01_Project_Management/decisions.csv` |
-| `RISK-U01`–`RISK-U15` | Technical / Scientific / Legal Risk | `RISK-U\d{2}` | `01_Project_Management/risk_register.csv` |
-| `DEV-0001`+ | Logged Protocol / Codebase Deviation | `DEV-\d{4}` | `00_Protocol/deviation_log.md` |
-| `UPAP0001`+ | Systematic Unlearning Literature Record | `UPAP\d{4}` | `02_Literature/unlearning_systematic_search/papers.csv` |
-| `UGAP01`–`UGAP06` | Methodological Literature Gap | `UGAP0[1-6]` | `EAU_RESEARCH_OPERATING_SYSTEM.md` §3.4 |
-| `HC01`–`HC05` | Shared Harmonised OPG Pathology Concept | `HC0[1-5]_*` | `odunlearn/configs/harmonise_opg.yaml` |
-| `FIG-U01`–`FIG-U08` | Publication Vector Figure | `FIG-U0[1-8]` | `04_Analysis_Figures/figures/` |
-| `TAB-U01`–`TAB-U07` | Publication Statistical/Synthesis Table | `TAB-U0[1-7]` | `04_Analysis_Figures/tables/` |
-| `TU01`–`TU18` | Standardized Operational Template | `TU\d{2}` | `EAU_RESEARCH_OPERATING_SYSTEM.md` §10 |
-
----
-
-## Appendix B: Configuration & Artifact Versioning Policy
-
-1. **Semantic Versioning (`MAJOR.MINOR.PATCH`)** governs `EAU_RESEARCH_OPERATING_SYSTEM.md` and `EAU_PROJECT_EXECUTION_BLUEPRINT.md`:
-   - `PATCH` (`1.0.x`): Typo fixes, completed step status updates, checksum logging.
-   - `MINOR` (`1.x.0`): Resolution of an `OPEN` `DEC-Uxx` decision at a scheduled gate (`GATE0`, `GATE1`, `GATE2`).
-   - `MAJOR` (`2.0.0`): Any post-Gate-1 structural modification to pre-registered hypotheses or frozen `study_opg.yaml` (requires supervisor co-signature + `DEV-xxxx` record).
-2. **Immutable SHA-256 Pinning:** Every `.yaml` configuration executed on GPU must have its `SHA-256` recorded in `compute_ledger.csv` and `run_manifest.json`.
-
----
-
-## Appendix C: Universal Definition of Done (`DoD`)
-
-No execution step `STEP-Uxx` in `EAU_PROJECT_EXECUTION_BLUEPRINT.md` may be marked `COMPLETED` until **all eight conditions** hold simultaneously:
-1. Every expected file output listed in Field `8` of `STEP-Uxx` exists on disk and is non-empty.
-2. Every verification checkbox `[x]` in Field `16` of `STEP-Uxx` has been executed via CLI/script and passed (`exit code 0`).
-3. `pytest -q odunlearn/tests` passes `100%` (`>= 12 passed`, `0 failed`).
-4. `python scripts_opg/check_git_custody.py` returns `PASS` (`tracked_forbidden_count == 0`).
-5. `python scripts_opg/validate_eau_repo.py` returns `PASS` (`0` broken links or malformed CSV registries).
-6. `git -C "e:\Thesis Phase 1" status --porcelain` returns empty (`0` modifications to frozen Phase 1 repo).
-7. Relevant registries (`dashboard.md`, `gates.csv`, `decisions.csv`, `compute_ledger.csv`, `deviation_log.md`) are updated synchronously.
-8. All tracked changes are committed cleanly to `E:\OPG_Unlearning\` (`main` branch) before advancing to `STEP-U(xx+1)`.
-
----
-
-## Appendix D: Complete CSV Registry Schemas
-
-1. **`01_Project_Management/gates.csv`:**
-   `GateID,GateName,Stage,BlockingFor,TargetStep,Status,AssessedDate,ReviewArtifact,SignOffBy,Notes`
-2. **`01_Project_Management/decisions.csv`:**
-   `DecisionID,Title,Category,RecommendedOption,ChosenOption,Owner,BlockingGate,Status,LockedDate,EvidenceArtifact`
-3. **`01_Project_Management/risk_register.csv`:**
-   `RiskID,Category,Description,Likelihood,Impact,TriggerStep,Mitigation,Fallback,Owner,Status`
-4. **`01_Project_Management/compute_ledger.csv`:**
-   `SessionID,DateUTC,Executor,Platform,GPUModel,StepID,Workdir,ModelOrRunTag,ImgSz,AMP,EpochsRun,WallClockHours,CheckpointSHA256,ResultsSynced,Notes`
-5. **`02_Literature/unlearning_systematic_search/papers.csv`:**
-   `PaperID,FirstAuthor,Year,Title,Venue,DOI_or_ArXiv,QuerySource,TaskDomain,UnlearningGranularity,ScreeningStatus,SummaryFile`
-6. **`02_Literature/unlearning_systematic_search/screening.csv`:**
-   `PaperID,Reviewer1,Reviewer2,Stage1Decision,Stage2Decision,ExclusionCode,ConsensusNotes`
-
----
-
-## Appendix E: Glossary & Mathematical Notation Table
-
-| Symbol / Term | Meaning in `EAU` & `odunlearn` |
+| Custody change scenario | Mandatory governance action |
 | :--- | :--- |
-| $\mathcal{D}_{\text{train}}, \mathcal{D}_f, \mathcal{D}_r$ | Full pooled training set (`5,106` OPGs), forget subset, and retain subset for a request $r$. |
-| $m(s_i) \in \{0, 1\}^5$ | Binary concept-annotation mask for clinic/site $s_i \in \{A,\dots,F\}$ constructed dynamically in memory via `masking.REGISTRY.mask_for`. |
-| `_MaskedBCE` | Partial-label binary cross-entropy module (`odunlearn/odunlearn/masking.py`) zeroing unannotated site channels. |
-| $f_{\theta_0}, f_{\theta_{\text{gold}}}, f_{\theta_U}$ | Original pooled detector, retrained-from-scratch gold oracle, and approximate unlearned detector. |
-| $V_m(x) \in \{0, 1\}$ | Dual-criterion **voting anchor mask** (`heads.py:voting_mask`: center in GT box OR teacher decoded box `IoU >= 0.30`). |
-| `bce_soft` + `SmoothL1` | Soft binary cross-entropy on anchor probabilities plus raw logit-space `SmoothL1` matching (`logit_weight = 1.0`, `DP2`). |
-| `StyleBank` ($\mathcal{T}_{\text{style}}$) | Empirical retain-luminance + stochastic gamma/contrast/blur/noise transformer (`style.py`, $K=2$ averaged teacher passes). |
-| `RetainProjector` ($U_l \in \mathbb{R}^{C_{\text{in}} \times k_l}$) | Symmetric eigendecomposition (`eigh`) of retain input-channel covariance $X^\top X$ (`from_layer = 11`, `energy = 0.95`, `k <= C_in - 1`); gradients projected via $G_l - (G_l U_l)U_l^\top$. |
-| `F, N, R, Fc, Fr` | Site/Sample: `F = forget/all` (member `mAP50`), `N = nonmember/all` (held-out `mAP50`), `R = test_retain/all`; Class: `Fc = test_forget/forget_cls`, `Fr = forget/retain_cls`, `R = test_retain/retain_cls`. |
-| `A` (`dA`), `A_goldcal`, `tpr@1%` | Uncalibrated loss MIA ROC AUC (`dA = A - A_gold`), gold-calibrated MIA ROC AUC on $s_{\text{cal}}(x) = \ell(\theta_{\text{gold}}, x) - \ell(\theta_U, x)$, and true positive rate at `1%` FPR. |
-| `d_relearn` | Signed `3`-epoch relearning difference $F_{\text{ep3}}(\theta_U) - F_{\text{ep3}}(\theta_{\text{gold}})$ (`stats.py:63`, `relearn_tol = 0.05`). |
-| `GS-LoRA` | Group-Sparse Low-Rank Adaptation (`Zhao et al., CVPR 2024`, incl. COCO detection class forgetting) adapted to YOLO neck/head convolutions (`odunlearn/odunlearn/unlearn/gslora.py`). |
-| `CD` (`Critical Difference`) | Demšar (2006) post-hoc Nemenyi rank difference threshold following a significant Iman–Davenport `Friedman` omnibus test. |
+| Any byte change to `03_Data_Custody/classes.csv` (`c3f91dfc...`) or `harmonise_opg.yaml` (`89dfe4b3...`) | **PROHIBITED** unless a verified bug is proved; invalidates `odunlearn_opg_canonical_7457.zip` and all downstream gates/models |
+| Any re-splitting of `SPLIT0001`–`SPLIT0006` | **STRICTLY FORBIDDEN** (`Protocol PDF p. 3`: *"Reuse the thesis GroupID splits unchanged. Never re-split."*) |
+| Using Romanian `external` (`178` OPGs) | Unused by default (`Protocol p. 3`); any supplemental zero-shot evaluation must be clearly labeled supplemental after `GATE2` |
+
+---
+
+<a id="os-05"></a>
+# 5. Base and gold detector training operating system
+
+## 5.1 Detector architectures and dense anchor-grid geometry
+
+1. **Primary Architecture (`yolo11s.pt`, Ultralytics `8.4.216`):** Anchor-free one-stage detector comprising `C3k2` CSP-bottleneck backbone (`model.0`–`model.10`, ending with `SPPF` at `model.9` and `C2PSA` spatial attention at `model.10`), FPN/PAN multi-scale feature-fusion neck (`model.11`–`model.22`), and decoupled `Detect` head (`model.23`, `nc = 5`, `reg_max = 16`, `cv2` DFL box branches + `cv3` class logit branches across strides $\{8, 16, 32\}$).
+   - At `imgsz = 1280`: anchor grid count is $A = 160^2 + 80^2 + 40^2 = 25{,}600 + 6{,}400 + 1{,}600 = \mathbf{33{,}600}$ spatial anchors per radiograph (`168,000` class logits and `2,150,400` DFL bin logits per image!).
+   - At `imgsz = 640` (`PASCAL VOC` & fallback): $A = 80^2 + 40^2 + 20^2 = \mathbf{8{,}400}$ spatial anchors per image.
+2. **Generality Architecture (`yolov8s.pt`, `Stage S08`):** Replaces `C3k2` + `C2PSA` with pure convolutional `C2f` CSP blocks (`model.0`–`model.9` backbone, `model.10`–`model.21` neck, `model.22` `Detect` head). Because `RetainProjector` (`unlearn/projection.py:22-24`) iterates `enumerate(model.model)` skipping `i < from_layer` (`11`) and `i == n - 1` (`Detect`), `proj_from = 11` hooks the exact FPN/PAN neck convolutions on **both** `YOLO11s` and `YOLOv8s` without code modification!
+
+---
+
+## 5.2 Exact `MaskedTrainer` configuration and Ultralytics `8.4.216` contract
+
+In [`odunlearn/odunlearn/train.py`](file:///E:/OPG_Unlearning/odunlearn/odunlearn/train.py#L24-L50), `train_detector` constructs `overrides` by merging hardcoded reproducibility defaults with `study_opg.yaml:train`:
+
+| Parameter | Shipped value (`train.py` + `study_opg.yaml`) | Scientific role & `GATE0` lock rule |
+| :--- | :--- | :--- |
+| `weights` | `yolo11s.pt` (`yolov8s.pt` in `S08`) | Official COCO-pretrained initialization $\theta_{\text{init}}$; identical starting point for `original` and every `gold` model |
+| `epochs` / `patience` | `100` / `20` (`60` / `15` on `VOC`) | Early stopping selects best validation fitness (`best.pt`), falling back to `last.pt` only if `best.pt` absent |
+| `imgsz` / `batch` | `1280` / `8` (`DEC-U01`) | Matches Phase 1 `RQ2` high-resolution dental lesion finding; identical across `original` and all `9` golds |
+| `amp` | `False` in `train.py:36` (`DEC-U02`) | Tested against `amp=True` on real OPGs in `STEP-U12`; whichever is locked at `GATE0` applies to **100% of `original` and `gold` runs** |
+| `optimizer` / `cos_lr` | `'auto'` / `False` | Ultralytics `8.4.216` deterministic optimizer/LR schedule applied identically to `original` and `gold` |
+| `seed` / `deterministic` | `seed ∈ {0, 1, 2}` / `True` | Enforces deterministic cuDNN/PyTorch seeding per seed; cross-seed `SHA-256` inequality verified in `STEP-U22` |
+| `fliplr` | Ultralytics default `0.5` (`DEC-U03`) | Validated symmetric for non-FDI `HC01`–`HC05` labels and consistent with `hflip` in `methods.py` & `relearn.py` |
+| `plots` / `verbose` | `False` / `False` | Prevents Ultralytics from dumping dozens of `.jpg`/`.png` mosaic images per run |
+
+---
+
+## 5.3 Gold retrained oracle semantics across request families
+
+Every unlearning cell `(seed k, request r)` has its own dedicated gold oracle trained from $\theta_{\text{init}}$ with identical `seed = k` and `train` hyperparameters (`runner.py:91-105`):
+1. **Site Gold (`seed<k>/site-<S>/gold/model.pt`):** Trained on `gold_train` (all training OPGs with `site != S`) and model-selected on `gold_val` (**all validation OPGs with `site != S`**). Excluding site $S$ from `gold_val` (`Protocol p. 4`) guarantees the gold checkpoint is never early-stopped or selected using the forgotten hospital's data!
+2. **Class Gold (`seed<k>/class-<C>/gold/model.pt`):** Under default `class_gold_mode: negative` (`study_opg.yaml:10`), `D.write_class_removed_labels` creates `pooled_minus_<C>/` containing all `5,106` `gold_train` and `1,091` `gold_val` images with boxes of class $c^*$ deleted from `.txt` files while `global_ignore = None`. Thus, on sites that annotate $c^*$ (`A, E` for Implant; `A, B, C, E, F` for Caries), the gold head actively learns to predict negative background on $c^*$ while preserving every co-occurring retained box on those exact images!
+3. **Sample Gold (`seed<k>/sample-0.1-s<k>/gold/model.pt`):** Trained on the remaining `90%` (`4,595`) training images after removing `10%` (`511`) site-stratified `GroupID`s, using `full_val` (`1,091`) for validation selection.
+
+---
+
+## 5.4 Checkpoint serialization (`to_plain`) and `train_info.json` contract
+
+Upon completion of `trainer.train()` (`train.py:42-49`):
+1. `ckpt = torch.load(best, map_location="cpu", weights_only=False)` extracts `ckpt["ema"]`, strips `MaskedDetectionModel` back to plain `ultralytics.nn.tasks.DetectionModel` via `to_plain()`, and writes `<out_dir>/model.pt` (`~19 MB` FP16 EMA checkpoint).
+2. `<out_dir>/train_info.json` records `{"weights": str(final), "seconds": secs, "best_epoch": int, "seed": seed, "data": data_yaml}`.
+3. On subsequent `Study.run()` calls, `if (out / "model.pt").exists(): return json.loads((out / "train_info.json").read_text())` skips completed trainings instantaneously—**therefore both `model.pt` AND `train_info.json` must always be exported and backed up together**!
+
+---
+
+<a id="os-06"></a>
+# 6. Mathematical specification of EAU, design points, baselines, and GS-LoRA
+
+## 6.1 Three entanglement modes in dense one-stage detectors
+
+| Entanglement mode | Physical & architectural origin in multi-site OPG detection | Consequence for naive classifier unlearning | `EAU` resolution |
+| :--- | :--- | :--- | :--- |
+| **1. Spatial Object Entanglement** | One panoramic radiograph simultaneously hosts forgotten targets (e.g., `HC01_Caries`) and adjacent/overlapping retained lesions (`HC02_Periapical`, `HC03_Impacted`) across `33,600` multi-stride anchors. | Whole-image ascent/KL (`grad_ascent`, `scrub`, `eau@no_decouple`) penalises shared spatial feature maps, collapsing co-occurring `Fr`. | Dual-criterion voting-anchor mask $V_m$ + retained-object `DFL` distillation + region-balanced logit matching (`C1`, `H2`). |
+| **2. Scanner & BatchNorm Entanglement** | Six hospitals use distinct X-ray sensors, exposure curves, sharpening filters, and framing; BatchNorm running moments encode pooled scanner luminance statistics. | Site signatures leak via BN moments (`mia`), while recalibrating BN *after* unlearning shifts head inputs and resurrects forgotten classes (`DP4`). | Pre-unlearning cumulative-average retain `bn_recalibrate` (`C4`) + `StyleBank` ($K=2$) retain-restyled teacher (`C2`, `H3a`/`H3`). |
+| **3. Shared Neck/Head Parameter Entanglement** | FPN/PAN neck convolutions (`model.11`–`model.22`) route multi-scale spatial features jointly to all `5` pathology channels and `64` DFL box bins. | Unconstrained gradient steps on sparse forget batches (`80`–`1,695` steps) drift shared neck filters and degrade `R` across retained clinics. | Channel-space `RetainProjector` (`eigh` covariance GPM, `energy=0.95`, `proj_from=11`) projecting updates orthogonal to retain activations (`C3`). |
+
+---
+
+## 6.2 Complete four-component mathematical derivation of `EAU`
+
+Let $f_{\text{teach}} \leftarrow \text{copy}(f_{\theta_0})$ be the frozen original pooled detector (`eval()` mode) and $f_\theta$ be the student initialized at $\theta_0$ (`train()` mode with all `_BatchNorm` modules locked in `eval()` via `set_bn_eval`, `unlearn/methods.py:44-56, 299-364`).
+
+### Component C4 — Pre-unlearning retain BatchNorm re-estimation (`bn_recalibrate`)
+When `bn_recal = True` (`study_opg.yaml:50`), **before step `0`**, every `_BatchNorm` module resets its running stats and sets `momentum = None` (exact $1/t$ cumulative sample mean/variance) across $T_{\text{BN}} = \min(|\mathcal{D}_r|/8, 200)$ clean retain batches (`unlearn/methods.py:136-151, 306-311`):
+$$\mu_{\text{BN}}^{(\ell)} \leftarrow \frac{1}{T_{\text{BN}}} \sum_{t=1}^{T_{\text{BN}}} \widehat{\mu}_t^{(\ell)}(x_{r,t}), \qquad \left(\sigma_{\text{BN}}^{(\ell)}\right)^2 \leftarrow \frac{1}{T_{\text{BN}}} \sum_{t=1}^{T_{\text{BN}}} \left(\widehat{\sigma}_t^{(\ell)}(x_{r,t})\right)^2$$
+Momentum attributes are then restored and `set_bn_eval(student)` freezes BN statistics throughout all gradient updates.
+
+### Component C3 — Channel-space retain-subspace gradient projection (`RetainProjector`)
+For every standard (`groups == 1`) `Conv2d` layer $l$ in blocks `model.<idx>` with $\text{idx} \ge \text{proj\_from} = 11$ and $\text{idx} < n - 1$ (leaving `Detect` `model.23` free when `proj_head = False`, `unlearn/projection.py:15-73`), forward hooks over `proj_batches = 16` retain batches flatten spatial input activations into $X_l \in \mathbb{R}^{N_l \times C_{\text{in},l}}$ (subsampling at most `max_pos = 4096` spatial locations per batch) and accumulate symmetric covariance $C_l = \sum X_l^\top X_l \in \mathbb{R}^{C_{\text{in},l} \times C_{\text{in},l}}$. Symmetric eigendecomposition `torch.linalg.eigh(C_l)` sorted descending ($\lambda_{l,1} \ge \dots \ge \lambda_{l,C_{\text{in},l}} \ge 0$) selects rank $k_l$:
+$$k_l = \min\!\left(C_{\text{in},l} - 1,\; \left|\left\{r : \frac{\sum_{j=1}^{r} \lambda_{l,j}}{\max(\sum_{j} \lambda_{l,j},\, 10^{-12})} < 0.95\right\}\right| + 1\right)$$
+forming orthonormal basis $U_l \in \mathbb{R}^{C_{\text{in},l} \times k_l}$. At each optimization step after `loss.backward()`, permuted convolution gradients $G_l \in \mathbb{R}^{C_{\text{out},l} \times k_h \times k_w \times C_{\text{in},l}}$ are projected along the input-channel axis:
+$$G_l^{\perp} \leftarrow G_l - (G_l U_l) U_l^\top$$
+leaving each neck convolution's first-order response along the top $95\%$ retain-energy input-channel directions invariant (`Protocol pp. 5, 10`).
+
+### Component C1 — Spatially decoupled voting-anchor objective (`kind == "class"`, target $c^*$)
+Given forget batch $x_f \in \mathcal{D}_f$ (`unlearn/methods.py:252-267, 328-358`; `heads.py:64-126`):
+1. `raw_outputs(teacher, x_f)` extracts teacher logits $z_t \in \mathbb{R}^{B \times A \times 5}$, probabilities $q_t = \sigma(z_t)$, DFL logits $d_t \in \mathbb{R}^{B \times A \times 64}$, anchor coordinates $a_m$, and strides $s_m$.
+2. `region_masks` defines geometric forget-box anchors $F_m$, retain-box anchors $R_m$ (`overlap = "retain"` ensures anchors inside *both* a forget box and a retain box are assigned to $R_m$ so retained lesions are never erased!), and background $B_m = \neg(F_m \lor R_m)$.
+3. `voting_mask` (`heads.py:111-126`) defines **forget voters** $V_m(x_f) \in \{0, 1\}^A$:
+   $$V_m(x_f) = \mathbb{I}\!\left[a_m \in \bigcup_{b \in B_{f, c^*}} b \;\;\lor\;\; \max_{b \in B_{f, c^*}} \text{IoU}\!\left(\hat{b}_{\text{teach}, m}(x_f),\, b\right) \ge 0.30\right]$$
+   Background is refined to $B'_m = B_m \land \neg V_m$, and image-specific background target probability $\bar{q}_{\text{bg}, c^*}(x_f) = \frac{\sum_m B'_m q_{t, m, c^*}}{\max(\sum_m B'_m, 1)}$ replaces $q_{t, m, c^*}$ **only** on voters $V_m = 1$, producing target tensor $\tilde{q}(x_f)$.
+4. Letting $\bar{\ell}_m = \frac{1}{5}\sum_{c=0}^{4} \text{BCEWithLogits}(z_{\theta, m, c}(x_f), \tilde{q}_{m, c}(x_f))$ and $\ell_{\text{DFL}}(d_\theta, d_t)$ denote mean 4-side KL over `reg_max = 16` bins (`heads.py:94-99`), the forget-batch loss with `forget_weight` $w_f = 4.0$ and `logit_weight` $w_{\text{log}} = 1.0$ is:
+   $$\mathcal{L}_{\text{forget}}^{\text{cls}} = \frac{\sum (1 - V_m)\bar{\ell}_m}{\max(\sum(1 - V_m), 1)} + w_f \frac{\sum V_m \bar{\ell}_m}{\sum V_m} + w_{\text{log}} \,\text{SmoothL1}_{V_m=1}\!\left(z_{\theta, m, c^*},\, \operatorname{logit}(\bar{q}_{\text{bg}, c^*})\right) + \frac{\sum R_m \ell_{\text{DFL}}(d_\theta, d_t)}{\max(\sum R_m, 1)}$$
+5. On paired retain batch $x_r \in \mathcal{D}_r$, teacher probabilities $q_t(x_r) = \sigma(z_t(x_r))$ have channel $c^*$ replaced by its **per-image spatial median** $\tilde{q}_{r, m, c^*} = \operatorname{median}_{m'} q_{t, m', c^*}(x_r)$ (`DP5`), defining confident box mask $C_m = \mathbb{I}[\max_c \tilde{q}_{r, m, c} > 0.25]$:
+   $$\mathcal{L}_{\text{kd}}(x_r) = \text{mean}\!\left(\text{BCEWithLogits}(z_\theta(x_r), \tilde{q}_r)\right) + \frac{\sum C_m \ell_{\text{DFL}}(d_\theta(x_r), d_t(x_r))}{\max(\sum C_m, 1)}$$
+
+### Component C2 — Style-marginalised teacher (`kind in {"site", "sample"}`, `StyleBank`)
+Given forget batch $x_f \in \mathcal{D}_f$ (`unlearn/methods.py:274-297`; `style.py`):
+- `StyleBank` (fitted deterministically on `style_refs = 128` retain radiographs) draws $K = 2$ restyled copies $\tilde{x}_f^{(1)}, \tilde{x}_f^{(2)}$ matching empirical retain channel mean/std quantiles plus stochastic gamma, contrast, Gaussian blur, and sensor noise while keeping pixel geometry 100% unchanged.
+- Averaged teacher targets $\bar{q}_{\text{style}} = \frac{1}{K}\sum_{k=1}^{K} \sigma(z_t(\tilde{x}_f^{(k)}))$ and $\bar{d}_{\text{style}} = \log\!\left(\frac{1}{K}\sum_{k=1}^{K}\operatorname{softmax}(d_t(\tilde{x}_f^{(k)}))\right)$ supervise the student evaluated on the **clean** image $x_f$:
+  $$\mathcal{L}_{\text{forget}}^{\text{site/smp}} = \text{mean}\!\left(\text{BCEWithLogits}(z_\theta(x_f), \bar{q}_{\text{style}})\right) + \frac{\sum \mathbb{I}[\max_c \bar{q}_{\text{style}} > 0.25]\,\ell_{\text{DFL}}(d_\theta(x_f), \bar{d}_{\text{style}})}{\max(\sum \mathbb{I}[\max_c \bar{q}_{\text{style}} > 0.25], 1)}$$
+- Total per-step objective across all request families is $\mathcal{L}_{\text{EAU}} = \lambda_f \mathcal{L}_{\text{forget}}(x_f) + \lambda_{\text{kd}} \mathcal{L}_{\text{kd}}(x_r) + \lambda_{\text{task}} \mathcal{L}_{\text{task}}(x_r)$ with $\lambda_f = \lambda_{\text{kd}} = \lambda_{\text{task}} = 1.0$.
+
+---
+
+## 6.3 The five smoke-discovered engineering design points (`DP1`–`DP5`, `TAB-U02`)
+
+| ID | Design point | Code locator | Defect observed on synthetic smoke data (`Protocol pp. 9–10`) | Mathematical cause & shipped `EAU` fix |
+| :---: | :--- | :--- | :--- | :--- |
+| **`DP1`** | **Region-balanced separate normalisation (`w_f = 4.0`)** | `unlearn/methods.py:329-335` | `Implant AP` stayed unchanged at `0.98` after full unlearning budget. | Averaging `bce_soft` uniformly across all $A$ anchors dilutes $\sim 1\%$ forget voters by $\sim 100\times$; normalising `fmask` (`V_m=1`) separately with `forget_weight=4.0` restores O(1) gradient scale. |
+| **`DP2`** | **Logit-space `SmoothL1` matching (`logit_weight = 1.0`)** | `unlearn/methods.py:336-342` | Implant scores dropped numerically yet `AP@50` stayed high because forgotten boxes still outranked background! | `AP` depends solely on **rank order** down to `conf = 0.001` ($z \approx -6.9$); BCE gradient $\sigma(z) - \bar{q}_{\text{bg}}$ vanishes once $\sigma(z) \approx 0.02$. `SmoothL1` on raw logits drives voters all the way to background logit level. |
+| **`DP3`** | **Voting anchor mask (`center ∪ IoU >= 0.30`)** | `heads.py:111-126`, `methods.py:259` | `14` high-scoring implant anchors **outside** small GT boxes survived geometric masking and fired after NMS. | Large-stride anchors (`stride 16/32`) outside a small box center still regress boxes overlapping the object; including teacher-decoded `IoU >= 0.30` captures every voter in the NMS cluster. |
+| **`DP4`** | **Pre-unlearning retain BN recalibration** | `unlearn/methods.py:136-151, 306-311` | Running `bn_recalibrate` *after* unlearning caused voting-anchor implant scores to jump **`0.0004 -> 0.025`**! | Head cancellation learned under pooled BN moments breaks when feature scales shift post-hoc; recalibrating BN on retain data **before step `1`** then locking `set_bn_eval` eliminates resurrection. |
+| **`DP5`** | **Per-image median forget distillation on $\mathcal{D}_r$** | `unlearn/methods.py:349-355` | Unlabelled implants/caries present on partial-label retain sites (`Site B`, `Site D`) kept channel $c^*$ active via teacher KD. | Distilling retain images' channel $c^*$ to each radiograph's own spatial median $\operatorname{median}_m q_{t, m, c^*}(x_r)$ suppresses unannotated $c^*$ instances (`Implant AP -> 0.000`, `|dFr| = 0.002` vs `0.017` `SalUn`). |
+
+---
+
+## 6.4 Equal-budget fairness invariants (`OS Fairness Law`)
+
+Every gradient-based unlearning method (`finetune`, `grad_ascent`, `random_relabel`, `salun`, `scrub`, `eau`, `eau@*`, `gslora`) executes inside `run_steps` (`unlearn/methods.py:107-133`) under six strict invariants:
+1. **Identical Step Count:** `steps = 5 * ceil(|D_f| / 8)` (`80` steps on `site-F` up to `1,695` steps on `site-D`).
+2. **Identical Batch Size & Data Streams:** Paired `(fb, rb)` batches of size `8` from `forget_loader` and `retain_loader` with seeded `hflip` (`torch.Generator().manual_seed(ctx.seed)`).
+3. **Identical Optimizer:** `AdamW(lr = 1e-4, weight_decay = 0.0)`.
+4. **Identical Gradient Clipping & Non-Finite Guard:** `if not torch.isfinite(loss): continue` + `clip_grad_norm_(student.parameters(), 10.0)`.
+5. **Identical Frozen BN During Steps:** `set_bn_eval(student)` enforced on every method so forget-site images never write back into BN running statistics (`Protocol p. 5`).
+6. **Complete Wall-Clock Accounting:** `seconds = time.time() - t0` (`unlearn/methods.py:384-386`) includes SalUn saliency estimation, `bn_recalibrate`, `RetainProjector.fit()`, or `GS-LoRA` merge time—zero hidden preprocessing outside the timer!
+
+---
+
+## 6.5 Equation-level specification of all shipped baselines and ablations
+
+1. **`original` (`m_original`, `methods.py:155-156`):** Returns unmodified $f_{\theta_0}$ (`0` steps). Upper bound on memorisation; tests **`H1`** (`|F_orig - F_gold|`).
+2. **`probe_style` (`runner.py:160-164`, site requests only):** Zero weight updates (`seconds = 0.0`); passes `transform = bank` (`StyleBank`) into `predict_records` on `original`. Tests Gate-1 **`H3a`**.
+3. **`finetune` (`m_finetune`, `methods.py:159-161`):** Minimises $\mathcal{L}_{\text{task}}(f_\theta, x_r)$ on retain batches only for `steps` updates. Standard catastrophic-forgetting baseline and **`H5` sample non-inferiority reference**.
+4. **`grad_ascent` (`m_grad_ascent`, `NegGrad+`, `methods.py:164-174`):** Minimises $\alpha \mathcal{L}_{\text{task}}(x_r) - (1 - \alpha)\min(\mathcal{L}_{\text{task}}(\text{forget\_relevant}(x_f)),\, \text{cap})$ with $\alpha = 0.5, \text{cap} = 5.0$ (`forget_relevant` filters $x_f$ boxes to $c^*$ on class requests, keeps all boxes on site/sample).
+5. **`random_relabel` (`m_random_relabel`, `methods.py:87-99, 177-184`):** Replaces each forget-relevant ground-truth box label $c$ with a seeded uniform random wrong class $c' \in \mathcal{C} \setminus \{c, c^*\}$ and minimises $\mathcal{L}_{\text{task}}(\text{relabel}(x_f)) + \mathcal{L}_{\text{task}}(x_r)$.
+6. **`salun` (`m_salun`, Fan et al., ICLR 2024, `methods.py:186-200`):** Accumulates $|\nabla_\theta \mathcal{L}_{\text{task}}(\text{forget\_relevant}(x_f))|$ over `saliency_batches = 8` forget batches, computes the `1 - saliency_frac` (`0.50`) quantile threshold over up to $10^6$ sampled parameter gradients, constructs binary parameter mask $M_{\text{sal}} \in \{0, 1\}^{|\theta|}$, and runs `m_random_relabel` multiplying `p.grad.mul_(M_sal)` every step.
+7. **`scrub` (`m_scrub`, Kurmanji et al., NeurIPS 2023, `methods.py:203-225`):** On even steps (`k % 2 == 0`) during the first `50%` of budget (`k < 0.5 * steps`), maximises bounded anchor-mean Bernoulli KL $-\min(\text{KL}(\sigma(z_t(x_f)) \,\|\, \sigma(z_\theta(x_f))),\, 2.0)$; on all other steps, minimises $\text{KL}(\sigma(z_t(x_r)) \,\|\, \sigma(z_\theta(x_r))) + 1.0 \cdot \mathcal{L}_{\text{task}}(x_r)$.
+8. **`bn_recal` (`m_bn_recal`, `methods.py:227-230`):** Zero gradient steps; runs `bn_recalibrate(model, retain_loader, max_batches=200)` only. Cheap domain-shift baseline isolating pure BN statistics.
+9. **`suppress` (`m_suppress`, class requests only, `methods.py:233-245`):** Zero gradient steps; locates the final `Conv2d` in every stride branch of `Detect.cv3` (and `one2one_cv3` if present), sets `last.weight[c*].zero_()` and `last.bias[c*].fill_(-50.0)`. Superficial head-surgery negative control (`Fc = 0`, yet leaves neck/backbone features and non-target losses untouched).
+10. **Component Ablations (`study_opg.yaml:51-55`):**
+    - `eau@no_decouple`: `decouple = False` (on class requests, collapses $q_{\text{tgt}, :, c^*} \leftarrow \min(\text{mean}_m q_{t, m, c^*}, 0.01)$ globally with `box_w = 0`, testing `H2`).
+    - `eau@target_clean`: `site_target = "clean"` (distils unperturbed teacher on $x_f$; negative control that should not forget site).
+    - `eau@target_background`: `site_target = "background"` (sets $q_{\text{tgt}} \equiv 10^{-3}$ across all classes on $x_f$; over-forgetting control).
+    - `eau@no_proj`: `proj = False` (removes `RetainProjector`).
+    - `eau@no_bnrecal`: `bn_recal = False` (removes pre-unlearning retain BN recalibration).
+
+---
+
+## 6.6 Mathematical and architectural specification of `GS-LoRA` (`STEP-U25`)
+
+Following Zhao et al. (CVPR 2024, *GS-LoRA*, including its COCO object-detection class-forgetting formulation, `SEED-01`) and locked in detail at `STEP-U10` (`STEP_U25_gslora_spec.md`), `odunlearn/odunlearn/unlearn/gslora.py` adapts group-sparse low-rank unlearning to one-stage YOLO detectors under all six fairness invariants (`§6.4`):
+
+1. **Adapter Injection (`ConvLoRALayer`):** For every `Conv2d` layer $l$ (`groups == 1`) in blocks `model.<idx>` with $\text{idx} \ge 11$ (neck `model.11..22` + `Detect` head convolutions, grouped by structural block $g \in \mathcal{G}$), freeze base weight $W_{0,l} \in \mathbb{R}^{C_{\text{out}} \times C_{\text{in}} \times k_h \times k_w}$ (`requires_grad = False`) and attach trainable low-rank factors $A_l \in \mathbb{R}^{r \times (C_{\text{in}} k_h k_w)}$ (Kaiming uniform init) and $B_l \in \mathbb{R}^{C_{\text{out}} \times r}$ (**zero init** so $\Delta W_l = 0$ at step `0`!), with rank $r = 8$ and scaling $\alpha = 16$:
+   $$W_l = W_{0,l} + \frac{\alpha}{r}\,\text{reshape}\!\left(B_l A_l,\; (C_{\text{out}}, C_{\text{in}}, k_h, k_w)\right)$$
+2. **Group-Sparse Unlearning Objective:** Optimise only $\{A_l, B_l\}$ via `AdamW(lr=1e-4, wd=0)` for the exact `steps = 5 * ceil(|D_f|/8)` budget (`set_bn_eval` active), combining bounded forget ascent / target divergence on $x_f$, `_MaskedBCE` retain task loss on $x_r$, and block-level group-lasso sparsity ($\beta_{\text{gs}} = 10^{-3}$) encouraging automatic selection of only entanglement-relevant structural blocks:
+   $$\mathcal{L}_{\text{GS-LoRA}}(A, B) = \mathcal{L}_{\text{retain}}^{\text{masked}}(x_r) + \mathcal{L}_{\text{forget}}^{\text{LoRA}}(x_f) + \beta_{\text{gs}} \sum_{g \in \mathcal{G}} \sqrt{\sum_{l \in g} \|B_l\|_F^2 + 10^{-8}}$$
+3. **Lossless Weight Folding (`merge_and_strip_gslora`):** Immediately prior to returning `(student, hist)`, fold $W_{0,l} \leftarrow W_{0,l} + \frac{\alpha}{r}\text{reshape}(B_l A_l)$ in-place and replace every `ConvLoRALayer` with standard `nn.Conv2d` (`max |z_merged - z_lora| < 10^{-5}` verified in `test_gslora.py`) so `save_detector`, `evaluate.py`, `mia.py`, and `relearn.py` execute on stock `DetectionModel` checkpoints with zero custom pickle dependencies!
+
+---
+
+<a id="os-07"></a>
+# 7. Evaluation, privacy auditing, relearning durability, and statistical OS
+
+## 7.1 Site-filtered detection evaluator and endpoint definitions (`evaluate.py` & `stats.py`)
+
+`odunlearn/odunlearn/evaluate.py:24-106` runs deterministic `eval()` inference (`conf = 0.001, iou = 0.70, max_det = 300`), drops any predicted box on image $f$ whose predicted class $c \notin \mathcal{C}_{\text{site}(f)}$ (`evaluate.py:71-72`), performs Ultralytics-identical greedy IoU matching across `IOUV = linspace(0.50, 0.95, 10)`, and computes `mAP50` and `mAP50_95` via `ap_per_class`. `odunlearn/odunlearn/stats.py:29-65` extracts the canonical primary endpoints:
+
+- **Site & Sample Requests (`kind in {"site", "sample"}`):**
+  - `F = metrics["forget/all"]["mAP50"]` — `mAP@50` on **forget training members** ($\mathcal{D}_f$).
+  - `N = metrics["nonmember/all"]["mAP50"]` — `mAP@50` on **held-out non-members** (`val + test` of site $s^*$ for site requests; all `1,082` `test` OPGs for sample requests).
+  - `TF = metrics["test_forget/all"]["mAP50"]` — pure `test` split `mAP@50` on site $s^*$.
+  - `R = metrics["test_retain/all"]["mAP50"]` — **retained utility** `mAP@50` on held-out `test_retain`.
+- **Class Requests (`kind == "class"`):**
+  - `Fc = metrics["test_forget/forget_cls"]["mAP50"]` — held-out `AP@50` of forgotten class $c^*$ on `test_forget` (`47` OPGs for `HC05`, `327` OPGs for `HC01`; member counterpart `Fc_member = forget/forget_cls`).
+  - `Fr = metrics["forget/retain_cls"]["mAP50"]` — **entanglement endpoint**: `mAP@50` of **co-occurring retained classes $c \neq c^*$ evaluated on the forget training images** (`216` OPGs for `HC05`, `1,549` OPGs for `HC01`; held-out counterpart `test_forget/retain_cls` also stored in `results.jsonl` for supplementary reporting!).
+  - `R = metrics["test_retain/retain_cls"]["mAP50"]` — overall retained-class `mAP@50` across all `1,082` `test` OPGs.
+- **Signed Gold Gaps (`stats.add_gaps`):** For every endpoint $M \in \{F, N, R, TF, Fc, Fc_{\text{member}}, Fr, A\}$, $\text{d}M = M(\theta_U, s, r) - M(\theta_{\text{gold}}, s, r)$ paired by exact `(seed, request)`.
+
+---
+
+## 7.2 Membership inference (`MIA`), output divergence (`KL_forget`), and shadow `LiRA`
+
+1. **Per-Image Masked Detection Loss (`evaluate.py:77-79`):** During `predict_records(..., with_loss=True)`, `MaskedDetectionLoss` evaluates exact single-image loss $\ell(\theta, x) = \ell_{\text{box}} + \ell_{\text{cls}}^{\text{masked}} + \ell_{\text{dfl}}$ in `eval()` mode without augmentation.
+2. **Uncalibrated (`uncal`) & Gold-Calibrated (`gold_cal`) Attacks (`mia.py:18-34`):** Comparing member losses $\{x \in \mathcal{D}_f\}$ ($y=1$) against matched non-member losses $\{x \in \mathcal{D}_{\text{nonmember}}\}$ ($y=0$):
+   $$s_{\text{uncal}}(x) = -\ell(\theta_U, x), \qquad s_{\text{cal}}(x) = \ell(\theta_{\text{gold}}, x) - \ell(\theta_U, x)$$
+   `attack()` returns `{"auc", "tpr@1%", "tpr@5%", "n_m", "n_n"}` via linear ROC interpolation (`np.interp`). In `stats.py`, `A = uncal.auc` (`dA = A - A_gold` cancels baseline domain-shift AUC!) and `A_goldcal = gold_cal.auc` (`ideal = 0.50`; both `> 0.50` under-forgetting and `< 0.50` Streisand over-forgetting deviate from gold indistinguishability!).
+3. **Functional Bernoulli Output KL (`evaluate.py:148-161`):** Over `div_batches = 50` batches (`400` OPGs) on `forget` and `test_retain`, computes mean anchor-channel Bernoulli KL `KL(p_gold || p_model)` (`KL_forget = divergence["forget"]`).
+4. **Optional `8–16` Shadow-Detector `LiRA` (`Protocol p. 7`, `STEP-U30`, `DEC-U13`):** On **`1` site (`site-B`) and `1` class (`class-HC05_Implant`) request** (`seed = 0`), train $K_{\text{sh}} \in [8, 16]$ `640px` `YOLO11s` shadow detectors on random `50%` `IN`/`OUT` splits, fit per-image Gaussian loss distributions $\mathcal{N}(\mu_{\text{in}}(x), \sigma_{\text{in}}^2(x) + 10^{-6})$ and $\mathcal{N}(\mu_{\text{out}}(x), \sigma_{\text{out}}^2(x) + 10^{-6})$, compute parametric log-likelihood ratio $\Lambda_{\text{LiRA}}(x)$, and report `AUC`, `tpr@1%`, and Spearman $\rho$ against single-reference $s_{\text{cal}}(x)$.
+
+---
+
+## 7.3 Adversarial relearning durability (`H4`) and `proj_head: true` diagnostics
+
+In [`odunlearn/odunlearn/relearn.py`](file:///E:/OPG_Unlearning/odunlearn/odunlearn/relearn.py#L14-L35) and `runner.py:192-220`:
+- Scheduled methods `[eau, finetune, grad_ascent, scrub, salun, suppress]`, `original`, and `gold` are each deep-copied and fine-tuned for `epochs = 3` passes on `forget_loader` (`forget_relevant` boxes, `AdamW lr=1e-4`, `hflip`, **`set_bn_eval(m)` active**).
+- Before epoch `1` and after each epoch $e \in \{1, 2, 3\}$, `eval_fn` evaluates forget `mAP@50` on `test_forget` (`max_images = 400`), yielding `relearn = [F_ep0, F_ep1, F_ep2, F_ep3]`.
+- `stats.py:49, 62-63` defines `relearn_final = relearn[-1]` (`F_ep3`) and signed gap:
+  $$d_{\text{relearn}}(\theta_U, \theta_{\text{gold}}) = F_{\text{ep3}}(\theta_U) - F_{\text{ep3}}(\theta_{\text{gold}})$$
+- **Mechanistic Pareto Protocol (`STEP-U20`, `Protocol p. 10`):** Because `EAU` defaults to `proj_head: false` (`include_head = False`), neck features remain protected while forgetting concentrates in `Detect`. If `d_relearn > 0.05` on Seed `0`, `STEP-U20` runs an additive diagnostic config (`study_opg_durability_diag.yaml`) sweeping `proj_head: true` (`methods.py:320`) and `proj_from ∈ {2, 6, 11}` to plot the exact **Retain Utility (`R`) vs Relearning Durability (`d_relearn`) Pareto frontier** in `FIG-U05`.
+
+---
+
+## 7.4 Unmodified mechanical hypothesis decision rules (`stats.py:hypotheses`)
+
+Executed verbatim by `odunlearn/scripts/summarise.py` (`util_tol = 0.03`, `class_tol = 0.05`, `relearn_tol = 0.05`, `BASELINES = ["finetune", "grad_ascent", "random_relabel", "salun", "scrub", "bn_recal", "suppress"]`):
+
+| ID | Exact `H` string in `hypotheses.json` | Exact mathematical condition in `stats.py:91-157` | Protocol failure interpretation (`Protocol pp. 2, 11`) |
+| :---: | :--- | :--- | :--- |
+| **`H1`** | `H1 site forgetting is measurable (\|F_orig-F_gold\| > max(2 sd_gold, 0.02))` | Count sites $s \in \{A..F\}$ where $\text{mean}_{\text{seed}}|\text{d}F_{\text{orig}}(s)| > \max(2\,\text{sd}_{\text{seed}}(F_{\text{gold}}(s)),\, 0.02)$. **`supported` iff `n_ok >= 4` (`ceil(2*6/3)`).** | If `< 4/6` sites: task `mAP50` cannot see site removal; lean on `MIA` (**`Lethe` regime**). |
+| **`H3a`** | `H3a style-marginalised original predicts gold better than clean original on forget site` | Count sites $s \in \{A..F\}$ where $\text{mean}_{\text{seed}}|\text{d}F_{\text{probe\_style}}(s)| < \text{mean}_{\text{seed}}|\text{d}F_{\text{orig}}(s)|$. **`supported` iff `wins >= 4` (`ceil(2*6/3)`).** | **Gate 1 Stop/Reframe Rule:** if `< 4/6` sites on Seed `0`, kill `style` target before `H3` or reframe as detector-unlearning benchmark. |
+| **`H3`** | `H3 eau is closest to gold on site requests (and \|dR\|<=0.03)` | Define site scalar `score = mean(|dF|, |dN|, |dA|)`. Count sites where $\text{mean}_{\text{seed}}\text{score}(\text{eau}) < \min_{b \in \text{BASELINES}}\text{mean}_{\text{seed}}\text{score}(b)$ **and** $\text{mean}_{\text{seed}}|\text{d}R(\text{eau})| \le 0.03$. **`supported` iff `wins >= 4`.** | Paper becomes a multi-site benchmark + negative site result (lead with `H2` class entanglement if `H2` is supported). |
+| **`H2`** | `H2 spatial decoupling protects co-occurring retained objects (\|dFr\| lowest, \|dFc\|<=0.05)` | For each class request (`HC05_Implant`, `HC01_Caries`), check $\text{mean}_{\text{seed}}|\text{d}Fr(\text{eau})| < \min_{b \in \{\text{grad\_ascent, random\_relabel, salun, scrub}\}} \text{mean}_{\text{seed}}|\text{d}Fr(b)|$ **and** $\text{mean}_{\text{seed}}|\text{d}Fc(\text{eau})| \le 0.05$. **`supported` iff `wins == 2/2`.** | Drop the spatial-decoupling superiority claim and report verbatim as negative. |
+| **`H5`** | `H5 negative control: on sample requests eau is never worse than finetune by > 0.03` | On `sample` rows, for every $c \in \{\text{d}F, \text{d}R, \text{d}A\}$, check $\text{mean}_{\text{seed}}|c(\text{eau})| - \text{mean}_{\text{seed}}|c(\text{finetune})| \le 0.03$. **`supported` iff `0` endpoints worse.** | Flag a method defect on unstructured sample removal and isolate offending loss term. |
+| **`H4`** | `H4 relearning recovery of eau within 0.05 of gold` | Across all non-NaN `eau` `d_relearn` rows, check $\text{mean}(\text{d\_relearn}(\text{eau})) \le 0.05$. **`supported` iff true.** | Report fragility transparently; **never claim durable erasure**; present `proj_head: true` Pareto analysis. |
+
+---
+
+## 7.5 Patient/`GroupID`-clustered bootstrap and `Friedman + Nemenyi` omnibus testing
+
+1. **`GroupID`-Clustered Paired Bootstrap (`evaluate.py:108-145`):** Resamples unique `GroupID` clusters (`7,451` groups) with replacement ($B = 1{,}000$, `seed = 0`) identically for method $a$ and reference `gold` (or baseline $b$), reporting `mean` and `[2.5%, 97.5%]` percentile CIs on `stat(a) - stat(ref)`. Cancels shared radiograph difficulty on small cohorts (`Site F = 24`, `Site C = 33`, `HC05 = 47`).
+2. **Non-Parametric Multi-Request Rank Testing (`Protocol PDF p. 7`, `STEP-U31`, `scripts_opg/run_friedman_nemenyi.py`):**
+   - **Never run per-cell $t$-tests (`Protocol PDF p. 7`: *"do not run per-cell t-tests"*)!**
+   - **Primary Pre-Registered Test (`N = 9` requests):** Verbatim per `Protocol PDF p. 7` (*"For method rankings across the 9 requests, use a Friedman test with Nemenyi post-hoc"*), average each method's endpoint gaps across the `3` seeds within each of the `9` requests (`site-A..F`, `class-HC05_Implant`, `class-HC01_Caries`, `sample-0.1`), and rank the $k$ competing methods (`finetune, grad_ascent, random_relabel, salun, scrub, bn_recal, gslora, eau`) on composite gold-distance `stats._score` (`mean(|dF|, |dN|, |dA|)` on sites; `mean(|dFc|, |dFr|)` on classes; `mean(|dA|, |dF|)` on sample; average ranks on ties).
+   - Compute Friedman $\chi_F^2$ and Iman–Davenport $F_F \sim F_{(k-1, (k-1)(N-1))}$ (`N = 9`):
+     $$\chi_F^2 = \frac{12 N}{k(k+1)}\left[\sum_{j=1}^{k} R_j^2 - \frac{k(k+1)^2}{4}\right], \qquad F_F = \frac{(N - 1)\chi_F^2}{N(k - 1) - \chi_F^2}$$
+   - When $p < 0.05$, compute Nemenyi $\text{CD}_{0.05} = q_{0.05, k}\sqrt{\frac{k(k+1)}{6N}}$ (`FIG-U07`) plus Holm–Bonferroni step-down Wilcoxon signed-rank $p$-values against `EAU` (`TAB-U05`). Stratified site-only (`N = 6`) descriptive average ranks are reported alongside the `N = 9` omnibus test without inflating sample size via seed pseudo-replication.
+
+
+---
+
+<a id="os-08"></a>
+# 8. Cross-architecture and natural-scene generality operating system
+
+Per `Protocol PDF pp. 1, 10–11` (`RQ5`: *"Do results hold on a second architecture (YOLOv8s) and a non-dental benchmark?"*; `Weeks 8–9 Generality: YOLOv8s repeat, VOC subset, GS-LoRA, LiRA`), Stage `S08` (`STEP-U27`–`STEP-U30`) executes strictly **zero-retuning generality validation** after `GATE2` freezes the primary `YOLO11s` OPG findings.
+
+## 8.1 Second detector architecture protocol (`YOLOv8s`, `STEP-U27`–`STEP-U28`)
+
+1. **Architectural Contrast (`C2f` vs `C3k2 + C2PSA`):** While `YOLO11s` (`model.0..23`) incorporates `C3k2` multi-scale kernels and `model.10` `C2PSA` spatial self-attention before the neck, `YOLOv8s` (`model.0..22`, `yolov8s.pt`) is a purely convolutional CSP-Darknet + PANet detector (`C2f` blocks, `SPPF` at `model.9`, FPN/PAN neck at `model.10..21`, decoupled `Detect` head at `model.22`).
+2. **Layer-Index & Subspace Compatibility Verification (`STEP-U27`):**
+   - `heads.py:_detect(model)` locates `model.model[-1]` (`Detect`) dynamically across Ultralytics `v8` and `v11`.
+   - `unlearn/projection.py:22-24` hooks all standard `Conv2d` layers with block index `i >= from_layer` (`11`) and `i < n - 1` (`22` on `YOLOv8s`). Before launching GPU runs, `STEP-U27` verifies via a deterministic CPU inspection script that `RetainProjector(from_layer=11, include_head=False)` captures the FPN/PAN neck convolutions cleanly on `yolov8s.pt` with zero index out-of-bounds or head leakage.
+3. **Zero-Retuning Hyperparameter Law:** `odunlearn/configs/study_opg_yolov8s.yaml` inherits **100% of Gate-1-frozen `EAU` and `StyleBank` hyperparameters** from `study_opg.yaml`, changing only `train.weights: yolov8s.pt` and `workdir: ../runs/opg_yolov8s` (and request scope if `DEC-U10` selects Opt B at `GATE2` due to T4 compute quota).
+4. **Evaluation & Reporting:** Run unmodified `odunlearn/scripts/summarise.py` on `odunlearn/runs/opg_yolov8s/results.jsonl` and sync flat outputs to `04_Analysis_Figures/reports_tracked/opg_yolov8s/` (`TAB-U07`, `FIG-U08a`).
+
+---
+
+## 8.2 Non-dental natural-scene co-occurrence benchmark (`PASCAL VOC`, `STEP-U29`)
+
+To prove that spatially decoupled voting-anchor distillation (`C1`), partial-label `_MaskedBCE`, and retain-subspace projection (`C3`) are general properties of dense one-stage object detection rather than artifacts of greyscale panoramic dental radiographs (`Protocol PDF pp. 1, 11`), `STEP-U29` constructs a deterministic **5-class co-occurring `PASCAL VOC 2007+2012` benchmark** (`data/voc_cooccur/`, `odunlearn/configs/study_voc.yaml`):
+
+| Design element | Exact deterministic specification (`scripts_opg/prepare_voc_cooccur.py`) | Why it mirrors the pooled OPG unlearning problem |
+| :--- | :--- | :--- |
+| **Source Corpus** | Official `PASCAL VOC 2007` (`trainval` + `test`) and `VOC 2012` (`trainval`) natural RGB photographs (`imgsz = 640`, `epochs = 60`, `patience = 15`, `batch = 16`). | Standard public computer-vision object-detection benchmark with `0` clinical licensing restrictions (`CC-BY`/public research benchmark). |
+| **`5` Target Classes (`nc = 5`)** | `{0: person, 1: chair, 2: diningtable, 3: bottle, 4: pottedplant}` (`harmonise_voc.yaml`). | High natural indoor co-occurrence: `person` overlaps heavily with `chair`, `diningtable`, `bottle`, and `pottedplant` in the exact same RGB scenes (`> 60%` multi-class co-occurrence on forget images). |
+| **`3` Synthetic Domain & Partial-Label Sites** | Partition `GroupID`/image stems deterministically (`SHA-1` mod bucket + indoor/outdoor luminance transform):<br>• `VOC_A` (clean sRGB, annotates all `5` classes `[1,1,1,1,1]`)<br>• `VOC_B` (warm low-contrast indoor cast $\gamma=1.25$, annotates `[1,1,1,0,0]`)<br>• `VOC_C` (cool high-noise sensor profile $\gamma=0.82, \sigma=0.03$, annotates `[1,1,0,1,1]`) | Simultaneously exercises `_MaskedBCE` partial-label pooling, `StyleBank` domain shift (`site-VOC_B`), and high-entanglement class removal (`class-person` vs isolated `class-pottedplant`). |
+| **Unlearning Requests (`x 3` seeds)** | `site-VOC_B` (domain + partial-label site removal), `class-person` (high spatial entanglement), `class-pottedplant` (moderate/low entanglement), and `sample-0.1-s<k>` (`4` requests x `3` seeds = `15` fast `640px` base/gold models, `< 9` T4 GPU hours total). | Tests `H1`–`H5` mechanics directly on natural RGB photography under identical `5`-epoch `run_steps` fairness invariants (`TAB-U07`, `FIG-U08b`). |
+
+---
+
+## 8.3 Optional `8–16` shadow-detector `LiRA` calibration audit (`STEP-U30`)
+
+Verbatim per `Protocol PDF p. 7` (*"Full LiRA with 8 to 16 shadow detectors is an optional extension on one site and one class request only, because of cost"*):
+1. **Strict Scope Guard:** Never expand shadow-model training beyond **`1` site request (`site-B`) and `1` class request (`class-HC05_Implant`)** (`seed = 0`, controlled by `DEC-U13` based on remaining T4 quota).
+2. **Protocol (`scripts_opg/run_shadow_lira.py`):**
+   - Draw $K_{\text{sh}} \in [8, 16]$ balanced `50%` `IN` / `50%` `OUT` random partitions over the candidate forget units (`GroupID`-grouped) while keeping fixed retain background splits.
+   - Train $K_{\text{sh}}$ lightweight `YOLO11s` shadow detectors (`imgsz = 640`, `epochs = 50`) in off-Git `runs/lira_shadow/`.
+   - For each target image $x \in \mathcal{D}_f \cup \mathcal{D}_{\text{nonmember}}$, evaluate single-image `MaskedDetectionLoss` $\ell(\theta_k, x)$ across `IN` models ($x \in \mathcal{D}_{\text{train}, k}$) and `OUT` models ($x \notin \mathcal{D}_{\text{train}, k}$), fit Gaussian parameters $(\mu_{\text{in}}(x), \sigma_{\text{in}}^2(x) + 10^{-6})$ and $(\mu_{\text{out}}(x), \sigma_{\text{out}}^2(x) + 10^{-6})$ (Carlini et al., IEEE S&P 2022, `SEED-12`), and score $\theta_U$ by log-likelihood ratio $\Lambda_{\text{LiRA}}(x) = \log \mathcal{N}(\ell(\theta_U, x); \mu_{\text{in}}, \sigma_{\text{in}}^2) - \log \mathcal{N}(\ell(\theta_U, x); \mu_{\text{out}}, \sigma_{\text{out}}^2)$.
+   - Export `04_Analysis_Figures/reports_tracked/lira_vs_goldcal_summary.json` comparing multi-shadow `LiRA` (`AUC`, `tpr@1%`, `tpr@5%`) against `mia.py`'s single-reference `gold_cal` (`loss_gold - loss_model`). If `DEC-U13` selects Opt B (skip due to GPU quota), disclose the single-reference limitation verbatim per `Protocol PDF p. 10`.
+
+---
+
+<a id="os-09"></a>
+# 9. Qualitative error taxonomy, reproducibility ladder, and verification
+
+## 9.1 Dense detector unlearning failure taxonomy (`ERR-U1`–`ERR-U6`)
+
+Quantitative `mAP@50` tables must be paired in `STEP-U33` (`04_Analysis_Figures/reports_tracked/qualitative_error_audit.md` and `FIG-U06`) with systematic radiograph-level failure analysis categorizing differences among `original`, `gold`, `eau`, `eau@no_decouple`, `salun`, `scrub`, `suppress`, and `gslora` into six mutually exclusive error modes:
+
+| Code | Failure mode name | Operational detection signature on test OPGs | Typical offending method(s) |
+| :---: | :--- | :--- | :--- |
+| **`ERR-U1`** | **Collateral Co-Occurring Object Erasure** | True-positive retained box (`HC02_Periapical`, `HC03_Impacted`, `HC04_ResidualRoot`) detected by both `original` and `gold` (`IoU >= 0.50`) disappears (`conf < 0.25`) on an image that also contained a forgotten `HC01`/`HC05` target. | `grad_ascent`, `scrub`, `eau@no_decouple`, `random_relabel` (`H2` failure mode). |
+| **`ERR-U2`** | **Peripheral Non-Center Anchor Ghosting** | Forgotten object (`HC05_Implant` or `HC01_Caries`) remains detected (`conf >= 0.10`) by off-center large-stride anchors whose centers fall outside the tight GT box (`IoU >= 0.30`). | Naive center-only masking without `DP3` (`voting_mask` `IoU >= 0.30`). |
+| **`ERR-U3`** | **Rank-Preserving Score Compression** | Forgotten-class confidence drops (e.g., `0.85 -> 0.08`) yet stays strictly above background anchors (`0.002`), leaving precision-recall rank and `AP@50` high at `conf = 0.001`. | Probability-only distillation without `DP2` (`logit_weight = 1.0` `SmoothL1`). |
+| **`ERR-U4`** | **Streisand Over-Forgetting / Blank-Image Collapse** | On a forgotten site's radiographs (`site-A`..`F`), `gold` still detects transferable implants/periapical lesions (`F_gold > 0.35`), whereas the unlearned detector predicts near-zero boxes (`dF << -0.10`, `A_goldcal << 0.50`). | `eau@target_background`, aggressive uncalibrated `StyleBank`, `grad_ascent`. |
+| **`ERR-U5`** | **Cosmetic Logit Suppression with Latent Feature Retention** | `Fc = 0.000` at step `0`, yet `KL_forget` spikes on extreme `-50` logits and `1` epoch of `relearn.py` restores `Fc` far above `gold` (`d_relearn >> 0.05`). | `suppress` (and partially head-concentrated `proj_head: false` on `H4`). |
+| **`ERR-U6`** | **Partial-Label Retain Hallucination / Leakage** | Unannotated implants/caries on partial-label retain cohorts (`Site B`, `Site D`) keep firing through teacher KD on $\mathcal{D}_r$, leaking forgotten-class recall back into the student. | Class KD without `DP5` (per-image spatial median distillation on retain images). |
+
+---
+
+## 9.2 Five-level reproducibility maturity ladder (`R0`–`R4`)
+
+| Maturity level | Operational criterion | Target step / gate | Status at `v2.0.0` (`2026-11-27`) |
+| :---: | :--- | :---: | :---: |
+| **`R0`** | Raw unverified workspace / protocol Archive unpacked. | `STEP-U01` | `PASSED` |
+| **`R1`** | **Deterministic Custody & Plumbing Parity:** `34/34` `classes.csv` ↔ `harmonise_opg.yaml` verified (`harmonise_audit.json`), `7,457` canonical OPGs (`0` leaks), `9/9` real requests verified, `12/12` `pytest` green under `ultralytics==8.4.216`, `6.014 GB` zip hashed (`caf2f463...`), `0` forbidden Git files. | `STEP-U05` | **`ACHIEVED`** |
+| **`R2`** | **Pilot Pre-Registration Lock:** Private Kaggle parity verified, `2`-epoch `1280px` smoke benchmarked, `Site A val` (`214` OPGs) calibration locked (`Rule 2`), `H3a` evaluated, and `00_Protocol/gate1_config_freeze.json` hashed (`Rule 1`). | `GATE1` (`STEP-U17`) | `NOT STARTED` |
+| **`R3`** | **Multi-Seed Oracle & Generality Completeness:** `30` `YOLO11s` base/gold models (`3` seeds, cross-seed `SHA-256` distinct), `402`-row primary `results.jsonl` + `GS-LoRA` + `YOLOv8s` + `PASCAL VOC` + optional `LiRA` evaluated via unmodified `stats.py` (`Rule 4`). | `GATE3` (`STEP-U30`) | `NOT STARTED` |
+| **`R4`** | **Zero-Diff Clean-Room Publication Reproducibility:** One-command `scripts_opg/reproduce_tables_and_figures.{ps1,sh}` regenerates all `TAB-U01`–`U07` and `FIG-U01`–`U08.svg` from tracked flat reports with `0` byte/value diffs, `audit_manuscript_numbers.py` reports `0` prose mismatches, `figure_license_audit.json` confirms `100%` `CC-BY-4.0` compliance, and off-Git vault restore test passes. | `GATE4` (`STEP-U36`) | `NOT STARTED` |
+
+---
+
+## 9.3 Standard verification battery at every step boundary
+
+Before marking any `STEP-Uxx` `COMPLETED` in `01_Project_Management/dashboard.md`, run the four-check local verification battery:
+1. **Unit Test Suite:** `Push-Location E:\OPG_Unlearning\odunlearn; E:\OPG_Unlearning\.venv\Scripts\pytest.exe -q tests; Pop-Location` (`12 passed` in `S01`–`S06`; `>= 28 passed` from `STEP-U25` onward).
+2. **Git Custody Guard:** `E:\OPG_Unlearning\.venv\Scripts\python.exe E:\OPG_Unlearning\scripts_opg\check_git_custody.py` (`tracked_forbidden_count == 0`).
+3. **Repository, Link & `Rule 4` Validator:** `E:\OPG_Unlearning\.venv\Scripts\python.exe E:\OPG_Unlearning\scripts_opg\validate_eau_repo.py` (`PASS`).
+4. **Frozen Phase 1 Isolation Check:** `git -C "e:\Thesis Phase 1" status --porcelain` (must output zero lines).
+
+---
+
+<a id="os-10"></a>
+# 10. Q1 manuscript, figure/table engineering, and submission operating system
+
+## 10.1 Target Q1 venue matrix and Gate-2 framing rule
+
+Per `Protocol PDF p. 11` (*"Supervisors: sign off the class map and both gates; review the hypothesis table before any writing starts"* and *"If Gate 2 shows H3 unsupported but H2 supported, lead the paper with class-level entanglement"*), venue lock (`DEC-U12`) occurs at **`GATE2` (`STEP-U24`)** and prose drafting (`Stage S11`) begins **only after Supervisor hypothesis-table sign-off at `GATE4` (`STEP-U36`)**:
+
+| Rank | Journal (Publisher, Quartile) | Formatting & length target | Best-fit empirical outcome branch at `GATE2` |
+| :---: | :--- | :--- | :--- |
+| **Primary A** | ***Medical Image Analysis* (`MedIA`, Elsevier, Q1, IF ~10.7)** | `elsarticle` LaTeX, `~8,500–10,000` words, `8` figures, `7` tables, `Highlights` (`<=85` chars x `3–5`), Graphical Abstract, `CLAIM-2024`. | Strong multi-institutional clinical OPG benchmark (`6` cohorts) + `H2` spatial entanglement + nuanced/positive `H3`/`H1` (`Lethe` or task regime) + `VOC`/`YOLOv8s` generality. |
+| **Primary B** | ***IEEE Transactions on Medical Imaging* (`IEEE TMI`, IEEE, Q1, IF ~8.9)** | `IEEEtran` double-column (`10–12` pages main + Electronic Supplement), rigorous mathematical formulation & ablation focus. | Strong methodological/mathematical story (`DP1`–`DP5`, voting decoupling, channel-covariance GPM, `H4` Pareto analysis). |
+| **Backup A** | ***Pattern Recognition* (`PR`, Elsevier, Q1, IF ~7.5)** | `elsarticle`, dense-detector methodology + computer-vision (`PASCAL VOC` + `OPG` + `GS-LoRA`) emphasis. | Ideal if `GATE2` leads primarily with **general dense-detector class entanglement (`H2`)** while `H3` site restyling is negative (`Protocol p. 11`). |
+| **Backup B** | ***Computerized Medical Imaging and Graphics* (`CMIG`, Elsevier, Q1)** or ***IEEE JBHI* (Q1)** | `elsarticle` / `IEEEtran`, translational clinical MLOps & multi-cohort radiology focus. | Ideal if `GATE1`/`GATE2` frames the study primarily as a **multi-site clinical detector unlearning benchmark + honest negative/fragility analysis**. |
+
+---
+
+## 10.2 Section-by-section rhetorical blueprint (`§1`–`§6` + Supplement)
+
+1. **Title & Structured Abstract (`<= 250` words):** State problem (entanglement in dense multi-site detectors), corpus (`7,457` OPGs across `6` countries + `PASCAL VOC`, `2` YOLO architectures, `3` seeds), method (`EAU` + `DP1`–`DP5`), gold-distance evaluation (`mAP`, `KL`, `MIA`, `relearn`), and exact pre-registered verdicts (`H1`–`H5`, including any negative/fragile finding).
+2. **`§1` Introduction (`~1,200` words):**
+   - Open with **Three-Pillar Lifecycle Motivation (`Protocol p. 4`)**: `DENTEX` `CC-BY-NC-SA` license withdrawal, hospital/taxonomy consent withdrawal, and corrective removal of outlier `Site F` (`5.37%` mAP).
+   - Contrast single-label classifier unlearning ($f(x)\to y$) with dense multi-box detection (`33,600` anchors, co-occurring lesions on the same radiograph, cross-site implant transfer where gold *still* detects implants on a forgotten site).
+   - State `RQ1`–`RQ5` and bounded, `Rule 5`-verified contributions (`FIG-U01` visual overview).
+3. **`§2` Related Work (`~1,100` words + `TAB-U01`):**
+   - Synthesize Stage `S02` PRISMA corpus across *(a)* machine unlearning optimization & adapters (`NegGrad+`, `SCRUB`, `SalUn`, `DELETE`, `SCU`, `GS-LoRA`), *(b)* object-detection unlearning (`GS-LoRA` COCO detection, `UOD-Bench`), *(c)* medical/federated unlearning (`Lethe`, hospital client removal, `AdaBN`), and *(d)* calibrated privacy & relearning (`LiRA`, Łucki et al.).
+4. **`§3` Entanglement-Aware Unlearning (`EAU`) (`~2,200` words + `FIG-U02` + `TAB-U02`):**
+   - Formalize site, class (`class_gold_mode: negative`), and sample gold oracles + `_MaskedBCE` partial-label pooling (`§4.5`, `§5.3`).
+   - Derive `EAU` Components `C1`–`C4` (`§6.2`) and dedicate Subsection `§3.5` + **`TAB-U02`** to the **five smoke-discovered engineering design points (`DP1`–`DP5`, `Protocol pp. 9–10`)**.
+5. **`§4` Experimental Protocol & Pre-Registered Governance (`~1,500` words + `TAB-U03`):**
+   - Detail the `6` OPG cohorts (`7,457` OPGs, `7,451` `GroupID`s, `HC01` lesion-vs-tooth granularity disclosure per `Protocol p. 3`), `9` requests (`real_requests_audit.json`), `6` equal-budget fairness invariants (`§6.4`), baselines + `GS-LoRA`, evaluation endpoints (`Protocol p. 7`), pre-registered `H1`–`H5` rules (`stats.py`), `Site A val` calibration (`Rule 2`), and `9`-request `Friedman + Nemenyi` protocol.
+6. **`§5` Empirical Results (`~2,400` words + `TAB-U04`–`TAB-U07` + `FIG-U03`–`FIG-U08`):**
+   - `§5.1` Multi-site memorisation (`H1`), Gate-1 zero-step style probe (`H3a`), and `6`-site unlearning (`H3`, examining small/medium cohorts vs majority `site-D` `53%` removal).
+   - `§5.2` Sub-image spatial decoupling (`H2` on `HC05_Implant` vs `69.8%`-co-occurring `HC01_Caries`), `DP1`–`DP5` ablations, and `H5` sample non-inferiority control.
+   - `§5.3` Privacy (`uncal` & `gold_cal` `MIA` `AUC`, `tpr@1%`, `tpr@5%` + optional `LiRA` validation), `KL_forget`, `Suppress` head-surgery failure, and `3`-epoch adversarial relearning durability (`H4` + `proj_head: true` Pareto `FIG-U05`).
+   - `§5.4` `GS-LoRA`, `YOLOv8s`, and `PASCAL VOC` generality + `9`-request `Friedman + Nemenyi` ranking (`FIG-U07`, `FIG-U08`).
+   - `§5.5` Qualitative error taxonomy (`ERR-U1`–`ERR-U6`, `FIG-U06`).
+7. **`§6` Discussion, Limitations & Conclusion (`~1,200` words):**
+   - Synthesize when dense detector unlearning matches retraining vs when `site-D` majority removal or `H4` feature recovery requires exact retraining; state all four code/method limitations from `Protocol PDF p. 10` (`8.4.216` pin, channel-space covariance ignoring spatial kernel correlations, single-reference MIA vs full `LiRA`, empirical vs certified DP).
+
+---
+
+## 10.3 Publication table specifications (`TAB-U01`–`TAB-U07`)
+
+Every table is emitted simultaneously as `.csv`, `.md`, and booktabs `.tex` by `scripts_opg/build_publication_tables.py` (`STEP-U32`):
+
+| Table ID | Title & scope | Exact row × column schema | Upstream tracked source |
+| :---: | :--- | :--- | :--- |
+| **`TAB-U01`** | Prior Work & Methodological Comparison (`UGAP01`–`UGAP06`) | Rows: `NegGrad+, SCRUB, SalUn, DELETE, SCU, GS-LoRA (CVPR'24), UOD-Bench (CVPR'26), Lethe ('26), EAU (Ours)` · Cols: `Task, Granularities (Site/Cls/Smp), Sub-Image Co-Occur, Partial-Label Mask, BN Timing, Exact Gold Oracles, Calibrated MIA & Relearn` | `02_Literature/.../gap_synthesis_matrix.md` |
+| **`TAB-U02`** | Five Dense-Detector Unlearning Design Points (`DP1`–`DP5`) | Rows: `DP1..DP5` (`Protocol pp. 9–10`) · Cols: `Failure Mode Without Fix, Quantitative Smoke/Ablation Symptom, Root Mathematical Mechanism, Shipped EAU Formulation, Code Locator` | `OS §6.3` + `reports_tracked/opg_yolo11s/` |
+| **`TAB-U03`** | Six-Cohort Canonical OPG Pool & `9`-Request Denominators | Part A (`6` sites + total: country, license, `train/val/test/ext`, `HC01..05` mask, box counts) · Part B (`9` requests: `gold_train, gold_val, forget, retain, nonmember, test_forget, test_retain, 5-ep steps`) | `harmonise_audit.json` + `real_requests_audit.json` |
+| **`TAB-U04`** | Primary `3`-Seed `YOLO11s` Site (`6`), Class (`2`) & Sample (`1`) Benchmark | Rows: `gold (oracle), original, probe_style, finetune, grad_ascent, random_relabel, salun, scrub, bn_recal, suppress, gslora, eau` · Cols: `Site (F, dF, dN, dR, dA, A_goldcal, KL_f, time_s)`, `Class HC05 & HC01 (Fc, dFc, Fr, dFr, dR, dA, KL_f)`, `Sample (dF, dR, dA)` (`mean ± sd` over `3` seeds + `95%` `paired_gap_ci` on key gaps) | `reports_tracked/opg_with_gslora/endpoints.csv` + `paired_bootstrap_summary.csv` |
+| **`TAB-U05`** | Pre-Registered `H1`–`H5` Verdicts & `9`-Request `Friedman + Nemenyi` Ranks | Part A: verbatim `6` rows from `hypotheses.json` (`H1, H3a, H3, H2, H5, H4` rule, metric value, `"supported"`/`"not supported"` verdict) · Part B: `N = 9` request average ranks $R_j$, Friedman $\chi_F^2$, Iman–Davenport $F_F$, $p$-value, `CD_0.05`, Holm-adjusted Wilcoxon $p$ vs `EAU` | `reports_tracked/opg_yolo11s/hypotheses.json` + `friedman_nemenyi_report.json` |
+| **`TAB-U06`** | Component Ablations, Privacy (`TPR@1%/5%`, `LiRA`) & `H4` Relearning Durability | Rows: `eau (full), eau@no_decouple, eau@target_clean, eau@target_background, eau@no_proj, eau@no_bnrecal, suppress, proj_head=True (diag)` · Cols: `Site score, Class |dFr|, Class |dFc|, uncal/gold_cal AUC & TPR@1%/5% (+ LiRA on site-B & HC05), F_ep0..ep3, d_relearn` | `reports_tracked/opg_yolo11s/` + `durability_diag` + `lira_vs_goldcal_summary.json` |
+| **`TAB-U07`** | Cross-Architecture (`YOLOv8s`) & Natural-Scene (`PASCAL VOC`) Generality | Side-by-side `3`-seed comparison (`original, finetune, salun, scrub, gslora, eau` vs `gold`) across `YOLO11s (OPG)`, `YOLOv8s (OPG)`, and `YOLO11s (PASCAL VOC 5-class co-occur)` + wall-clock speedup factor (`T_gold / T_unlearn`) | `reports_tracked/{opg_with_gslora, opg_yolov8s, voc_yolo11s}/` |
+
+---
+
+## 10.4 Publication figure specifications (`FIG-U01`–`FIG-U08`, automated vector `.svg`)
+
+Rendered deterministically by `scripts_opg/build_publication_figures.py` (`STEP-U34`) using Okabe–Ito colorblind-safe palettes (`>= 8 pt` typography at print width, Git-tracked `.svg` in `04_Analysis_Figures/figures/` + off-Git `.pdf` in `runs/figures_pdf/`):
+
+1. **`FIG-U01` — Dense-Detector Entanglement Problem & `6`-Cohort Partial-Label Matrix:** `(a)` Real **`CC-BY-4.0`** OPG (`DS0001` or `DS0005`) illustrating side-by-side `HC01_Caries`/`HC05_Implant` (forget) and `HC02_Periapical`/`HC03_Impacted` (retain) boxes; `(b)` cross-site implant transfer under site removal (`gold` still detects implants!); `(c)` `6 × 5` cohort-by-concept annotation matrix $m(s)$.
+2. **`FIG-U02` — `EAU` Architecture Schematic & `DP1`–`DP5` Mechanics:** `(a)` `C1` dual-criterion voting anchor mask (`center ∪ IoU >= 0.30`) + logit `SmoothL1` + retained DFL KL; `(b)` `C2` `StyleBank` ($K=2$) restyled teacher + `C4` pre-unlearning retain BN recalibration; `(c)` `C3` neck `RetainProjector` (`model.11..22`, `eigh` `95%` retain energy).
+3. **`FIG-U03` — Multi-Site Forgetting (`H1`), `H3a` Style Probe & `6`-Site Gold-Gap Profiles (`H3`):** `(a)` `6`-site paired slope/bar chart comparing `original`, `probe_style` (`0` steps), `bn_recal`, `finetune`, `scrub`, `salun`, `gslora`, and `eau` relative to `gold` (`dF = 0` dashed line); `(b)` retained utility (`dR`) vs composite site gap (`mean(|dF|,|dN|,|dA|)`) highlighting `site-F` (`2.4%`) through `site-D` (`53.0%`).
+4. **`FIG-U04` — Class Entanglement Trade-Off (`H2`) & `DP1`–`DP5` Ablation Waterfall:** `(a)` `2D` Pareto scatter (`x = |dFc|` forget gap, `y = |dFr|` co-occurring retain damage, `95%` `GroupID` paired bootstrap error bars) on `HC05_Implant` and `HC01_Caries` (`eau` vs `eau@no_decouple`, `salun`, `scrub`, `grad_ascent`, `gslora`); `(b)` component contribution waterfall.
+5. **`FIG-U05` — Privacy ROC (`TPR` at Low `FPR`), `Suppress` Failure & `3`-Epoch Relearning Curves (`H4`):** `(a)` Log-scale ROC (`FPR ∈ [10^{-3}, 1]`) + `A_goldcal` distribution (`site-B` & `HC01_Caries`, plus shadow `LiRA` concordance inset); `(b)` `4`-point `[ep0, ep1, ep2, ep3]` relearning trajectories (`gold`, `original`, `suppress`, `salun`, `scrub`, `eau`); `(c)` `proj_head: false` vs `proj_head: true` Utility–Durability Pareto frontier (`STEP-U20`).
+6. **`FIG-U06` — Qualitative Radiograph Comparison Strip (`CC-BY-4.0` Verified):** `2` clinical scenarios (`class-HC01_Caries` co-occurrence on `DS0001`/`DS0003`; `site-E` implant transfer on `DS0005`) × `6` columns (`GT`, `Original`, `Gold Oracle`, `SalUn / No-Decouple`, `Suppress`, `EAU`), programmatically verified by `figure_license_audit.json` (`0` `DS0002`/`DS0004` pixels).
+7. **`FIG-U07` — Demšar Critical Difference (`CD`) Diagram (`N = 9` Requests):** Horizontal rank axis (`1 = closest to gold` to `k`) with `CD_0.05` crossbar and bold non-significant cliques across all `9` OPG requests (`Protocol PDF p. 7`).
+8. **`FIG-U08` — Cross-Architecture (`YOLOv8s`), `PASCAL VOC` & Compute Speedup Panel:** `(a)` `YOLO11s` vs `YOLOv8s` gold-gap concordance; `(b)` `PASCAL VOC` `class-person` co-occurrence protection (`|dFc|` vs `|dFr|`); `(c)` log-scale wall-clock seconds (`~15–120s` `EAU` vs `~3,600–9,000s` `gold` retrain = `30×–150×` speedup).
+
+---
+
+## 10.5 `CLAIM-2024`, ML reproducibility checklist, and `CRediT` authorship rules
+
+- **`CLAIM-2024` (`05_Paper_Writing/checklists/CLAIM_2024_checklist.md`):** Maps all `42+` items of the 2024 *Radiology / RSNA Checklist for AI in Medical Imaging* (retrospective multi-site source provenance, de-identification/watermark hygiene, `GroupID` leakage prevention, partial-label handling, exact ensemble/seed variance, failure analysis, and code/model availability) to exact manuscript sections/lines.
+- **Zero-Drift Claim Audit (`scripts_opg/audit_manuscript_numbers.py`, `STEP-U40`):** Parses `05_Paper_Writing/checklists/claim_traceability.csv` (`CLAIM-U0001..Unnnn`) and verifies automatically that every numerical assertion in `Abstract`, `§1`, `§5`, and `§6` equals its authoritative CSV/JSON source cell (`exit code != 0` on any mismatch).
+- **Authorship & `CRediT` Governance (`DEC-U15`):** Confirmed in writing by **Akhtaruzzaman Anik**, **Mahajub Al Shabah**, **Israt Jahan**, and **Ms Faiza Feroz** prior to `GATE5` (`STEP-U42`), reflecting actual intellectual, engineering, analytical, and supervisory contributions (`Protocol PDF p. 11`). AI coding/auditing assistants are never listed as co-authors and are disclosed transparently per target journal policy (`Elsevier` / `IEEE` AI-assisted technology declaration).
+
+---
+
+<a id="os-11"></a>
+# 11. Version control, off-Git research store, licensing, and backup OS
+
+## 11.1 Git repository policy and commit discipline (`https://github.com/akhtaruzzamananik/OPG_Unlearning.git`)
+
+1. **Single Clean Trunk (`main`) + Milestone Tags:** Work commits atomically at step/sub-step completion on `main` using structured prefixes (`custody:`, `lit:`, `config:`, `unlearn:`, `stats:`, `fig:`, `paper:`, `gov:`). Annotated tags mark irreversible milestones: `v0.1.0-custody-verified`, `v0.2.0-gate1-config-frozen`, `v0.3.0-gate2-3seed-complete`, `v0.4.0-gate3-generality-complete`, and `v1.0.0-q1-submission`.
+2. **Mechanical Custody Enforcement (`scripts_opg/check_git_custody.py`):** Rejects any tracked or unignored file matching forbidden extensions (`.pdf, .zip, .tar, .gz, .rar, .7z, .dcm, .png, .jpg, .jpeg, .bmp, .tif, .tiff, .pt, .pth, .onnx, .pkl`) or forbidden directory prefixes (`data/, runs/, odunlearn/runs/, odunlearn/toy_data/, odunlearn/data/, .venv/`). Vector figures in Git use `.svg`, while `.pdf` renders export to off-Git `runs/figures_pdf/` and `runs/manuscript_pdf/`.
+3. **Human Push Control:** Remote `origin` is connected to `https://github.com/akhtaruzzamananik/OPG_Unlearning.git`; pushes are executed deliberately after `check_git_custody.py` and `validate_eau_repo.py` both pass `100%`.
+
+---
+
+## 11.2 Off-Git research store contract (`Protocol PDF p. 11, Rule 3`)
+
+Per **Rule 3** (*"Every run's `results.jsonl`, configs and the git commit hash go into the off-Git research store, as in the thesis"*):
+- Every experimental campaign directory (`odunlearn/runs/opg_study/`, `odunlearn/runs/opg_yolov8s/`, `odunlearn/runs/voc_yolo11s/`, `runs/lira_shadow/`) stores an immutable `run_provenance.json` containing: `{"git_commit": "<40-hex>", "config_relpath": "...", "config_sha256": "...", "ultralytics_version": "8.4.216", "executor": "...", "utc_timestamp": "...", "results_jsonl_sha256": "...", "row_count": ...}`.
+- `scripts_opg/sync_offgit_to_tracked.py` validates `results.jsonl` row counts and zero-NaN integrity, invokes unmodified `odunlearn/scripts/summarise.py <results.jsonl> --out 04_Analysis_Figures/reports_tracked/<tag>`, and writes checkpoint/JSONL `SHA-256` digests into `01_Project_Management/reviews/<tag>_manifest.json` (tracked in Git!).
+
+---
+
+## 11.3 Six-cohort licensing & legal compliance matrix (`DEC-U14`, `DEC-U16`)
+
+| Cohort | License | Private Kaggle research use | Public pixel redistribution | Commercial Q1 journal figure rendering (`FIG-U01`, `FIG-U06`) | Pooled weight sharing (`DEC-U14`) |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `DS0001` (`Site A`, Romania) | `CC-BY-4.0` | Allowed | Attribution required | **ALLOWED (Whitelisted)** | Permitted |
+| `DS0002` (`Site B`, DENTEX) | **`CC-BY-NC-SA-4.0`** | Allowed (**Private** dataset only) | Non-commercial + ShareAlike | **FORBIDDEN (`NC` conflict)** | Non-commercial research gate only |
+| `DS0003` (`Site C`, Bangladesh) | `CC-BY-4.0` | Allowed | Attribution required | **ALLOWED (Whitelisted)** | Permitted |
+| `DS0004` (`Site D`, Vietnam) | **`CC-BY-NC-4.0`** | Allowed (**Private** dataset only) | Non-commercial only | **FORBIDDEN (`NC` conflict)** | Non-commercial research gate only |
+| `DS0005` (`Site E`, UAE) | `CC-BY-4.0` | Allowed | Attribution required | **ALLOWED (Whitelisted)** | Permitted |
+| `DS0006` (`Site F`, Iran) | `CC-BY-4.0` | Allowed | Attribution required | **ALLOWED (Whitelisted)** | Permitted |
+
+---
+
+## 11.4 Three-tier 3-2-1 backup and rebuttal vault restore protocol
+
+1. **Tier 1 (Git + GitHub `origin`):** All code, configs, PRISMA logs, `03_Data_Custody/` manifests, `04_Analysis_Figures/reports_tracked/`, `.svg` figures, and `05_Paper_Writing/` sources.
+2. **Tier 2 (Local Workstation `E:\OPG_Unlearning\` Off-Git Store):** `00_Protocol/*.{pdf,zip}`, `data/canonical_opg/`, `data/odunlearn_opg_canonical_7457.zip` (`caf2f463...`), and `odunlearn/runs/` (`model.pt` + `train_info.json` + `results.jsonl`).
+3. **Tier 3 (Independent Offsite Cloud / Private Kaggle Dataset Vault, `STEP-U41`):** Encrypted / **Private** cloud mirror (DIU Google Drive / OneDrive + Private Kaggle Datasets `opg-canonical-7457` & `eau-yolo11s-checkpoints-v1`) holding all `30` `YOLO11s` checkpoints, `YOLOv8s` & `VOC` checkpoints, raw `results*.jsonl`, and `run_provenance.json` files—tested via a clean restore verification check in `STEP-U41` so any Q1 peer-review revision request (`6` months post-submission) can re-run inference in minutes without retraining `30` detectors!
+
+---
+
+<a id="os-12"></a>
+# 12. Roles, human decisions, supervisor governance, and AI task contracts
+
+## 12.1 Team ownership matrix (`Protocol PDF p. 11`)
+
+| Team member | Role | Primary authoritative responsibilities (`Protocol PDF p. 11`) | Co-review / verification duty |
+| :--- | :--- | :--- | :--- |
+| **Akhtaruzzaman Anik** (`232-15-252`) | Data Custody, Training & Compute Lead | Canonical OPG manifest & `34/34` harmonisation check (`STEP-U03`–`U05`), Private Kaggle provisioning & `2`-epoch T4 smoke (`STEP-U11`–`U12`), `original` & `gold` detector training (`Seeds 0 & 1` + `YOLOv8s` + `VOC`), `compute_ledger.csv` & run registry, vector figure rendering (`FIG-U01`–`U08`), `R4` clean-room reproduction (`STEP-U35`), Data/Setup manuscript sections. | Stage-2 literature co-screener; verifies `GS-LoRA` unit tests & statistical reproducibility. |
+| **Mahajub Al Shabah** (`232-15-900`) | Methods, Literature & Statistics Lead | Weeks 1–2 PRISMA systematic search & `UGAP01`–`06` synthesis (`STEP-U07`–`U10`), `Site A val` `StyleBank` calibration (`STEP-U15`), `H3a` & full `EAU`/baseline/ablation runs (`STEP-U16`, `U19`–`U20`, `U23`), `Seed 2` base/gold training on second Kaggle account (`STEP-U22`), **`GS-LoRA` adapter (`unlearn/gslora.py`, `STEP-U25`–`U26`)**, shadow `LiRA` (`STEP-U30`), `Friedman + Nemenyi` & `TAB-U01`–`U07` (`STEP-U31`–`U32`), **first draft of Methods (`§3`) and Results (`§5`)**. | Verifies canonical request denominators, checkpoint `SHA-256` manifests, and `CC-BY-4.0` figure audit. |
+| **Ms Faiza Feroz** & **Israt Jahan** | Principal Supervisor & Co-Supervisor | **Four mandatory supervisory checkpoints (`Protocol PDF p. 11`):**<br>1. Sign off `34/34` class map & setup (`GATE0`, `STEP-U13`);<br>2. Sign off **Gate 1** (`H3a: 4/6 sites` Go/Kill/Reframe + `study_opg.yaml` freeze, `STEP-U17`);<br>3. Sign off **Gate 2** (`H1`–`H3` 3-seed framing & venue lock, `STEP-U24`);<br>4. **Review and approve the complete hypothesis & endpoint tables BEFORE manuscript prose writing begins (`GATE4`, `STEP-U36`)**, plus final submission sign-off (`GATE5`, `STEP-U42`). | Co-sign any post-Gate-1 `DEV-xxxx` record; scholarly revision of `05_Paper_Writing/` drafts. |
+
+---
+
+## 12.2 Human-only actions vs AI-assisted task contract
+
+**Strictly Human-Only Actions (Never Delegated Autonomously to AI):**
+1. Uploading `data/odunlearn_opg_canonical_7457.zip` (`6.014 GB`) to **Private** Kaggle Datasets (`Visibility = Private` verified in browser UI by Anik & Shabah) and managing personal Kaggle API credentials (`~/.kaggle/kaggle.json` never placed inside `E:\OPG_Unlearning\`).
+2. Launching and monitoring multi-hour remote Kaggle T4 GPU training sessions across Anik's (`Seeds 0, 1`) and Shabah's (`Seed 2`) accounts and downloading resulting off-Git checkpoint/JSONL archives.
+3. Downloading paywalled/institutional full-text PDFs into `02_Literature/unlearning_systematic_search/papers/` and adjudicating borderline Stage-2 clinical/detector screening conflicts.
+4. Locking scientific/strategic decisions (`DEC-U01`–`DEC-U16`) and obtaining supervisor sign-offs from **Ms Faiza Feroz** and **Israt Jahan** at `GATE0`, `GATE1`, `GATE2`, `GATE4` (pre-writing hypothesis table review), and `GATE5`.
+5. Executing `git push` to GitHub (`origin`) and submitting the final package in the journal portal.
+
+**AI-Assisted Engineering & Auditing Contract:**
+- Every AI-assisted session operates strictly inside a **single authorized `STEP-Uxx` scope** from [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md), reading its governing `OS` sections first, never modifying `odunlearn/odunlearn/stats.py` (`Rule 4`), never editing `study_opg.yaml` post-`GATE1` (`Rule 1`), never touching `e:\Thesis Phase 1\`, never fabricating empirical numbers or citations, and running the `§9.3` verification battery before reporting completion.
+
+---
+
+<a id="os-13"></a>
+# 13. Daily research operations, dual-Kaggle cadence, and compute accounting
+
+## 13.1 Standard Kaggle Linux container bootstrap & symlink bridge
+
+Because `odunlearn/configs/study_opg.yaml` specifies `manifest: ../data/opg_manifest.csv` (`Rule 1` frozen path relative to `odunlearn/configs/`), every Kaggle session runs `scripts_opg/kaggle_session_setup.sh` (`STEP-U11`) to mount the Private Kaggle dataset cleanly **without editing `study_opg.yaml`**:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+pip install -q ultralytics==8.4.216 pyyaml scipy pandas scikit-learn
+python -c "import ultralytics; assert ultralytics.__version__ == '8.4.216', ultralytics.__version__"
+mkdir -p /kaggle/working/OPG_Unlearning/odunlearn/data
+ln -sfn /kaggle/input/opg-canonical-7457/opg_manifest.csv /kaggle/working/OPG_Unlearning/odunlearn/data/opg_manifest.csv
+ln -sfn /kaggle/input/opg-canonical-7457/canonical_opg   /kaggle/working/OPG_Unlearning/odunlearn/data/canonical_opg
+cd /kaggle/working/OPG_Unlearning/odunlearn && pytest -q tests
+```
+
+---
+
+## 13.2 Session sizing, interruption recovery, and dual-account seed partitioning
+
+1. **`12`-Hour Kaggle Kernel Safety Cap (`RISK-U07`):** At `1280px` (`batch = 8`), each `100`-epoch (`patience = 20`) `YOLO11s` training takes `~1.5–2.5` T4 hours (`Protocol PDF p. 9`). Cap every Kaggle batch command at **`<= 3–4` base/gold models per session (`~6–8` hours)** using explicit `--requests`:
+   - Batch A: `--requests site-A site-B site-C --methods original` (trains `original` if absent + `site-A, B, C` golds)
+   - Batch B: `--requests site-D site-E site-F --methods original` (reuses `original` + trains `site-D, E, F` golds)
+   - Batch C: `--requests class-HC05_Implant class-HC01_Caries sample-0.1-s<k> --methods original`
+2. **Idempotent Resume Guarantee (`train.py:25-26`, `runner.py:124-131`):** `train_detector` skips any `<out>/model.pt` that already exists on disk; `runner.py` loads `done = {(r["seed"], r["request"], r["method"])}` from `results.jsonl` and skips completed unlearning triples automatically. If a kernel times out mid-training before `model.pt` is written, simply delete the unfinished `_ultralytics/` scratch subfolder and re-run the identical CLI command.
+3. **Zero-Collision Dual-Account Partition (`RISK-U08`):**
+   - **Anik Kaggle Account (`30 GPU hrs/wk`):** Runs `Seed 0` (`Pilot` + `S05`), `Seed 1` (`S06`), and `YOLOv8s` (`S08`).
+   - **Shabah Kaggle Account (`30 GPU hrs/wk`):** Runs `Seed 2` (`S06`), `GS-LoRA` (`S07`), `PASCAL VOC` (`S08`), and optional `1 site + 1 class` shadow `LiRA` (`S08`).
+   - Every completed session logs a row in `01_Project_Management/compute_ledger.csv` with exact `CheckpointSHA256` and `WallClockHours`.
+
+---
+
+## 13.3 End-to-end 12-week GPU-hour budget (`Protocol PDF pp. 9, 11`)
+
+| Phase / Stage | Steps | Concrete GPU workload | Est. T4 GPU hours (`1280px` Opt A / `640px` fallback) | Quota source (`60 GPU hrs/wk` combined) |
+| :--- | :---: | :--- | :---: | :--- |
+| **Wks 1–2 Set-up (`S03`)** | `U11`–`U12` | `2`-epoch `1280px` `amp=False` vs `amp=True` + `1`-epoch `EAU` smoke | `~0.8 hrs` | Anik Wk 2 (`30h` avail) |
+| **Wk 3 Pilot (`S04`)** | `U14`–`U16` | Seed `0`: `original` + `6` site golds (`7` models) + `Site A val` grid + `H3a` probe | `~12–18 hrs` | Anik Wk 3 (`30h` avail) |
+| **Wk 4 Seed 0 Full (`S05`)** | `U18`–`U20` | Seed `0`: `3` class/sample golds + `134`-row unlearn/MIA/relearn + `H4` `proj_head` diag | `~8–11 hrs` | Anik + Shabah Wk 4 (`60h` avail) |
+| **Wks 5–7 Seeds 1 & 2 (`S06`)** | `U21`–`U23` | `Seed 1` (`10` models, Anik) + `Seed 2` (`10` models, Shabah) + `268`-row unlearn/eval | `~36–54 hrs` (`~18–22h` if `640px`) | Dual-account Wks 5–7 (`180h` avail) |
+| **Wk 8 `GS-LoRA` (`S07`)** | `U25`–`U26` | `3`-seed OPG `GS-LoRA` adapter unlearning + eval + `MIA` + `relearn` (`27` rows; `0` gold retrains!) | `~2.5–3.5 hrs` | Shabah Wk 8 (`30h` avail) |
+| **Wks 8–9 Generality (`S08`)** | `U27`–`U30` | `YOLOv8s` (`DEC-U10`: `~22–42h`), `5`-class `PASCAL VOC` (`640px`, `~8h`), optional `1 site + 1 class` `LiRA` (`~9h`) | `~39–59 hrs` (`~28h` w/ Opt B `YOLOv8s`) | Dual-account Wks 8–9 (`120h` avail) |
+| **Wks 10–12 Write-up (`S09`–`S12`)** | `U31`–`U42` | CPU stats (`Friedman/Nemenyi`, bootstrap), tables, vector figures, clean-room & paper | `0.0 GPU hrs` (CPU only) | Local workstation |
+| **Total 12-Week Study** | **`U01`–`U42`** | **Complete Protocol PDF `5`-phase benchmark** | **`~98–146 T4 hrs` out of `~420 T4 hrs` dual quota** | **`> 2.8×` safety margin** |
+
+---
+
+<a id="os-14"></a>
+# 14. Quality gates, risk register, playbooks, and copy-ready template library
+
+## 14.1 Gate status vocabulary and the `6` hard project gates (`GATE0`–`GATE5`)
+
+Valid gate states in [`01_Project_Management/gates.csv`](file:///E:/OPG_Unlearning/01_Project_Management/gates.csv) are strictly:
+- `NOT ASSESSED` — Target step not yet reached (current state of **all `6` gates** at `v2.0.0`).
+- `PASS` — All entry prerequisites, empirical checks, hash locks, and required human/supervisor sign-offs verified.
+- `CONDITIONAL PASS` — Minor non-blocking documentation action logged with owner and deadline; scientific invariants intact.
+- `REFRAME / BRANCH` — Valid strictly at **`GATE1`** (`H3a < 4/6` -> kill `style` target / reframe as detector benchmark per `Protocol pp. 2, 11`) or **`GATE2`** (`H3` unsupported while `H2` supported -> lead paper with class-level entanglement per `Protocol p. 11`).
+- `FAIL — BLOCKED` — Integrity, leakage, checksum, or reproducibility failure; downstream stages halted until remediated.
+
+| Gate ID | Protocol PDF p. 11 anchor | Target step | Mandatory pass / sign-off criteria | Sign-off authority |
+| :---: | :--- | :---: | :--- | :--- |
+| **`GATE0`** | **Class-Map, Literature & Real-OPG Smoke Sign-Off** | `STEP-U13` | `34/34` `harmonise_opg.yaml` check signed off (`Protocol p. 11`), Stage `S02` PRISMA review + `SEED-01`–`05` (`Rule 5`) complete, `2`-epoch `1280px` real-OPG T4 smoke passed, and `DEC-U01, U02, U03, U09` locked (`1280px` vs `640px` decided *before starting*, `Protocol p. 9`). | **Ms Faiza Feroz** & Both Leads |
+| **`GATE1`** | **Protocol Gate 1 (`H3a: 4 of 6 sites` & `Rule 1` Freeze)** | `STEP-U17` | Seed `0` `original` + `6` site golds trained; `StyleBank` calibrated **strictly on `Site A val` (`214` OPGs)** (`Rule 2`, `DEC-U06`); `H3a` evaluated across `6` sites; `DEC-U07` Go/Kill/Reframe branch signed off; **`00_Protocol/gate1_config_freeze.json` locks `study_opg.yaml` `SHA-256` (`Rule 1`)**. | **Ms Faiza Feroz (Mandatory)** & Both Leads |
+| **`GATE2`** | **Protocol Gate 2 (`H1–H3: framing` & 3-Seed Oracle Audit)** | `STEP-U24` | All `30` `YOLO11s` base/gold models (`3` seeds, distinct `SHA-256`s) & `402`-row `results.jsonl` complete; unmodified `scripts/summarise.py` (`Rule 4`) outputs synced; `H1`–`H5` audited verbatim; paper framing & venue (`DEC-U10`–`U12`) signed off. | **Ms Faiza Feroz, Israt Jahan** & Both Leads |
+| **`GATE3`** | **Weeks 8–9 Generality Suite Completion Gate** | `STEP-U30` | `GS-LoRA` (`test_gslora.py` + `27` 3-seed OPG rows), `YOLOv8s` repeat, `5`-class `PASCAL VOC` benchmark, and optional `1 site + 1 class` shadow `LiRA` (`DEC-U13`) completed and synced to `reports_tracked/`. | Anik & Shabah |
+| **`GATE4`** | **Supervisor Hypothesis-Table Pre-Writing Review & `R4` Clean-Room Gate** | `STEP-U36` | Enforces `Protocol PDF p. 11` (*"Supervisors: ... review the hypothesis table before any writing starts"*): `0`-diff regeneration of `TAB-U01`–`U07` & `FIG-U01`–`U08.svg`, `100%` `CC-BY-4.0` `figure_license_audit.json`, `DEC-U14` locked, and **supervisors sign off `TAB-U04`–`U07` & `hypotheses.json` to authorize `Stage S11` manuscript writing**. | **Ms Faiza Feroz, Israt Jahan** & Both Leads |
+| **`GATE5`** | **Final Internal Review, Off-Git Vault & Submission Gate** | `STEP-U42` | Full manuscript + supplement + `CLAIM-2024` + ML Repro checklist complete, `audit_manuscript_numbers.py == 0` diffs, Tier-3 off-Git vault (`Rule 3`) restore-verified, `DEC-U15` `CRediT` signed, tag `v1.0.0-q1-submission` cut. | **Ms Faiza Feroz, Israt Jahan** & All Authors |
+
+---
+
+## 14.2 Proactive risk register (`RISK-U01`–`RISK-U15`)
+
+Synchronized with [`01_Project_Management/risk_register.csv`](file:///E:/OPG_Unlearning/01_Project_Management/risk_register.csv):
+- **Compute & Environment (`RISK-U01`, `U07`, `U13`):** Mitigated by `STEP-U12` `2`-epoch `1280px` FP32/AMP benchmark (`DEC-U02`), `<= 3–4` models/session chunking with automatic `model.pt` resume, and strict `ultralytics==8.4.216` version assertion in `kaggle_session_setup.sh`.
+- **Methodological & Pre-Registration (`RISK-U02`, `U03`, `U04`, `U05`, `U09`, `U14`):** Mitigated by `Site A val`-only `StyleBank` grid (`Rule 2`), Gate-1 zero-training `H3a` stop/reframe check (`Protocol pp. 2, 11`), additive `proj_head: true` durability Pareto analysis (`Protocol p. 10`), explicit `site-D` (`53%` majority removal) stratified reporting, `test_gslora.py` fairness assertions, and shipped `ascent_cap=5.0 / kl_cap=2.0 / clip_grad_norm_(10.0)`.
+- **Statistical, Custody & Legal (`RISK-U06`, `U08`, `U10`, `U11`, `U12`, `U15`):** Mitigated by `GroupID` `paired_gap_ci` (`B=1,000`) + `N=9` `Friedman + Nemenyi`, disjoint per-seed Kaggle execution + `merge_and_audit_results.py`, hardcoded `{DS0001, DS0003, DS0005, DS0006}` `CC-BY-4.0` figure whitelist (`DEC-U16`), `check_git_custody.py`, `OPG_Unlearning` root assertion, and `1 site + 1 class` shadow `LiRA` validation (`Protocol p. 7`).
+
+---
+
+## 14.3 Operational contingency playbooks (`Playbooks A`–`D`)
+
+### Playbook A — `GATE1` `H3a` (`probe_style`) Fails (`< 4/6` Sites Closer to Gold)
+1. **Trigger:** In `STEP-U16`, after locking `StyleBank` on `Site A val` (`STEP-U15`), unmodified `summarise.py` reports `H3a.wins <= 3` across `site-A..F`.
+2. **Prohibited Action:** **NEVER** re-tune `StyleBank` after seeing `site-B..F` or `test` results (`Rule 2` & `Rule 4` violation!).
+3. **Protocol Execution (`Protocol PDF pp. 2, 11`):** Convene `GATE1` (`STEP-U17`) with Ms Faiza Feroz, preserve the negative `H3a` result verbatim as a primary empirical finding, and lock `DEC-U07` to either: *(Branch A1)* kill `site_target: style` before spending GPU hours on `H3` and evaluate `bn_recal` / retain-only site baselines as a **multi-site clinical detector unlearning benchmark**, or *(Branch A2)* test one pre-specified non-photometric proxy in a separate logged config while leading the paper with **class-level spatial entanglement (`H2`)**.
+
+### Playbook B — `H1` Operates in the `Lethe` Regime (`< 4/6` Sites Measurable in `mAP@50`)
+1. **Trigger:** At `STEP-U16` or `GATE2` (`STEP-U24`), cross-hospital generalisation is strong enough that `mean_seed(|F_orig - F_gold|) <= max(2*sd_gold, 0.02)` on `>= 3` sites (`H1: not supported`).
+2. **Protocol Execution (`Protocol PDF p. 2`):** State explicitly that multi-institutional OPG pooling operates in the **`Lethe` regime** where task `mAP@50` is insensitive to single-hospital removal because shared dental anatomy transfers across clinics; elevate gold-calibrated membership inference (`dA`, `A_goldcal`, `tpr@1%`, `KL_forget`, and `site-B` shadow `LiRA`) as the primary site-forgetting audit signals alongside `H2` class unlearning.
+
+### Playbook C — `H4` Rapid `1`-Epoch Relearning Rebound Holds on Real OPGs (`d_relearn > 0.05`)
+1. **Trigger:** In `STEP-U19` (`Seed 0`) or `STEP-U23` (`3` seeds), `eau` (`proj_head: false`) recovers forgotten AP faster than `gold` (`mean(d_relearn) > 0.05`).
+2. **Protocol Execution (`Protocol PDF pp. 2, 10`):** Report `H4: not supported` verbatim (**never claim durable/irreversible erasure**); execute `STEP-U20`'s separate diagnostic config `study_opg_durability_diag.yaml` testing shipped **`proj_head: true`** (`unlearn/methods.py:320`) and neck depth `proj_from ∈ {2, 6, 11}` to quantify the exact mechanistic trade-off between **neck feature protection (`R`, `Fr`) and relearning resistance (`d_relearn`)** in `FIG-U05c` and `TAB-U06`.
+
+### Playbook D — `1280px` FP32 (`amp=False`) Memory/Quota Bottleneck on Kaggle T4
+1. **Trigger:** In `STEP-U12` (`2`-epoch T4 smoke), `amp=False` at `imgsz=1280, batch=8` exceeds `15.5 GB` VRAM or projects `> 2.8` hours per `100`-epoch model.
+2. **Protocol Execution (`Protocol PDF p. 9`):** Lock `DEC-U02 = Opt B (amp=True)` uniformly across **all** `original` and `gold` trainings **before `STEP-U14` starts** (logged as `DEV-0002` in `deviation_log.md`), keeping `imgsz=1280` intact across all `3` seeds within `~1.0–1.4 hrs/model` (`~30–42` T4 hours total for `30` models!).
+
+---
+
+## 14.4 Master template catalog (`TU01`–`TU20`)
+
+| Template ID | Artifact name | Target path(s) | First used |
+| :---: | :--- | :--- | :---: |
+| `TU01` | Protocol / Code Deviation Entry | `00_Protocol/deviation_log.md` | `STEP-U04` |
+| `TU02` | Gate Assessment & Supervisor Sign-Off Packet | `01_Project_Management/reviews/GATE<0..5>_review.md` | `STEP-U13` |
+| `TU03` | Decision Resolution Record | `01_Project_Management/decisions.csv` + gate packet | `STEP-U04` |
+| `TU04` | PRISMA Systematic Search Protocol | `02_Literature/unlearning_systematic_search/search_protocol.md` | `STEP-U07` |
+| `TU05` | PRISMA Database Execution & Flow Log | `02_Literature/unlearning_systematic_search/search_log.md` | `STEP-U08` |
+| `TU06` | Structured Literature Extraction & Quality Card | `02_Literature/unlearning_systematic_search/summaries/UPAPxxxx_*.md` | `STEP-U09` |
+| `TU07` | Falsifiable Gap-Synthesis Matrix (`UGAP01`–`06`) | `02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md` | `STEP-U10` |
+| `TU08` | `GS-LoRA` COCO-Detection Adapter Math Spec | `01_Project_Management/reviews/STEP_U25_gslora_spec.md` | `STEP-U10` |
+| `TU09` | Real-OPG T4 Smoke Benchmark Summary | `01_Project_Management/reviews/smoke_benchmark_summary.json` | `STEP-U12` |
+| `TU10` | `Site A val` `StyleBank` Calibration Report (`Rule 2`) | `01_Project_Management/reviews/STEP_U15_style_calibration.md` | `STEP-U15` |
+| `TU11` | Gate-1 Cryptographic Config Freeze Manifest (`Rule 1`) | `00_Protocol/gate1_config_freeze.json` | `STEP-U17` |
+| `TU12` | Off-Git Base/Gold Checkpoint & Provenance Manifest | `01_Project_Management/reviews/*_models_manifest.json` & `run_provenance.json` | `STEP-U14` |
+| `TU13` | Seed `0` Durability (`proj_head: true`) & `H5` Audit | `01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md` | `STEP-U20` |
+| `TU14` | `Friedman + Nemenyi` & Paired Bootstrap JSON Schema | `04_Analysis_Figures/tables/friedman_nemenyi_report.json` | `STEP-U31` |
+| `TU15` | Qualitative Radiograph Error Audit (`ERR-U1`–`U6`) | `04_Analysis_Figures/reports_tracked/qualitative_error_audit.md` | `STEP-U33` |
+| `TU16` | Automated `CC-BY-4.0` Figure License Audit JSON | `04_Analysis_Figures/figures/figure_license_audit.json` | `STEP-U34` |
+| `TU17` | Clean-Room Reproduction Report (`R4`) | `01_Project_Management/reviews/STEP_U35_cleanroom_audit.json` | `STEP-U35` |
+| `TU18` | Manuscript Claim-to-Artifact Traceability Ledger | `05_Paper_Writing/checklists/claim_traceability.csv` | `STEP-U40` |
+| `TU19` | `CLAIM-2024` & ML Reproducibility Checklists | `05_Paper_Writing/checklists/{CLAIM_2024,ML_repro}_checklist.md` | `STEP-U40` |
+| `TU20` | Off-Git Rebuttal Vault & `CRediT` Submission Manifest | `01_Project_Management/reviews/STEP_U41_rebuttal_vault_manifest.json` | `STEP-U41` |
+
+---
+
+## 14.5 Full copy-ready skeletons for core operational templates
+
+### `TU01` — Protocol / Code Deviation Entry (`00_Protocol/deviation_log.md`)
+```markdown
+### `DEV-XXXX` — <Concise Title>
+- **Date:** `YYYY-MM-DD` | **Step:** `STEP-UXX` | **Author:** <Name> (`DEC-UXX`)
+- **Affected File(s):** `<repo-relative path(s)>`
+- **Original Protocol / Snapshot Behavior:** <Exact baseline behavior with page/line citation>
+- **Deviation Applied:** <Exact change and git diff summary>
+- **Scientific Impact Assessment:** <Non-semantic | Pre-Gate-1 calibration | Additive post-Gate-1 config; explain effect on H1-H5>
+- **Verification Evidence:** <pytest / audit JSON / SHA-256 checksum>
+- **Supervisor Approval:** <Co-signed by Ms Faiza Feroz on YYYY-MM-DD>
+```
+
+### `TU02` — Gate Assessment & Supervisor Sign-Off Packet (`01_Project_Management/reviews/GATEX_review.md`)
+```markdown
+# GATEX Assessment Packet — <Gate Title>
+- **Gate ID:** `GATEX` | **Target Step:** `STEP-UXX` | **Assessment Date:** `YYYY-MM-DD`
+- **Assessed Status:** `<PASS | CONDITIONAL PASS | REFRAME / BRANCH | FAIL — BLOCKED>`
+- **Completed Prerequisite Steps:** `STEP-U..` through `STEP-U..`
+
+## 1. Mechanical Verification Summary
+- `pytest -q odunlearn/tests`: `<N passed, 0 failed>`
+- `check_git_custody.py`: `PASS (0 forbidden tracked files)`
+- `validate_eau_repo.py`: `PASS (stats.py Rule 4 hash intact)`
+- `git -C "e:\Thesis Phase 1" status --porcelain`: `<empty>`
+
+## 2. Empirical / Custody Evidence Reviewed
+| Check Item | Artifact Path | SHA-256 / Key Metric | Verdict |
+| :--- | :--- | :--- | :---: |
+| ... | ... | ... | ... |
+
+## 3. Decisions Locked at This Gate
+- `DEC-UXX`: Chosen Option `<...>` — Rationale: `<...>`
+
+## 4. Supervisor & Lead Sign-Off (`Protocol PDF p. 11`)
+- **Akhtaruzzaman Anik:** `<Signed / Date>`
+- **Mahajub Al Shabah:** `<Signed / Date>`
+- **Ms Faiza Feroz (Principal Supervisor):** `<Signed / Date>`
+- **Israt Jahan (Co-Supervisor, where applicable):** `<Signed / Date>`
+```
+
+### `TU06` — Structured Literature Extraction & Quality Card (`summaries/UPAPxxxx_<Author>_<Year>.md`)
+```markdown
+# `UPAPXXXX` — <Full Paper Title>
+- **Citation:** <Authors> (<Year>), *<Venue>*, `<DOI or arXiv ID>`
+- **Screening Code:** `<INC-DET | INC-MED | INC-METH>` | **Extracted By:** <Shabah / Anik> (`YYYY-MM-DD`)
+- **1. Task & Architecture:** <Classification / 2D Detection / Segmentation; YOLO / Faster R-CNN / ResNet / ViT>
+- **2. Unlearning Granularity:** <Sample / Class / Client-Site; exact dataset & image/box counts>
+- **3. Core Mathematical Objective:** <Exact forget, retain, subspace, or LoRA equations & step budget>
+- **4. Entanglement & Partial-Label Handling:** <Co-occurring retained objects on forget images? Partial-label mask? BN handling?>
+- **5. Seven-Item Methodological Appraisal:**
+  1. Spatial granularity: `<...>` | 2. Multi-granularity: `<...>` | 3. Co-occurrence metric (`Fr`): `<yes/not reported>`
+  4. Partial-label / BN control: `<...>` | 5. Multi-seed exact gold oracle: `<seeds or none>`
+  6. Calibrated low-FPR MIA (`TPR@1%`): `<...>` | 7. Adversarial relearning test: `<...>`
+- **6. Direct Relevance to `UGAP01`–`UGAP06` & `EAU`:** <Concrete contrast without overclaiming>
+```
+
+### `TU10` — `Site A val` `StyleBank` Calibration Report (`01_Project_Management/reviews/STEP_U15_style_calibration.md`)
+```markdown
+# STEP-U15 — Validation-Only StyleBank Calibration (`Rule 2`)
+- **Date:** `YYYY-MM-DD` | **Author:** Mahajub Al Shabah & Akhtaruzzaman Anik (`DEC-U06`)
+- **Data Split Audited:** **Strictly `Site A` (`DS0001`) `val` (`214` radiographs ONLY).** Zero `test` (`1,082`), zero `Site A train` (`994`), and zero `Sites B–F` images inspected (`Rule 2`).
+- **Models Compared (`Seed 0`):** `seed0/original/model.pt` (`SHA-256: ...`) vs `seed0/site-A/gold/model.pt` (`SHA-256: ...`).
+
+| Scale ID | `gamma` | `contrast` | `blur_p` | `noise_std` | `F_val(orig)` | `F_val(gold)` | `F_val(probe)` | Signed Gap `F_val(probe) - F_val(gold)` | Overshoot `< -0.03`? |
+| :--- | :---: | :---: | :---: | :---: | ---: | ---: | ---: | ---: | :---: |
+| `S0_shipped` | `[0.75,1.35]` | `[0.80,1.25]` | `0.3` | `0.025` | ... | ... | ... | ... | ... |
+| `S1_moderate` | `[0.85,1.18]` | `[0.88,1.12]` | `0.2` | `0.015` | ... | ... | ... | ... | ... |
+| `S2_gentle` | `[0.92,1.08]` | `[0.94,1.06]` | `0.1` | `0.008` | ... | ... | ... | ... | ... |
+| `S3_hist_only` | `[1.00,1.00]` | `[1.00,1.00]` | `0.0` | `0.000` | ... | ... | ... | ... | ... |
+
+- **Locked `DEC-U06` Winner Written to `odunlearn/configs/study_opg.yaml`:** `<Scale ID>` (frozen permanently prior to `STEP-U16`).
+```
+
+### `TU11` — Gate-1 Cryptographic Config Freeze (`00_Protocol/gate1_config_freeze.json`)
+```json
+{
+  "freeze_id": "GATE1-CONFIG-FREEZE-001",
+  "locked_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "step_id": "STEP-U17",
+  "config_path": "odunlearn/configs/study_opg.yaml",
+  "study_opg_yaml_sha256": "<64-hex-sha256>",
+  "harmonise_opg_yaml_sha256": "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a",
+  "classes_csv_sha256": "c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af",
+  "stats_py_normalized_sha256": "<64-hex-sha256>",
+  "dec_u01_imgsz": 1280,
+  "dec_u02_amp": false,
+  "dec_u06_style_scale": "<Scale ID>",
+  "dec_u07_h3a_gate1_outcome": "<GO_H3 | KILL_STYLE_BENCHMARK | ALTERNATIVE_PROXY>",
+  "signed_off_by": ["Ms Faiza Feroz", "Akhtaruzzaman Anik", "Mahajub Al Shabah"]
+}
+```
+
+### `TU12` — Off-Git Checkpoint & Provenance Manifest (`01_Project_Management/reviews/<tag>_models_manifest.json`)
+```json
+{
+  "manifest_tag": "<seed0_pilot | all_30_yolo11s | opg_yolov8s | voc_yolo11s>",
+  "generated_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "git_commit": "<40-hex-commit>",
+  "ultralytics_version": "8.4.216",
+  "models": [
+    {
+      "seed": 0,
+      "slot": "original",
+      "relpath": "seed0/original/model.pt",
+      "model_sha256": "<64-hex>",
+      "size_bytes": 0,
+      "best_epoch": 0,
+      "train_seconds": 0.0
+    }
+  ]
+}
+```
+
+### `TU14` — `Friedman + Nemenyi` & Paired Bootstrap Report (`04_Analysis_Figures/tables/friedman_nemenyi_report.json`)
+```json
+{
+  "protocol_authority": "Protocol PDF p. 7 (N=9 requests primary; 0 per-cell t-tests)",
+  "n_requests": 9,
+  "k_methods": 8,
+  "methods": ["eau", "gslora", "salun", "scrub", "finetune", "bn_recal", "random_relabel", "grad_ascent"],
+  "average_ranks": {},
+  "friedman_chi2": 0.0,
+  "iman_davenport_f": 0.0,
+  "df_num": 7,
+  "df_den": 56,
+  "p_value": 1.0,
+  "nemenyi_cd_alpha_0_05": 0.0,
+  "wilcoxon_holm_vs_eau": {}
+}
+```
+
+### `TU18` — Manuscript Claim-to-Artifact Traceability Ledger (`05_Paper_Writing/checklists/claim_traceability.csv`)
+```csv
+ClaimID,ManuscriptSection,ExactProseMetricName,ManuscriptValue,SourceFileRelPath,RowFilter,ColumnOrJSONKey,SourceExactValue,Tolerance,VerifiedMatch
+CLAIM-U0001,Abstract,total_canonical_opgs,7457,03_Data_Custody/harmonise_audit.json,,total_canonical_images,7457,0,TRUE
+```
+
+---
+
+<a id="appendix-a"></a>
+# Appendix A. Canonical identifiers, versioning, and universal Definition of Done
+
+## A.1 Canonical identifier registry
+
+| Entity | Pattern | Examples |
+| :--- | :--- | :--- |
+| Stages & Steps | `S01`–`S12` · `STEP-U01`–`STEP-U42` | `S04`, `STEP-U17` |
+| Quality Gates | `GATE0`–`GATE5` | `GATE1` (`H3a` & `study_opg.yaml` freeze) |
+| Research Questions & Hypotheses | `RQ1`–`RQ5` · `H1, H2, H3a, H3, H4, H5` | Exact `stats.py:hypotheses` identifiers |
+| Decisions, Risks & Deviations | `DEC-U01`–`DEC-U16` · `RISK-U01`–`RISK-U15` · `DEV-0001`+ | `DEC-U07`, `RISK-U04`, `DEV-0001` |
+| Design Points & Error Modes | `DP1`–`DP5` · `ERR-U1`–`ERR-U6` | `DP4` (pre-BN recalibration), `ERR-U1` |
+| Literature Entities | `SEED-01`–`SEED-16` · `UPAP0001`+ · `UGAP01`–`UGAP06` | `SEED-01` (`GS-LoRA`), `UPAP0001` |
+| Inherited Data Custody IDs | `DS0001`–`DS0006` · `REL0001`–`REL0006` · `SPLIT0001`–`SPLIT0006` · `CLS0001`–`CLS0035` · `HC01`–`HC05` | Immutable Phase 1 provenance keys |
+| Unlearning Requests (`rid`) | `site-{A..F}`, `class-HC05_Implant`, `class-HC01_Caries`, `sample-0.1-s{0..2}` | Exact `runner.py` directory & JSONL keys |
+| Tables, Figures & Claims | `TAB-U01`–`TAB-U07` · `FIG-U01`–`FIG-U08` · `CLAIM-U0001`+ | Manuscript traceability keys |
+
+---
+
+## A.2 Universal 8-point Definition of Done (`DoD`) for every step
+
+No `STEP-Uxx` may transition to `COMPLETED` until all eight invariants hold simultaneously:
+1. Every declared output file exists at its exact canonical path and is non-empty.
+2. Every verification checkbox in `STEP-Uxx` (`Verification checklist`) has been executed by command/script (`exit code 0`).
+3. `pytest -q tests` (`cwd = odunlearn/`) passes `100%` (`0` failures).
+4. `scripts_opg/check_git_custody.py` passes (`tracked_forbidden_count == 0`).
+5. `scripts_opg/validate_eau_repo.py` passes (`stats.py` `Rule 4` hash intact; `study_opg.yaml` `Rule 1` hash intact if post-`GATE1`; `0` broken links or CSV schema errors).
+6. `git -C "e:\Thesis Phase 1" status --porcelain` is empty (`0` touches to frozen Phase 1 repo).
+7. Affected registries (`dashboard.md`, `gates.csv`, `decisions.csv`, `compute_ledger.csv`, `deviation_log.md`) are updated in the same turn.
+8. All Git-tracked changes are committed cleanly on `main` in `E:\OPG_Unlearning\` before starting the next step.
+
+---
+
+<a id="appendix-b"></a>
+# Appendix B. Registry and JSONL catalog, schemas, and traceability rules
+
+1. **`01_Project_Management/gates.csv` (`6` rows):** `GateID,GateName,Stage,BlockingFor,TargetStep,Status,AssessedDate,ReviewArtifact,SignOffBy,Notes`
+2. **`01_Project_Management/decisions.csv` (`16` rows):** `DecisionID,Title,Category,RecommendedOption,ChosenOption,Owner,BlockingGate,Status,LockedDate,EvidenceArtifact`
+3. **`01_Project_Management/risk_register.csv` (`15` rows):** `RiskID,Category,Description,Likelihood,Impact,TriggerStep,Mitigation,Fallback,Owner,Status`
+4. **`01_Project_Management/compute_ledger.csv` (`0+` session rows):** `SessionID,DateUTC,Executor,Platform,GPUModel,StepID,Workdir,ModelOrRunTag,ImgSz,AMP,EpochsRun,WallClockHours,CheckpointSHA256,ResultsSynced,Notes`
+5. **`02_Literature/unlearning_systematic_search/papers.csv`:** `PaperID,FirstAuthor,Year,Title,Venue,DOI_or_ArXiv,QuerySource,TaskDomain,UnlearningGranularity,ScreeningStatus,SummaryFile`
+6. **`02_Literature/unlearning_systematic_search/screening.csv`:** `PaperID,Reviewer1,Reviewer2,Stage1Decision,Stage2Decision,ExclusionCode,ConsensusNotes`
+7. **Off-Git `results.jsonl` Schema (`odunlearn/odunlearn/runner.py:160-207`, `134` rows/seed = `402` 3-seed rows):**
+   Each line is a JSON object with keys `{"seed": int, "request": str, "kind": "site"|"class"|"sample", "target": str, "method": str, "seconds": float, "metrics": {split_subset: {"mAP50": float, "mAP50_95": float, "per_class_ap50": list, "n_images": int, "n_gt": int}}, "mia": {"uncal": dict, "gold_cal": dict}, "divergence": {"forget": float, "test_retain": float}, "relearn": list[float] (optional)}`.
+8. **Tracked Flat Report Triad (`odunlearn/scripts/summarise.py` -> `04_Analysis_Figures/reports_tracked/<tag>/`):**
+   - `results_flat.csv` (`stats.load_results` + `stats.add_gaps`: `F, N, R, TF, Fc, Fc_member, Fr, A, A_goldcal, tpr1, tpr1_cal, KL_forget, KL_retain, relearn_final` + `d*` gaps + `d_relearn`)
+   - `endpoints.csv` (`stats.seed_summary`: `mean` & `sd` across seeds per `(kind, request, method)`)
+   - `hypotheses.json` (`stats.hypotheses`: verbatim `H1, H3a, H3, H2, H5, H4` boolean/detail dicts)
+
+---
+
+<a id="appendix-c"></a>
+# Appendix C. Canonical 12-stage, 42-step map and dependency chain
+
+Synchronized `1:1` with [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) and [`Protocol PDF p. 11`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf):
+
+| Stage | Protocol p. 11 phase | Step range | Step titles (`STEP-U01`–`STEP-U42`) | Gate | Baseline status |
+| :---: | :--- | :---: | :--- | :---: | :---: |
+| **`S01`** | Set-up (Local Custody) | `U01`–`U06` | `U01` Workspace & protocol unpack · `U02` Phase 1 custody migration · `U03` Canonical `7,457` export & `34/34` `harmonise_audit.json` · `U04` `.venv` (`8.4.216`), `DEV-0001`, `12/12` `pytest` & `9/9` requests · `U05` `6.014 GB` Kaggle zip (`caf2f463...`) & Git guard · `U06` `v2.0.0` Master OS, 42-Step Blueprint, registries, validator & GitHub remote | — | **`COMPLETED`** |
+| **`S02`** | Wks 1–2 Set-up (Search) | `U07`–`U10` | `U07` PRISMA search protocol (`Query-U1..U4`) · `U08` Multi-DB search, snowball `SEED-01..16` & deduplicate `papers.csv` · `U09` Two-stage screening (`screening.csv`) & `>=25` extraction cards · `U10` Falsifiable `UGAP01..06` matrix (`Rule 5`) & `GS-LoRA` COCO-detection spec (`DEC-U09`) | — | `NOT STARTED` |
+| **`S03`** | Wks 1–2 Set-up (Smoke) | `U11`–`U13` | `U11` Private Kaggle dataset upload, symlink bridge & Linux/T4 `pytest` · `U12` `2`-epoch `1280px` real-OPG T4 smoke (`amp` benchmark) & lock `DEC-U01..U03` · `U13` **`GATE0` Supervisor Class-Map, Literature & Smoke Sign-Off** | **`GATE0`** | `NOT STARTED` |
+| **`S04`** | Wk 3 Pilot & Gate 1 | `U14`–`U17` | `U14` Seed `0` `original` + `6` site golds (`site-A..F`) · `U15` `StyleBank` calibration strictly on `Site A val` (`214` OPGs, `Rule 2`, `DEC-U06`) · `U16` Zero-training `6`-site `probe_style` (`H1` & `H3a` evaluation) · `U17` **`GATE1` (`H3a: 4/6 sites` Go/Kill/Reframe + `gate1_config_freeze.json`, `Rule 1`)** | **`GATE1`** | `NOT STARTED` |
+| **`S05`** | Wk 4 Main Study (Seed 0) | `U18`–`U20` | `U18` Seed `0` class (`HC05`, `HC01` `negative`) & sample (`10%`) golds · `U19` Seed `0` full `134`-row unlearn + `MIA` + `KL` + `relearn` + `summarise.py` · `U20` Conditional Seed `0` `H4` (`proj_head: true` Pareto), `H5` & `Suppress` diagnostic (`DEC-U08`) | — | `NOT STARTED` |
+| **`S06`** | Wks 5–7 Main Study (3 Seeds) | `U21`–`U24` | `U21` `Seed 1` `10` base/gold models (Anik) · `U22` `Seed 2` `10` base/gold models (Shabah) + `30/30` cross-seed `SHA-256` check · `U23` `Seeds 1 & 2` unlearning (`268` rows -> `402` 3-seed ledger) & unmodified `summarise.py` (`Rule 4`) · `U24` **`GATE2` (`H1–H3: framing` Supervisor Sign-Off & `DEC-U10..U12` Lock)** | **`GATE2`** | `NOT STARTED` |
+| **`S07`** | Wk 8 Generality (`GS-LoRA`) | `U25`–`U26` | `U25` Implement `odunlearn/odunlearn/unlearn/gslora.py` & `test_gslora.py` (`>=16` CPU tests) · `U26` Execute `3`-seed OPG `GS-LoRA` (`27` rows -> `429` combined) & sync `opg_with_gslora/` | — | `NOT STARTED` |
+| **`S08`** | Wks 8–9 Generality (`v8s`, `VOC`, `LiRA`) | `U27`–`U30` | `U27` `YOLOv8s` layer check & `3`-seed base/gold trainings (`DEC-U10`) · `U28` `3`-seed `YOLOv8s` zero-retuning unlearning & `opg_yolov8s/` · `U29` `5`-class `PASCAL VOC` + `3` sites (`voc_manifest_audit.json`) & `3`-seed benchmark (`DEC-U11`) · `U30` Optional `1 site + 1 class` shadow `LiRA` (`DEC-U13`) & **`GATE3` Assessment** | **`GATE3`** | `NOT STARTED` |
+| **`S09`** | Wk 10 Write-up (Stats & Figs) | `U31`–`U34` | `U31` `GroupID` `paired_gap_ci` (`B=1,000`) + `N=9` `Friedman + Nemenyi` (`run_friedman_nemenyi.py`) · `U32` Automated `TAB-U01..U07` (`.csv/.md/.tex`, incl. `DP1..DP5` `TAB-U02`) · `U33` Qualitative radiograph error audit (`ERR-U1..U6`, `CC-BY-4.0`) · `U34` Vector `FIG-U01..U08.svg` & `figure_license_audit.json` | — | `NOT STARTED` |
+| **`S10`** | Wk 10 Pre-Writing Sign-Off | `U35`–`U36` | `U35` One-command `reproduce_tables_and_figures.{ps1,sh}` (`0`-diff `R4` check) · `U36` **`GATE4` Supervisor Hypothesis-Table Pre-Writing Sign-Off (`Protocol p. 11`) & `DEC-U14` Lock** | **`GATE4`** | `NOT STARTED` |
+| **`S11`** | Wks 11–12 Write-up & Review | `U37`–`U40` | `U37` Draft Title, Abstract, `§1` (`3` pillars) & `§2` (`TAB-U01`) · `U38` Draft `§3` `EAU` (`DP1..DP5` `TAB-U02`) & `§4` Setup · `U39` Draft `§5` Results, `§6` Discussion/Limitations & Supplement · `U40` `claim_traceability.csv`, `audit_manuscript_numbers.py` (`0` diffs), `CLAIM-2024`, ML Repro & Cover Letter | — | `NOT STARTED` |
+| **`S12`** | Wk 12 Vault & Submission | `U41`–`U42` | `U41` Tier-3 Off-Git Rebuttal Vault (`Rule 3`, restore check) & `CRediT` lock (`DEC-U15`) · `U42` **`GATE5` Final Supervisor Approval, Tag `v1.0.0-q1-submission` & Journal Submission** | **`GATE5`** | `NOT STARTED` |
+
+---
+
+<a id="appendix-d"></a>
+# Appendix D. Technical, clinical, and unlearning glossary
+
+- **Anchor Voter (`voting_mask`):** Any spatial grid location $m \in \{1,\dots,A\}$ whose anchor center lies inside a ground-truth forget box **or** whose frozen-teacher decoded box overlaps a ground-truth forget box with $\text{IoU} \ge 0.30$ (`heads.py:111-126`, `DP3`).
+- **Channel-Space `RetainProjector`:** First-order gradient projection memory (`GPM`) approximation accumulating symmetric input-channel activation covariance $C_l = \sum X_l^\top X_l$ via `torch.linalg.eigh` across `proj_batches = 16` retain batches (`from_layer = 11`, `energy = 0.95`) and projecting convolution gradients orthogonal to $U_l$ (`unlearn/projection.py`).
+- **Distribution Focal Loss (`DFL`):** Discrete probability distribution over `reg_max = 16` bin offsets per box side (`64` logits per anchor) introduced in Generalized Focal Loss and used by `YOLO11s`/`YOLOv8s` (`cv2` head branch).
+- **Gold Retrained Oracle ($f_{\theta_{\text{gold}}}$):** Exact counterfactual detector trained from scratch from identical pretrained initialization $\theta_{\text{init}}$ and random seed on the request-specific retain supervision (`gold_train`, `gold_val` excluding site $S$ validation on site requests; `class_gold_mode: negative` on class requests).
+- **Gold-Calibrated Membership Attack (`gold_cal`):** Single-reference likelihood-ratio analogue scoring each candidate image by $s_{\text{cal}}(x) = \ell(\theta_{\text{gold}}, x) - \ell(\theta_U, x)$ (`mia.py:29-31`), isolating memorisation relative to a model that never trained on $\mathcal{D}_f$.
+- **`GroupID`:** Patient-level or perceptual-duplicate cluster identifier (`7,451` unique groups across `7,457` OPGs) preserved unchanged from Phase 1 `SPLIT0001`–`SPLIT0006` and used as the resampling unit in `bootstrap_ci` and `paired_gap_ci`.
+- **`Lethe` Regime:** Empirical regime in multi-client/multi-site medical unlearning (`arXiv:2608.01094`, `Protocol PDF p. 2`) where cross-site anatomical generalisation renders `|F_orig - F_gold|` indistinguishable in task `mAP@50`, shifting audit weight to membership inference (`MIA`).
+- **Orthopantomogram (`OPG`):** Wide-field panoramic dental X-ray radiograph imaging the entire maxillary and mandibular dentition, alveolar bone, temporomandibular joints, and maxillary sinuses in a single 2D projection.
+- **Partial-Label Loss Masking (`_MaskedBCE`):** Dynamic multiplication of per-anchor binary cross-entropy loss by binary site-capability vector $m(s_i) \in \{0, 1\}^5$ (`masking.py`), preventing unannotated shared classes on partial-label sites from generating false-negative background gradients.
+- **Streisand Over-Forgetting:** Pathological approximate unlearning behavior where a method suppresses predictions on $\mathcal{D}_f$ *below* the generalisation baseline of $f_{\theta_{\text{gold}}}$ ($\text{d}F \ll 0$, $A_{\text{goldcal}} \ll 0.50$), making the unlearning intervention itself statistically detectable (`Protocol PDF p. 6`).
+
+---
+
+<a id="appendix-e"></a>
+# Appendix E. Acronyms and mathematical notation reference
+
+| Acronym / Symbol | Definition |
+| :--- | :--- |
+| `AABB` / `OBB` | Axis-Aligned Bounding Box / Oriented Bounding Box (`DS0005` converted `OBB -> AABB` in Phase 1) |
+| `AMP` / `FP32` | Automatic Mixed Precision / 32-bit Floating Point (`DEC-U02` benchmarked in `STEP-U12`) |
+| `AP@50`, `mAP@50:95` | Average Precision at $\text{IoU} = 0.50$; mean AP across $10$ thresholds $\text{IoU} \in \{0.50, 0.55, \dots, 0.95\}$ |
+| `CD` | Demšar (2006) Nemenyi post-hoc Critical Difference $\text{CD}_\alpha = q_{\alpha, k}\sqrt{k(k+1)/(6N)}$ |
+| `CLAIM-2024` | 2024 Checklist for Artificial Intelligence in Medical Imaging |
+| `EAU` | Entanglement-Aware Unlearning for Dense Detectors (`unlearn/methods.py:m_eau`) |
+| `F, N, R, TF` | Site/Sample endpoints (`mAP@50` on `forget` train, `nonmember`, `test_retain`, and `test_forget`) |
+| `Fc, Fr` | Class endpoints (`test_forget/forget_cls` `AP@50` and co-occurring `forget/retain_cls` `mAP@50`) |
+| `dM` (`dF, dN, dR, dFc, dFr, dA`) | Signed gap $M(\theta_U, s, r) - M(\theta_{\text{gold}}, s, r)$ (`ideal = 0.0`) |
+| `A`, `A_goldcal`, `tpr@1%`, `tpr@5%` | Uncalibrated MIA AUC, gold-calibrated MIA AUC (`ideal = 0.50`), and TPR at `1%` / `5%` FPR |
+| `KL_forget` | Mean per-anchor Bernoulli KL divergence $\text{KL}(p_{\text{gold}} \,\|\, p_{\text{model}})$ over `div_batches = 50` on `forget` |
+| `d_relearn` | `relearn[-1](method) - relearn[-1](gold)` after `3` fine-tuning epochs at `1e-4` on `forget` (`ideal <= 0.0`) |
+| `GS-LoRA` | Group-Sparse Low-Rank Adaptation for Machine Unlearning (`Zhao et al., CVPR 2024`, `unlearn/gslora.py`) |
+| `LiRA` | Likelihood Ratio Attack (`Carlini et al., IEEE S&P 2022`) |
+
+---
+
+<a id="appendix-f"></a>
+# Appendix F. Upstream source coverage ledger and planning self-review
+
+## F.1 Page-by-page coverage audit of `Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf` (`pp. 1–11`)
+
+| Protocol PDF page & section | Upstream requirement (`@Faiza Feroz`, `2026-11-23`) | Governing `OS` section & `Blueprint` step(s) | Coverage status |
+| :--- | :--- | :--- | :---: |
+| **p. 1** — *Purpose, RQ1–RQ5, Prior work* | `6` OPG cohorts, `0` new annotation, gold-distance evaluation, `RQ1`–`RQ5`, read `GS-LoRA` (CVPR'24 COCO det), `UOD-Bench` (CVPR'26), `DELETE` (CVPR'25), `SCU` (AAAI'26), `Lethe` (`2608.01094`) + systematic search first. | `§1.2` (`PF01`–`04`), `§1.4`, `§3.1`–`3.5` · `STEP-U07`–`U10` | `100% COVERED` |
+| **p. 2** — *Pre-registered hypotheses (`H1`–`H5`)* | Exact `6` decision rules (`H1, H2, H3a, H3, H4, H5`) + exact *"If it fails"* interpretations (`Lethe` regime, drop entanglement claim, kill style target before H3, benchmark + negative result, report fragility, flag defect). | `§7.4`, `§14.3` (`Playbooks A`–`C`) · `STEP-U16`–`U17`, `U20`, `U23`–`U24` | `100% COVERED` |
+| **p. 3** — *Run H3a first; Pooled multi-site data* | Run `H3a` first (`0` training); pool `HC01`–`HC05` (`classes.csv` `c3f91dfc...` ↔ `harmonise_opg.yaml`); partial-label BCE mask + eval drop; disclose `HC01` lesion (`A,F`) vs tooth (`B,C,E`) heterogeneity; reuse `SPLIT0001..06` unchanged (`external` unused by default). | `§4.1`–`4.6` · `STEP-U03`, `STEP-U16`–`U17`, `STEP-U38` | `100% COVERED` |
+| **p. 4** — *Unlearning requests, class gold, motivation* | `9` requests x `3` seeds (`Site S x6` excluding site `S` val; `HC05` vs `HC01` contrast; `Sample 10%` stratified `GroupID`s); `class_gold_mode: negative` vs `ignore` disclosure; `3` reviewer motivations (`DENTEX` license, consent, `Site F` `5.37%` corrective). | `§1.3`, `§4.4`, `§5.3`, `§10.2` · `STEP-U04`, `U14`, `U18`, `U37` | `100% COVERED` |
+| **pp. 5–6** — *Methods (`EAU`), Baselines & Ablations* | `5` passes over forget, `batch 8`, `AdamW 1e-4`, frozen BN; `EAU` `C1`–`C4`; `8` baselines + `5` ablations + `GS-LoRA` YOLO adapter task for Shabah; over-forgetting as wrong as under-forgetting. | `§6.1`–`6.6` · `STEP-U19`, `U23`, `U25`–`U26` | `100% COVERED` |
+| **p. 7** — *Evaluation, MIA, Relearning, Statistics* | Endpoints (`dF..seconds`), greedy matcher (`IoU 0.50:0.95`, `conf 0.001`, `NMS 0.7`, `max 300`), `uncal` & `gold_cal` MIA (`AUC, tpr@1%, tpr@5%`), optional `8–16` shadow `LiRA` on **`1` site + `1` class only**, `3`-ep relearning vs gold, `GroupID` `paired_gap_ci` (`1000`), **`N=9` `Friedman + Nemenyi` (no per-cell $t$-tests)**. | `§7.1`–`7.5`, `§8.3` · `STEP-U19`, `U23`, `U30`, `U31` | `100% COVERED` |
+| **pp. 8–9** — *Pipeline `odunlearn`, How to run, Compute budget* | `ultralytics==8.4.216` (`8.3.253` checkpoints not reused); `6` CLI steps; `10` models/seed (`45–90` T4 hrs at `1280px` vs `640px` — *"Decide this before starting, not halfway"*). | `§1.6` (`DEC-U01`), `§5.2`, `§13.1`–`13.3` · `STEP-U04`, `U11`–`U13` | `100% COVERED` |
+| **pp. 9–10** — *Smoke-test `5` fixes, `H4`/`H3a` early warnings, Limitations* | State all `5` fixes (`DP1`–`DP5`) in paper (`TAB-U02`); if `H4` rebounds on real data, test `proj_head: true` / feature forget; calibrate `StyleBank` on `Site A val` only before Gate 1; disclose `4` code limitations. | `§6.3`, `§7.3`, `§10.2`–`10.3` · `STEP-U15`, `U20`, `U32`, `U39` | `100% COVERED` |
+| **p. 11** — *12-week 5-phase plan, 2 Gates, Roles, 5 Rules* | `Set-up`, `Pilot -> Gate 1`, `Main study -> Gate 2`, `Generality`, `Write-up`; Gate 1/2 branching rules; Anik vs Shabah vs Supervisors (`sign off class map & both gates; review hypothesis table before writing starts`); `Rules 1–5`. | `§1.5`, `§11.2`, `§12.1`, `§14.1`, `Appendix C` · `STEP-U01`–`U42` | `100% COVERED` |
+
+---
+
+## F.2 Module-by-module source alignment audit (`odunlearn/`)
+
+All `15` shipped Python/YAML files in `E:\OPG_Unlearning\odunlearn\` (`data.py`, `loaders.py`, `masking.py`, `heads.py`, `train.py`, `style.py`, `evaluate.py`, `mia.py`, `relearn.py`, `runner.py`, `stats.py`, `unlearn/methods.py`, `unlearn/projection.py`, `scripts/run_study.py`, `scripts/summarise.py`, `configs/study_opg.yaml`) were inspected line-by-line during `v2.0.0` authoring:
+- **Zero fictional CLI modules or filenames remain:** Every command invokes `odunlearn/scripts/run_study.py` and `odunlearn/scripts/summarise.py` (`results_flat.csv, endpoints.csv, hypotheses.json`).
+- **Zero unauthorized scope creep:** No unrequested experiments outside Ms Faiza Feroz's 11-page Protocol PDF exist in any chapter or step; all future experimental steps (`STEP-U07`–`STEP-U42`) remain strictly `NOT STARTED` awaiting human step-by-step execution.

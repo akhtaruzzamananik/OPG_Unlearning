@@ -1,4 +1,4 @@
-"""Comprehensive repository, custody, pre-registration, and link validator for E:\\OPG_Unlearning."""
+"""Comprehensive v2.0.0 repository, custody, pre-registration, 42-step/20-field, and link validator for E:\\OPG_Unlearning."""
 
 from __future__ import annotations
 
@@ -15,6 +15,32 @@ from pathlib import Path
 EXPECTED_CLASSES_SHA256 = "c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af"
 EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a"
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
+
+TOTAL_STEPS = 42
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6}
+
+REQUIRED_20_STEP_FIELDS = [
+    "**Objective:**",
+    "**Why this step exists:**",
+    "**Governing section references:**",
+    "**Prerequisites:**",
+    "**Estimated difficulty, wall-time, and GPU budget (provisional):**",
+    "**Parallelizable and ownership:**",
+    "**Inputs:**",
+    "**Expected outputs:**",
+    "**Repository/file changes:**",
+    "**Execution procedure:**",
+    "**Planning/review prompt:**",
+    "**Implementation prompt:**",
+    "**Human-only actions and decisions:**",
+    "**Version-control and off-Git custody expectations:**",
+    "**Documentation and registry updates:**",
+    "**Verification checklist:**",
+    "**Common mistakes:**",
+    "**Recovery procedure:**",
+    "**Definition of Done:**",
+    "**Next step:**",
+]
 
 CSV_SCHEMAS: dict[str, tuple[list[str], int | None]] = {
     "01_Project_Management/gates.csv": (
@@ -56,18 +82,93 @@ def sha256_normalized_text(data: bytes) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
-def check_markdown_file_links(md_path: Path, errors: list[str]) -> int:
+def github_heading_slug(heading_text: str) -> str:
+    cleaned = re.sub(r"[`*_~]", "", heading_text.strip().lower())
+    cleaned = re.sub(r"[^\w\s-]", "", cleaned)
+    cleaned = re.sub(r"\s+", "-", cleaned)
+    return cleaned
+
+
+def collect_markdown_anchors(text: str) -> set[str]:
+    anchors: set[str] = set()
+    for m in re.finditer(r'<a\s+id="([^"]+)"\s*></a>', text):
+        anchors.add(m.group(1))
+    for line in text.splitlines():
+        m = re.match(r"^#{1,6}\s+(.+?)\s*$", line)
+        if m:
+            anchors.add(github_heading_slug(m.group(1)))
+    return anchors
+
+
+def check_markdown_links(md_path: Path, errors: list[str]) -> tuple[int, int]:
     text = md_path.read_text(encoding="utf-8")
-    pattern = re.compile(r"\]\((file:///[^)#\s]+)(?:#[^)\s]+)?\)")
-    checked = 0
-    for match in pattern.finditer(text):
+    file_pattern = re.compile(r"\]\((file:///[^)#\s]+)(?:#[^)\s]+)?\)")
+    anchor_pattern = re.compile(r"\]\(#([^)\s]+)\)")
+    anchors = collect_markdown_anchors(text)
+
+    checked_files = 0
+    for match in file_pattern.finditer(text):
         uri = match.group(1)
         raw_path = urllib.parse.unquote(uri.removeprefix("file:///"))
         target = Path(raw_path)
-        checked += 1
+        checked_files += 1
         if not target.exists():
             errors.append(f"Broken file link in {md_path.name}: {uri} -> {target}")
-    return checked
+
+    checked_anchors = 0
+    for match in anchor_pattern.finditer(text):
+        frag = match.group(1)
+        checked_anchors += 1
+        if frag not in anchors:
+            errors.append(f"Broken internal anchor in {md_path.name}: #{frag}")
+
+    return checked_files, checked_anchors
+
+
+def validate_blueprint_steps(bp_text: str, errors: list[str]) -> None:
+    heading_positions: list[tuple[int, int]] = []
+    for idx in range(1, TOTAL_STEPS + 1):
+        anchor = f'<a id="step-u{idx:02d}"></a>'
+        heading_prefix = f"## STEP-U{idx:02d} — "
+        if anchor not in bp_text:
+            errors.append(f"Missing HTML anchor in Blueprint: {anchor}")
+        pos = bp_text.find(heading_prefix)
+        if pos == -1:
+            errors.append(f"Missing step heading in Blueprint: {heading_prefix}")
+        else:
+            heading_positions.append((idx, pos))
+
+    if len(heading_positions) != TOTAL_STEPS:
+        return
+
+    # Ensure strictly ascending step order and all 20 fields per step
+    end_marker = bp_text.find('<a id="appendix-bp-a"></a>')
+    if end_marker == -1:
+        end_marker = len(bp_text)
+
+    for i, (step_num, start_pos) in enumerate(heading_positions):
+        next_pos = heading_positions[i + 1][1] if i + 1 < len(heading_positions) else end_marker
+        if next_pos <= start_pos:
+            errors.append(f"Out-of-order step heading at STEP-U{step_num:02d}")
+            continue
+        block = bp_text[start_pos:next_pos]
+        last_field_pos = -1
+        for field in REQUIRED_20_STEP_FIELDS:
+            fpos = block.find(field)
+            if fpos == -1:
+                errors.append(f"STEP-U{step_num:02d} missing required field: {field}")
+            elif fpos < last_field_pos:
+                errors.append(f"STEP-U{step_num:02d} has out-of-order field: {field}")
+            else:
+                last_field_pos = fpos
+
+        # Verify pre-execution discipline: U01..U06 completed [x]; U07..U42 strictly [ ]
+        if step_num in COMPLETED_BASELINE_STEPS:
+            if "- [ ]" in block or "- [x]" not in block:
+                errors.append(f"Baseline completed STEP-U{step_num:02d} must have all [x] checkboxes")
+        else:
+            if "- [x]" in block or "- [ ]" not in block:
+                errors.append(f"Pre-execution violation: future STEP-U{step_num:02d} must remain strictly [ ] unchecked!")
 
 
 def main() -> int:
@@ -77,14 +178,14 @@ def main() -> int:
     if root.name != "OPG_Unlearning":
         errors.append(f"Workspace isolation violation: expected root 'OPG_Unlearning', got '{root.name}'")
 
-    # 1. Core documents & minimum depth checks
+    # 1. Core documents & minimum v2.0.0 depth checks
     required_docs = {
-        "README.md": 40,
-        "EAU_RESEARCH_OPERATING_SYSTEM.md": 600,
-        "EAU_PROJECT_EXECUTION_BLUEPRINT.md": 900,
+        "README.md": 45,
+        "EAU_RESEARCH_OPERATING_SYSTEM.md": 1400,
+        "EAU_PROJECT_EXECUTION_BLUEPRINT.md": 2500,
         "00_Protocol/deviation_log.md": 20,
-        "01_Project_Management/team_roles.md": 25,
-        "01_Project_Management/dashboard.md": 25,
+        "01_Project_Management/team_roles.md": 28,
+        "01_Project_Management/dashboard.md": 35,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -97,14 +198,23 @@ def main() -> int:
             if lines < min_lines:
                 errors.append(f"Document too shallow ({lines} < {min_lines} lines): {rel}")
 
-    # Verify all 30 steps exist in Blueprint
+    # Verify OS has all 14 chapter anchors (#os-01..#os-14) + Appendices A..F
+    os_path = root / "EAU_RESEARCH_OPERATING_SYSTEM.md"
+    if os_path.exists():
+        os_text = os_path.read_text(encoding="utf-8")
+        for ch in range(1, 15):
+            tag = f'<a id="os-{ch:02d}"></a>'
+            if tag not in os_text:
+                errors.append(f"Missing OS chapter anchor: {tag}")
+        for app in ("a", "b", "c", "d", "e", "f"):
+            tag = f'<a id="appendix-{app}"></a>'
+            if tag not in os_text:
+                errors.append(f"Missing OS appendix anchor: {tag}")
+
+    # Verify all 42 steps & 20 fields/step in Blueprint
     bp_path = root / "EAU_PROJECT_EXECUTION_BLUEPRINT.md"
     if bp_path.exists():
-        bp_text = bp_path.read_text(encoding="utf-8")
-        for idx in range(1, 31):
-            tag = f"### `STEP-U{idx:02d}`"
-            if tag not in bp_text:
-                errors.append(f"Missing step heading in Blueprint: {tag}")
+        validate_blueprint_steps(bp_path.read_text(encoding="utf-8"), errors)
 
     # 2. Protocol PDF & Snapshot Zip checks
     proto_pdf = root / "00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf"
@@ -184,12 +294,15 @@ def main() -> int:
         if bm.get("sha256") != EXPECTED_BUNDLE_SHA256 or bm.get("canonical_images") != 7457:
             errors.append("kaggle_bundle_manifest.json SHA-256 or image count mismatch!")
 
-    # 6. Clickable Markdown Link Verification
-    total_links = 0
+    # 6. Clickable file:/// and #anchor Link Verification
+    total_file_links = 0
+    total_anchor_links = 0
     for doc_rel in ("README.md", "EAU_RESEARCH_OPERATING_SYSTEM.md", "EAU_PROJECT_EXECUTION_BLUEPRINT.md", "00_Protocol/deviation_log.md"):
         doc_p = root / doc_rel
         if doc_p.exists():
-            total_links += check_markdown_file_links(doc_p, errors)
+            f_cnt, a_cnt = check_markdown_links(doc_p, errors)
+            total_file_links += f_cnt
+            total_anchor_links += a_cnt
 
     if errors:
         print("EAU REPO VALIDATION = FAIL")
@@ -200,10 +313,11 @@ def main() -> int:
     print("EAU REPO VALIDATION = PASS")
     for rel, cnt in line_counts.items():
         print(f"  [OK] {rel}: {cnt} lines")
-    print("  [OK] All 30 steps (STEP-U01..STEP-U30) verified in Blueprint")
+    print(f"  [OK] All 14 OS chapters + 6 appendices and all {TOTAL_STEPS} Blueprint steps (x 20 fields) verified")
+    print("  [OK] Pre-execution guard verified: STEP-U01..U06 [x], STEP-U07..U42 strictly [ ]")
     print("  [OK] Rule 4 verified: odunlearn/stats.py matches original snapshot 100%")
     print("  [OK] Custody hashes verified: classes.csv (34/34), 7,457 OPGs, 9/9 requests, Kaggle zip (caf2f463...)")
-    print(f"  [OK] {total_links} file:/// links verified intact")
+    print(f"  [OK] {total_file_links} file:/// links and {total_anchor_links} #anchor links verified intact")
     return 0
 
 

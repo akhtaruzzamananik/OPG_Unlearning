@@ -1,35 +1,41 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-11-27` (`STEP-U06` Baseline)
-**Active Stage:** `S01` Completing (`STEP-U06`) -> Next: `S02` (`STEP-U07` & `STEP-U09`, awaiting user authorization)
-**Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files)
+**Last Updated:** `2026-11-27` (`v2.0.0` `STEP-U06` Governance Baseline)
+**Active Stage:** `S01` Completed (`STEP-U01`–`STEP-U06`) -> Next: `S02` (`STEP-U07`) & `S03` (`STEP-U11`), **awaiting explicit user authorization**
+**Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files, `Rule 4` `stats.py` verified)
 
 ---
 
 ## Gate Status Summary (`01_Project_Management/gates.csv`)
 
-| Gate | Target Step | Blocking Entry For | Status |
-| :---: | :---: | :--- | :--- |
-| `GATE0` | `STEP-U10` | `S03` (`STEP-U11` Seed 0 Base Training) | `NOT ASSESSED` |
-| `GATE1` | `STEP-U14` | `S04` (`STEP-U15` Full Seed 0 — **`study_opg.yaml` Freeze**) | `NOT ASSESSED` |
-| `GATE2` | `STEP-U20` | `S06` (`STEP-U21` Weeks 8–9 Generality & Q1 Venue Lock) | `NOT ASSESSED` |
-| `GATE3` | `STEP-U25` | `S07` (`STEP-U26` Final Stats & Manuscript) | `NOT ASSESSED` |
-| `GATE4` | `STEP-U28` | `STEP-U30` (`R4` Clean-Room & License Audit) | `NOT ASSESSED` |
-| `GATE5` | `STEP-U30` | Q1 Journal Submission | `NOT ASSESSED` |
+| Gate | Stage | Target Step | Protocol PDF p. 11 Supervisory / Technical Role | Status |
+| :---: | :---: | :---: | :--- | :---: |
+| `GATE0` | `S03` | `STEP-U13` | **Supervisor Class-Map Sign-Off**, Weeks 1–2 PRISMA (`Rule 5`) & `1280px` T4 Smoke (`DEC-U01..03, U09`) | `NOT ASSESSED` |
+| `GATE1` | `S04` | `STEP-U17` | **Protocol Gate 1 (`H3a: 4/6 sites`)**, `Site A val` Calibration (`Rule 2`) & `study_opg.yaml` Freeze (`Rule 1`) | `NOT ASSESSED` |
+| `GATE2` | `S06` | `STEP-U24` | **Protocol Gate 2 (`H1–H3: framing`)**, `3`-Seed `402`-Row `stats.py` Audit (`Rule 4`) & Q1 Venue Lock (`DEC-U10..12`) | `NOT ASSESSED` |
+| `GATE3` | `S08` | `STEP-U30` | Weeks 8–9 Generality (`GS-LoRA`, `YOLOv8s`, `PASCAL VOC`, optional `1 site + 1 class` `LiRA`) | `NOT ASSESSED` |
+| `GATE4` | `S10` | `STEP-U36` | **Supervisor Hypothesis-Table Pre-Writing Review (`Protocol p. 11`)**, `R4` `0`-Diff Clean-Room & `CC-BY-4.0` Audit | `NOT ASSESSED` |
+| `GATE5` | `S12` | `STEP-U42` | Final Internal Review, `0`-Diff Claim Audit, Tier-3 Off-Git Vault (`Rule 3`) & Q1 Submission | `NOT ASSESSED` |
 
 ---
 
-## Stage & Step Progress (`STEP-U01`–`STEP-U30`)
+## Stage & Step Progress (`12` Stages, `42` Steps: `STEP-U01`–`STEP-U42`)
 
-- **`[x]` `STEP-U01`:** Clean workspace tree, protocol custody & `odunlearn` unpack (`COMPLETED`)
-- **`[x]` `STEP-U02`:** Phase 1 literature, splits, licenses & metadata migration (`COMPLETED`)
-- **`[x]` `STEP-U03`:** Canonical `7,457`-OPG export & `34/34` `harmonise_audit.json` (`COMPLETED — PASS`)
-- **`[x]` `STEP-U04`:** `.venv` (`ultralytics==8.4.216`), `_link_file` (`DEV-0001`), `12/12` `pytest` & `9/9` request audit (`COMPLETED — PASS`)
-- **`[x]` `STEP-U05`:** Single `6.014 GB` Kaggle bundle (`SHA-256: caf2f463...`) & Git custody guard (`COMPLETED — PASS`)
-- **`[x]` `STEP-U06`:** Q1 Master Operating System, 30-Step Blueprint, registries & validator (`COMPLETED`)
-- **`[ ]` `STEP-U07`–`STEP-U10` (`Stage S02`):** Systematic unlearning search (`Rule 5`) + Kaggle T4 2-epoch smoke + `GATE0` (`NOT STARTED`)
-- **`[ ]` `STEP-U11`–`STEP-U14` (`Stage S03`):** Seed `0` `original` + `6` site golds, Site-A-val style calibration (`Rule 2`), `H3a` probe & `GATE1` freeze (`NOT STARTED`)
-- **`[ ]` `STEP-U15`–`STEP-U17` (`Stage S04`):** Seed `0` class/sample golds, `134`-row unlearning + `MIA` + `Relearn`, `H4` (`proj_head: true`) / `H5` / `Suppress` audit (`NOT STARTED`)
-- **`[ ]` `STEP-U18`–`STEP-U20` (`Stage S05`):** Seeds `1 & 2` (`20` base models + `402` total 3-seed rows), unmodified `scripts/summarise.py` (`Rule 4`) & `GATE2` (`NOT STARTED`)
-- **`[ ]` `STEP-U21`–`STEP-U25` (`Stage S06`):** `GS-LoRA` (CVPR 2024 COCO detection, `unlearn/gslora.py`), `YOLOv8s`, `PASCAL VOC` co-occurrence, `1 site + 1 class` shadow `LiRA` & `GATE3` (`NOT STARTED`)
-- **`[ ]` `STEP-U26`–`STEP-U30` (`Stage S07`):** `Friedman + Nemenyi`, vector `FIG-U01`–`U08.svg`, `GATE4` clean-room, Q1 manuscript & `GATE5` submission (`NOT STARTED`)
+- **`[x]` `Stage S01` (`STEP-U01`–`STEP-U06` — Local Foundation & Custody):**
+  - `[x]` `STEP-U01`: Isolated workspace init, Git guard & protocol unpack (`COMPLETED`)
+  - `[x]` `STEP-U02`: Phase 1 splits (`SPLIT0001`–`0006`), `classes.csv` (`c3f91dfc...`) & license migration (`COMPLETED`)
+  - `[x]` `STEP-U03`: Canonical `7,457`-OPG export & `34/34` `harmonise_audit.json` (`COMPLETED — PASS`)
+  - `[x]` `STEP-U04`: `.venv` (`ultralytics==8.4.216`), `_link_file` (`DEV-0001`), `12/12` `pytest` & `9/9` request audit (`COMPLETED — PASS`)
+  - `[x]` `STEP-U05`: Single `6.014 GB` Private Kaggle zip (`SHA-256: caf2f463...`) & Git custody guard (`COMPLETED — PASS`)
+  - `[x]` `STEP-U06`: `v2.0.0` `14`-Chapter OS, `42`-Step Blueprint (`20` fields/step), registries, validator & GitHub remote (`COMPLETED`)
+- **`[ ]` `Stage S02` (`STEP-U07`–`STEP-U10`):** Weeks 1–2 PRISMA search (`GS-LoRA, UOD-Bench, DELETE, SCU, Lethe`), `>=25` cards, `UGAP01`–`06` (`Rule 5`) & `GS-LoRA` spec (`NOT STARTED`)
+- **`[ ]` `Stage S03` (`STEP-U11`–`STEP-U13`):** Private Kaggle upload, `2`-ep `1280px` real-OPG T4 smoke & **`GATE0`** Supervisor class-map sign-off (`NOT STARTED`)
+- **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17`):** Week 3 Pilot — Seed `0` `original` + `6` site golds, `Site A val` calibration (`Rule 2`), `H3a` probe & **`GATE1`** freeze (`Rule 1`) (`NOT STARTED`)
+- **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)
+- **`[ ]` `Stage S06` (`STEP-U21`–`STEP-U24`):** Weeks 5–7 — Dual-Kaggle `Seeds 1 & 2` (`30` `YOLO11s` models, `402` rows), unmodified `summarise.py` (`Rule 4`) & **`GATE2`** framing lock (`NOT STARTED`)
+- **`[ ]` `Stage S07` (`STEP-U25`–`STEP-U26`):** Week 8 — `GS-LoRA` (CVPR 2024 COCO detection) YOLO adapter (`unlearn/gslora.py`, `test_gslora.py`) & `3`-seed OPG run (`27` rows) (`NOT STARTED`)
+- **`[ ]` `Stage S08` (`STEP-U27`–`STEP-U30`):** Weeks 8–9 — `3`-seed `YOLOv8s` repeat, `5`-class `PASCAL VOC` subset, optional `1 site + 1 class` shadow `LiRA` & **`GATE3`** (`NOT STARTED`)
+- **`[ ]` `Stage S09` (`STEP-U31`–`STEP-U34`):** Week 10 — `GroupID` `paired_gap_ci` + `N=9` `Friedman + Nemenyi`, `TAB-U01`–`U07`, `ERR-U1`–`U6` & vector `FIG-U01`–`U08.svg` (`NOT STARTED`)
+- **`[ ]` `Stage S10` (`STEP-U35`–`STEP-U36`):** Week 10 — One-command `R4` `0`-diff clean-room reproduction & **`GATE4` Supervisor Hypothesis-Table Pre-Writing Sign-Off** (`NOT STARTED`)
+- **`[ ]` `Stage S11` (`STEP-U37`–`STEP-U40`):** Weeks 11–12 — Q1 manuscript (`§1`–`§6` + Supplement), `0`-diff `audit_manuscript_numbers.py`, `CLAIM-2024` & Cover Letter (`NOT STARTED`)
+- **`[ ]` `Stage S12` (`STEP-U41`–`STEP-U42`):** Week 12 — Tier-3 Off-Git Rebuttal Vault (`Rule 3` restore check), `CRediT` lock & **`GATE5`** Q1 submission (`NOT STARTED`)
