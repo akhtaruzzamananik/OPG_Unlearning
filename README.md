@@ -11,8 +11,8 @@
 
 ## Authoritative Governance & Execution Documents
 
-1. **[`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md)** (`DOC-EAU-ROS-001 v1.0.0`): Supreme Q1 scientific, mathematical, statistical, and pre-registration constitution (`PF01`–`PF25`, `Rules 1–5`, `EAU` mathematical derivations, `DP1`–`DP5` engineering design points, `H1`–`H5` mechanical rules, `Friedman + Nemenyi` protocol, and `DEC-U01`–`DEC-U16`).
-2. **[`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md)** (`DOC-EAU-PEB-001 v1.0.0`): Sequential `30`-step, `7`-stage, `6`-gate execution manual (`STEP-U01`–`STEP-U30`, `18` operational fields per step).
+1. **[`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md)** (`DOC-EAU-ROS-001 v1.0.1`): Supreme Q1 scientific, mathematical, statistical, and pre-registration constitution (`PF01`–`PF25`, `Rules 1–5`, `EAU` mathematical derivations, `DP1`–`DP5` engineering design points, `H1`–`H5` mechanical rules in `stats.py`, `Friedman + Nemenyi` protocol, and `DEC-U01`–`DEC-U16`).
+2. **[`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md)** (`DOC-EAU-PEB-001 v1.0.1`): Sequential `30`-step, `7`-stage, `6`-gate execution manual (`STEP-U01`–`STEP-U30`, `18` operational fields per step).
 3. **[`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf)**: Frozen 11-page pre-registered protocol authored by Ms Faiza Feroz (`2026-11-23`).
 4. **[`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md)**: Complete audit trail of every code/config change relative to `odunlearn_original_snapshot.zip` (`DEV-0001` logged).
 5. **[`01_Project_Management/dashboard.md`](file:///E:/OPG_Unlearning/01_Project_Management/dashboard.md)**: Live step, gate (`GATE0`–`GATE5`), decision (`DEC-U01`–`DEC-U16`), and compute tracking board.

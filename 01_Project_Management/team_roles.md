@@ -12,8 +12,8 @@
 | **Data Custody, Preprocessing & Bundle Engineering** | **Akhtaruzzaman Anik** (`232-15-252`) | Mahajub Al Shabah | `export_canonical_opg.py`, `harmonise_audit.json` (`34/34`), `odunlearn_opg_canonical_7457.zip` (`caf2f463...`), `prepare_voc_cooccur.py` |
 | **Systematic Unlearning Literature Review (`Rule 5`)** | **Mahajub Al Shabah** (`232-15-900`) | Akhtaruzzaman Anik | `search_log.md`, `papers.csv`, `screening.csv`, `>=25` extraction cards, `gap_synthesis_matrix.md` (`TAB-U01`) |
 | **Base & Gold Detector Training (`YOLO11s`, `YOLOv8s`, `VOC`)** | **Akhtaruzzaman Anik** (`Seeds 0 & 1`) | **Mahajub Al Shabah** (`Seed 2`) | `30` `YOLO11s` checkpoints + `YOLOv8s` + `VOC` base/gold models, `compute_ledger.csv` SHA-256 tracking |
-| **Unlearning Execution, `GS-LoRA`, `MIA` & `Relearn` Curves** | **Mahajub Al Shabah** (`232-15-900`) | Akhtaruzzaman Anik | `calibrate_style_siteA_val.py`, `gslora.py`, `results.jsonl`, `STEP_U17_durability_and_h5_audit.md`, shadow `LiRA` |
-| **Mechanical `stats.py`, `Friedman + Nemenyi` & Vector Figures** | **Mahajub Al Shabah** (`Stats/Tables`) | **Akhtaruzzaman Anik** (`Figures/Clean-Room`) | Unmodified `summary.json` (`Rule 4`), `run_friedman_nemenyi.py`, `TAB-U01`–`U07`, `FIG-U01`–`U08` (`CC-BY-4.0` verified) |
+| **Unlearning Execution, `GS-LoRA`, `MIA` & `Relearn` Curves** | **Mahajub Al Shabah** (`232-15-900`) | Akhtaruzzaman Anik | `calibrate_style_siteA_val.py`, `unlearn/gslora.py`, `402`-row `results.jsonl`, `STEP_U17_durability_and_h5_audit.md`, `1 site + 1 class` shadow `LiRA` |
+| **Mechanical `stats.py`, `Friedman + Nemenyi` & Vector Figures** | **Mahajub Al Shabah** (`Stats/Tables`) | **Akhtaruzzaman Anik** (`Figures/Clean-Room`) | Unmodified `reports_tracked/{results_flat.csv, endpoints.csv, hypotheses.json}` (`Rule 4`), `run_friedman_nemenyi.py`, `TAB-U01`–`U07`, `FIG-U01`–`U08.svg` (`CC-BY-4.0` verified) |
 | **Q1 Manuscript Drafting, `CLAIM-2024` & Reproducibility** | **Joint Co-Leads** | **Ms Faiza Feroz & Israt Jahan** | Full Q1 paper (`05_Paper_Writing/`), `DP1`–`DP5` table (`TAB-U02`), `CLAIM-2024` & Repro checklists, `GATE5` submission |
 
 ---
