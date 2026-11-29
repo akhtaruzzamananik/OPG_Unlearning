@@ -19,8 +19,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-PHASE1_ROOT = Path(r"e:\Thesis Phase 1")
-UNLEARN_ROOT = Path(r"E:\OPG_Unlearning")
+PHASE1_ROOT = Path(os.environ.get("OPG_PHASE1_ROOT", r"e:\Thesis Phase 1"))
+UNLEARN_ROOT = Path(__file__).resolve().parents[1]
+assert UNLEARN_ROOT.name == "OPG_Unlearning", f"Workspace isolation violation: {UNLEARN_ROOT}"
 
 SITE_SPEC = [
     ("A", "DS0001", "SPLIT0001", "REL0001", "ANNB0001_TrackA"),

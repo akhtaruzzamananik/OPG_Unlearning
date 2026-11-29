@@ -5,7 +5,7 @@
 - **Research Leads:** Akhtaruzzaman Anik (`232-15-252`) & Mahajub Al Shabah (`232-15-900`)
 - **Supervisors:** Ms Faiza Feroz (Principal Supervisor & Protocol Author) & Israt Jahan (Co-Supervisor)
 - **Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-- **Status:** Stage `S01` Completed (`STEP-U01`–`STEP-U06` Verified Baseline) · Stages `S02`–`S12` (`STEP-U07`–`STEP-U42`) `NOT STARTED` · `GATE0`–`GATE5` `NOT ASSESSED`
+- **Status:** Stage `S01` (`STEP-U01`–`STEP-U06`) & `STEP-U07` Completed · `STEP-U08`–`STEP-U42` `NOT STARTED` · `GATE0`–`GATE5` `NOT ASSESSED`
 
 ---
 
@@ -19,7 +19,7 @@
 
 ---
 
-## Verified Data & Code Custody Summary (`STEP-U01`–`STEP-U06` = `PASS`)
+## Verified Data & Code Custody Summary (`STEP-U01`–`STEP-U07` = `PASS`)
 
 | Verification Item | Verified Value / Checksum | Audit Artifact |
 | :--- | :--- | :--- |
@@ -50,4 +50,4 @@ E:\OPG_Unlearning\.venv\Scripts\python.exe E:\OPG_Unlearning\scripts_opg\validat
 
 ## Strict Data Licensing & Custody Notice
 
-Raw radiographs (`data/`), model checkpoints (`*.pt`), prediction pickles (`*.pkl`), off-Git run outputs (`odunlearn/runs/`, `runs/`), and dataset bundles (`*.zip`) are **strictly excluded from Git** (`.gitignore`, `Protocol Rule 3`). Cohorts `DS0002` (Site B, `CC-BY-NC-SA-4.0`) and `DS0004` (Site D, `CC-BY-NC-4.0`) carry non-commercial restrictions; qualitative manuscript figures draw exclusively from `CC-BY-4.0` cohorts (`DS0001`, `DS0003`, `DS0005`, `DS0006` per `DEC-U16`).
+Raw radiographs (`data/`), model checkpoints (`*.pt`), prediction pickles (`*.pkl`), off-Git run outputs (`odunlearn/runs/`, `runs/`), and dataset bundles (`*.zip`) are **strictly excluded from Git** (`.gitignore`, `Protocol Rule 3`). Cohorts `DS0002` (Site B, `CC-BY-NC-SA-4.0`) and `DS0004` (Site D, `CC-BY-NC-4.0`) carry non-commercial restrictions; qualitative commercial manuscript figures prioritize pure `CC-BY-4.0` cohorts (`DS0001`, `DS0005`, `DS0006`; `DS0003` carries Mendeley `CC-BY-4.0` with *Data in Brief* text `NC` duality noted in `OS §11.3`).

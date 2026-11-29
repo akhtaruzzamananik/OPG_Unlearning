@@ -14,7 +14,8 @@ import json
 import zipfile
 from pathlib import Path
 
-UNLEARN_ROOT = Path(r"E:\OPG_Unlearning")
+UNLEARN_ROOT = Path(__file__).resolve().parents[1]
+assert UNLEARN_ROOT.name == "OPG_Unlearning", f"Workspace isolation violation: {UNLEARN_ROOT}"
 
 
 def sha256_file(path: Path) -> str:

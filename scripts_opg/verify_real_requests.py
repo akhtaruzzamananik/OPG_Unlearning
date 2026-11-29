@@ -8,7 +8,8 @@ from pathlib import Path
 
 import yaml
 
-UNLEARN_ROOT = Path(r"E:\OPG_Unlearning")
+UNLEARN_ROOT = Path(__file__).resolve().parents[1]
+assert UNLEARN_ROOT.name == "OPG_Unlearning", f"Workspace isolation violation: {UNLEARN_ROOT}"
 OD_ROOT = UNLEARN_ROOT / "odunlearn"
 sys.path.insert(0, str(OD_ROOT))
 
@@ -40,7 +41,6 @@ def main() -> None:
     out_path = UNLEARN_ROOT / "03_Data_Custody" / "real_requests_audit.json"
     out_path.write_text(json.dumps(req_summary, indent=2), encoding="utf-8")
     shutil.rmtree(tmp_pool)
-    shutil.rmtree(OD_ROOT / "toy_data", ignore_errors=True)
     print("ALL 9 REAL OPG UNLEARNING REQUESTS VERIFIED CLEANLY!")
 
 

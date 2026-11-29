@@ -162,7 +162,7 @@ def validate_blueprint_steps(bp_text: str, errors: list[str]) -> None:
             else:
                 last_field_pos = fpos
 
-        # Verify pre-execution discipline: U01..U06 completed [x]; U07..U42 strictly [ ]
+        # Verify pre-execution discipline: COMPLETED_BASELINE_STEPS [x]; remaining steps strictly [ ]
         if step_num in COMPLETED_BASELINE_STEPS:
             if "- [ ]" in block or "- [x]" not in block:
                 errors.append(f"Baseline completed STEP-U{step_num:02d} must have all [x] checkboxes")

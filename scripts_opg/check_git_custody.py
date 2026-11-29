@@ -4,7 +4,8 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-UNLEARN_ROOT = Path(r"E:\OPG_Unlearning")
+UNLEARN_ROOT = Path(__file__).resolve().parents[1]
+assert UNLEARN_ROOT.name == "OPG_Unlearning", f"Workspace isolation violation: {UNLEARN_ROOT}"
 FORBIDDEN_EXTS = {
     ".pdf", ".zip", ".tar", ".gz", ".rar", ".7z", ".dcm",
     ".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff",

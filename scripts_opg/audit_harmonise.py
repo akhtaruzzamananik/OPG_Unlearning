@@ -10,7 +10,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 import yaml
 
-UNLEARN_ROOT = Path(r"E:\OPG_Unlearning")
+UNLEARN_ROOT = Path(__file__).resolve().parents[1]
+assert UNLEARN_ROOT.name == "OPG_Unlearning", f"Workspace isolation violation: {UNLEARN_ROOT}"
 
 EXPECTED_CLASS_MAP_SHA256 = "c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af"
 SITE_TO_TRACK = {"A": "TrackA", "B": "TrackB", "C": "TrackC", "D": "TrackD", "E": "TrackE", "F": "TrackF"}

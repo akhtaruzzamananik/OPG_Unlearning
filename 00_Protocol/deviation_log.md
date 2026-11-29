@@ -1,6 +1,6 @@
 # Protocol & Reference Codebase Deviation Log
 
-**Governing Constitution:** [`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md) (`§1.1`, `§1.4`, `Template TU01`)
+**Governing Constitution:** [`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md) (`§1.1`, `§1.5`, `§14.4`–`14.5`, `Template TU01`)
 **Frozen Baselines:**
 1. [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`2026-11-23`, `@Faiza Feroz`)
 2. `00_Protocol/odunlearn_original_snapshot.zip` (untouched upstream code archive)

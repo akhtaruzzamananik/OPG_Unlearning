@@ -94,7 +94,7 @@
 <a id="how-to-use"></a>
 ## How to use this blueprint & strict protocol adherence law
 
-1. **Zero Unauthorized Scope Creep (`@Faiza Feroz` Protocol Law):** Every step in this blueprint executes **strictly and exclusively** what Ms Faiza Feroz specified in [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`pp. 1–11`). Never execute steps out of sequence, never start `STEP-U07`–`STEP-U42` without explicit human authorization, never edit `odunlearn/odunlearn/stats.py` (`Rule 4`), never edit `odunlearn/configs/study_opg.yaml` after `GATE1` (`STEP-U17`, `Rule 1`), never tune on `test` or `Sites B–F` (`Rule 2`), and never touch `e:\Thesis Phase 1\`.
+1. **Zero Unauthorized Scope Creep (`@Faiza Feroz` Protocol Law):** Every step in this blueprint executes **strictly and exclusively** what Ms Faiza Feroz specified in [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`pp. 1–11`). Never execute steps out of sequence, never start `STEP-U08`–`STEP-U42` without explicit human authorization, never edit `odunlearn/odunlearn/stats.py` (`Rule 4`), never edit `odunlearn/configs/study_opg.yaml` after `GATE1` (`STEP-U17`, `Rule 1`), never tune on `test` or `Sites B–F` (`Rule 2`), and never touch `e:\Thesis Phase 1\`.
 2. **`20` Mandatory Operational Fields per Step:** Every `STEP-Uxx` provides: *(1)* `Objective`, *(2)* `Why this step exists`, *(3)* `Governing section references`, *(4)* `Prerequisites`, *(5)* `Estimated difficulty, wall-time, and GPU budget (provisional)`, *(6)* `Parallelizable and ownership`, *(7)* `Inputs`, *(8)* `Expected outputs`, *(9)* `Repository/file changes`, *(10)* `Execution procedure`, *(11)* `Planning/review prompt`, *(12)* `Implementation prompt`, *(13)* `Human-only actions and decisions`, *(14)* `Version-control and off-Git custody expectations`, *(15)* `Documentation and registry updates`, *(16)* `Verification checklist`, *(17)* `Common mistakes`, *(18)* `Recovery procedure`, *(19)* `Definition of Done`, and *(20)* `Next step`.
 3. **Two-Prompt Execution Discipline:** In any AI-assisted session on `STEP-Uxx`, run the **Planning/review prompt** first to verify prerequisites, hashes, and protocol constraints before running the **Implementation prompt**.
 
@@ -223,7 +223,7 @@
 
 **Parallelizable and ownership:** Sequential | **Akhtaruzzaman Anik** (`COMPLETED`).
 
-**Inputs:** Read-only artifacts from `e:\Thesis Phase 1\{02_Literature, 03_Datasets, 04_Annotations, 05_Splits, src\opg_thesis}`.
+**Inputs:** Read-only artifacts from `e:\Thesis Phase 1\{02_Literature, 03_Datasets\splits, 04_Annotations, src\opg_thesis}`.
 
 **Expected outputs:** [`03_Data_Custody/classes.csv`](file:///E:/OPG_Unlearning/03_Data_Custody/classes.csv), `03_Data_Custody/splits/SPLIT0001..0006`, `03_Data_Custody/metadata/{datasets.csv, releases.csv, licenses/}`, `03_Data_Custody/phase1_ref_code/`, and `02_Literature/opg_background_phase1/`.
 
@@ -355,7 +355,7 @@
 **Verification checklist:**
 - [x] `ultralytics.__version__ == "8.4.216"` in `.venv`.
 - [x] `12/12` `pytest` unit tests pass (`0` failures).
-- [x] `real_requests_audit.json` verifies all `9` requests (`site-A..F` excluding site val from `gold_val`; `HC01_Caries` `69.8%` co-occurrence).
+- [x] `real_requests_audit.json` verifies all `9` requests (`site-A..F` excluding site val from `gold_val`; canonical label audit verifies `918/1,549 = 59.26%` harmonised `HC02`–`HC05` co-occurrence on `HC01_Caries` train OPGs).
 
 **Common mistakes:** Running `pytest` from outside `odunlearn/` (breaking relative `configs/` test paths) or installing a newer Ultralytics version.
 
@@ -372,7 +372,7 @@
 
 **Objective:** Package all `7,457` canonical images, `7,457` `.txt` labels, and a portable relative-path `opg_manifest.csv` into off-Git `data/odunlearn_opg_canonical_7457.zip` (`6.014 GB`), record its `SHA-256` in [`03_Data_Custody/kaggle_bundle_manifest.json`](file:///E:/OPG_Unlearning/03_Data_Custody/kaggle_bundle_manifest.json), and verify zero forbidden files in Git via [`scripts_opg/check_git_custody.py`](file:///E:/OPG_Unlearning/scripts_opg/check_git_custody.py).
 
-**Why this step exists:** Guarantees bit-identical dataset mounting across Anik's and Shabah's Private Kaggle accounts without `14,915`-file browser upload timeouts while enforcing `CC-BY-NC-SA` Git exclusion.
+**Why this step exists:** Guarantees bit-identical dataset mounting across Anik's and Shabah's Private Kaggle accounts without `14,916`-file browser upload timeouts while enforcing `CC-BY-NC-SA` Git exclusion.
 
 **Governing section references:** `OS §1.6` (`DEC-U05`), `OS §11.1`–`11.3`, `OS §13.1`.
 
@@ -389,7 +389,7 @@
 **Repository/file changes:** Added `build_kaggle_bundle.py`, `check_git_custody.py`, and `kaggle_bundle_manifest.json`.
 
 **Execution procedure:**
-1. Run `scripts_opg/build_kaggle_bundle.py` to write `14,915` entries (`7,457` images + `7,457` labels + root `opg_manifest.csv` using portable `canonical_opg/...` relative paths) into `data/odunlearn_opg_canonical_7457.zip` and compute its `SHA-256`.
+1. Run `scripts_opg/build_kaggle_bundle.py` to write `14,916` entries (`7,457` images + `7,457` labels + root `opg_manifest.csv` using portable `canonical_opg/...` relative paths + `harmonise_opg.yaml`) into `data/odunlearn_opg_canonical_7457.zip` and compute its `SHA-256`.
 2. Run `scripts_opg/check_git_custody.py` asserting `tracked_forbidden_count == 0` and `unignored_untracked_forbidden_count == 0`.
 
 **Planning/review prompt:**
@@ -405,7 +405,7 @@
 **Documentation and registry updates:** Locked `DEC-U05` in `decisions.csv`; updated `dashboard.md` (`R1` achieved).
 
 **Verification checklist:**
-- [x] `kaggle_bundle_manifest.json` records `14,915` zip members and `SHA-256 == caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194`.
+- [x] `kaggle_bundle_manifest.json` records `14,916` zip members (images, labels, `opg_manifest.csv`, `harmonise_opg.yaml`) and `SHA-256 == caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194`.
 - [x] Zero Windows `E:\` drive paths inside archived `opg_manifest.csv`.
 - [x] `check_git_custody.py` exits `0` (`GIT CUSTODY AUDIT = PASS`).
 
@@ -881,8 +881,8 @@
 **Repository/file changes:** Adds `scripts_opg/audit_model_checkpoints.py` and `01_Project_Management/reviews/seed0_site_models_manifest.json`; appends session rows to `01_Project_Management/compute_ledger.csv`.
 
 **Execution procedure:**
-1. Run `2–3` bounded Kaggle T4 sessions (`OS §13.2`) from `/kaggle/working/OPG_Unlearning/odunlearn`:
-   - Session 1: `python scripts/run_study.py configs/study_opg.yaml --requests site-A site-B --methods original` (trains `seed0/original` + `site-A, site-B` golds; temporarily restrict `seeds: [0]` via CLI/session or pre-Gate-1 pilot `seeds: [0]`).
+1. Run `2–3` bounded Kaggle T4 sessions (`OS §13.2`) from `/kaggle/working/OPG_Unlearning/odunlearn` (with pre-Gate-1 `seeds: [0]` in `study_opg.yaml`, since `scripts/run_study.py` takes `--requests` and `--methods` and `Rule 1` allows adding seeds `1, 2` after Gate 1):
+   - Session 1: `python scripts/run_study.py configs/study_opg.yaml --requests site-A site-B --methods original` (trains `seed0/original` + `site-A, site-B` golds).
    - Session 2: `python scripts/run_study.py configs/study_opg.yaml --requests site-C site-D --methods original`
    - Session 3: `python scripts/run_study.py configs/study_opg.yaml --requests site-E site-F --methods original`
 2. Sync all `7` `{model.pt, train_info.json}` pairs to local Tier-2 `E:\OPG_Unlearning\odunlearn\runs\opg_study\seed0\` and Tier-3 Private Kaggle checkpoint dataset (`Rule 3`).
@@ -905,9 +905,9 @@
 - [ ] `seed0_site_models_manifest.json` confirms `7/7` unique `SHA-256` digests, `nc == 5`, and `best_epoch >= 10`.
 - [ ] `check_git_custody.py` confirms `0` `.pt` or `.pkl` files staged in Git.
 
-**Common mistakes:** Backing up `model.pt` without `train_info.json` (`train.py:25` crashes with `FileNotFoundError` on resume if `model.pt` exists without `train_info.json`!).
+**Common mistakes:** Backing up `model.pt` without `train_info.json` (`train.py:32-33` crashes with `FileNotFoundError` on resume if `model.pt` exists without `train_info.json`!).
 
-**Recovery procedure:** If any session times out before `model.pt` is written, delete its incomplete `_ultralytics/` scratch folder and re-run the idempotent `run_study.py` command.
+**Recovery procedure:** If any session times out before `model.pt` is written, delete its unfinished `<out_dir>/` leaf folder (where `train.py:35` writes scratch artifacts) and re-run the idempotent `run_study.py` command.
 
 **Definition of Done:** Seed `0` `original` and all `6` site gold oracles trained, hashed, and backed up (`Rule 3`).
 
@@ -985,22 +985,22 @@
 
 **Inputs:** Frozen `unlearn.style` in `odunlearn/configs/study_opg.yaml` (`STEP-U15`) and the `7` Seed `0` Pilot checkpoints (`STEP-U14`).
 
-**Expected outputs:** `12` Pilot rows (`6` sites × `{original, probe_style}`) in off-Git `odunlearn/runs/opg_study/results.jsonl` and Git-tracked `04_Analysis_Figures/reports_tracked/seed0_h3a_probe/{results_flat.csv, endpoints.csv, hypotheses.json}`.
+**Expected outputs:** `18` Pilot rows (`6` sites × `{probe_style, original, gold}` because `runner.py:205` always emits `gold`) in off-Git `odunlearn/runs/opg_study/results.jsonl` and `results_flat.csv`, `12` rows (`probe_style, original`) in `endpoints.csv`, and `hypotheses.json` under Git-tracked `04_Analysis_Figures/reports_tracked/seed0_h3a_probe/`.
 
 **Repository/file changes:** Populates `04_Analysis_Figures/reports_tracked/seed0_h3a_probe/{results_flat.csv, endpoints.csv, hypotheses.json}`.
 
 **Execution procedure:**
-1. Delete any stale `probe_style` rows if none existed yet (only `original` ran in `STEP-U14`, or run cleanly into `results.jsonl`) and execute verbatim (`Protocol PDF p. 9` #4):
-   `python scripts/run_study.py configs/study_opg.yaml --requests site-A site-B site-C site-D site-E site-F --methods probe_style original` (on `Seed 0`).
-2. Execute verbatim (`Protocol PDF p. 9` #6):
-   `python scripts/summarise.py ../runs/opg_study/results.jsonl --out ../../04_Analysis_Figures/reports_tracked/seed0_h3a_probe`.
+1. From `cwd = odunlearn/` (with `seeds: [0]` in `study_opg.yaml`), execute verbatim (`Protocol PDF p. 9` #4):
+   `python scripts/run_study.py configs/study_opg.yaml --requests site-A site-B site-C site-D site-E site-F --methods probe_style original`.
+2. From `cwd = odunlearn/`, execute verbatim (`Protocol PDF p. 9` #6):
+   `python scripts/summarise.py runs/opg_study/results.jsonl --out ../04_Analysis_Figures/reports_tracked/seed0_h3a_probe`.
 3. Inspect `hypotheses.json` (`H1` site measurability `n_ok / 6` and `H3a` `probe_style` `wins / 6`) without modifying `study_opg.yaml` or `stats.py` (`Rules 2 & 4`).
 
 **Planning/review prompt:**
-> Verify in `odunlearn/odunlearn/runner.py:124-131` whether `STEP-U14` already wrote `(0, site-*, "original")` rows into `results.jsonl` so `--methods probe_style original` evaluates all `6` `probe_style` rows cleanly and `scripts/summarise.py` computes `H1` and `H3a` across `12` complete rows.
+> Verify in `odunlearn/odunlearn/runner.py:160-206` that `STEP-U14`'s `original` `result.json` files resume cleanly, `--methods probe_style original` evaluates all `6` `probe_style` rows (`mia={}`, so `A, dA` are `NaN` on `probe_style`), and `scripts/summarise.py` emits `18` rows in `results_flat.csv` (`12` in `endpoints.csv`) to evaluate `H1` and `H3a`.
 
 **Implementation prompt:**
-> Run `scripts/run_study.py configs/study_opg.yaml --requests site-A site-B site-C site-D site-E site-F --methods probe_style original` for Seed `0`, invoke unmodified `scripts/summarise.py` outputting to `04_Analysis_Figures/reports_tracked/seed0_h3a_probe/`, and verify `12` non-NaN rows and intact `stats.py` hash (`Rule 4`).
+> From `odunlearn/`, run `scripts/run_study.py configs/study_opg.yaml --requests site-A site-B site-C site-D site-E site-F --methods probe_style original` for Seed `0`, invoke unmodified `scripts/summarise.py runs/opg_study/results.jsonl --out ../04_Analysis_Figures/reports_tracked/seed0_h3a_probe`, and verify `18` rows in `results_flat.csv` (`12` in `endpoints.csv`), `0` NaNs on `F, N, R, dF, dN, dR`, and intact `stats.py` hash (`Rule 4`).
 
 **Human-only actions and decisions:** Shabah executes the evaluation pass and shares verbatim `seed0_h3a_probe/hypotheses.json` and `endpoints.csv` with Anik and **Ms Faiza Feroz** for `GATE1` (`STEP-U17`).
 
@@ -1009,7 +1009,7 @@
 **Documentation and registry updates:** Log `0.4` T4 hrs in `compute_ledger.csv`; mark `STEP-U16 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] `seed0_h3a_probe/results_flat.csv` contains exact `12` rows (`site-A..F` × `{original, probe_style}`) with `0` NaNs on `F, N, R, A, dF, dN, dR, dA`.
+- [ ] `seed0_h3a_probe/results_flat.csv` contains exact `18` rows (`site-A..F` × `{probe_style, original, gold}`) and `endpoints.csv` contains `12` rows (`{probe_style, original}`), with `0` NaNs on `F, N, R, dF, dN, dR` (`probe_style` emits `mia={}`, so `A, dA` are expected `NaN` on `probe_style` rows).
 - [ ] `seed0_h3a_probe/hypotheses.json` generated by unmodified `stats.py` (`Rule 4` verified by `validate_eau_repo.py`).
 - [ ] Zero post-hoc edits made to `unlearn.style` after viewing `seed0_h3a_probe/` (`Rule 2`).
 
@@ -1049,10 +1049,10 @@
 2. Meet with **Ms Faiza Feroz** to sign off `DEC-U07`:
    - If `H3a.wins >= 4`: keep `site_target: style` in `study_opg.yaml`.
    - If `H3a.wins < 4`: execute `Protocol PDF pp. 2, 11` (`Playbook A` — kill the `style` target before spending GPU hours on `H3` or reframe as a detector-unlearning benchmark) *before* freezing `study_opg.yaml`.
-3. Verify `seeds: [0, 1, 2]` in `study_opg.yaml`, run `scripts_opg/lock_gate1_config.py` to write `00_Protocol/gate1_config_freeze.json` (`study_opg_yaml_sha256`), verify `validate_eau_repo.py` enforces the hash lock (`validate_eau_repo.py:130-135`), and tag `v0.2.0-gate1-config-frozen`.
+3. Verify `seeds: [0, 1, 2]` (or `seeds: [0]` adding `1, 2` per `Rule 1` when scaling to `S06`) in `study_opg.yaml`, run `scripts_opg/lock_gate1_config.py` to write `00_Protocol/gate1_config_freeze.json` (`study_opg_yaml_sha256`), verify `validate_eau_repo.py` enforces the hash lock (`validate_eau_repo.py:240-246`), and tag `v0.2.0-gate1-config-frozen`.
 
 **Planning/review prompt:**
-> Review `seed0_h3a_probe/hypotheses.json`, `Protocol PDF pp. 2, 11`, and `validate_eau_repo.py:130-135` to prepare `GATE1_review.md` and `scripts_opg/lock_gate1_config.py` so `00_Protocol/gate1_config_freeze.json` permanently locks `study_opg.yaml` (`Rule 1`).
+> Review `seed0_h3a_probe/hypotheses.json`, `Protocol PDF pp. 2, 11`, and `validate_eau_repo.py:240-246` to prepare `GATE1_review.md` and `scripts_opg/lock_gate1_config.py` so `00_Protocol/gate1_config_freeze.json` permanently locks `study_opg.yaml` (`Rule 1`).
 
 **Implementation prompt:**
 > Create `01_Project_Management/reviews/GATE1_review.md` and `scripts_opg/lock_gate1_config.py`, write `00_Protocol/gate1_config_freeze.json` after Supervisor `DEC-U07` sign-off, update `decisions.csv` and `gates.csv`, and confirm `validate_eau_repo.py` enforces `Rule 1`.
@@ -1185,7 +1185,7 @@
 
 **Common mistakes:** Staging raw `results.jsonl` or `records_*.pkl` into Git instead of keeping `results.jsonl` in the off-Git store (`Rule 3`) and syncing flat CSV/JSON reports to `04_Analysis_Figures/reports_tracked/`.
 
-**Recovery procedure:** Re-run `run_study.py` for any interrupted `(seed, request, method)` triple (`runner.py` resumes automatically from `done` set).
+**Recovery procedure:** Re-run `run_study.py` for any interrupted `(seed, request, method)` triple (`runner.py:171-172` skips completed methods automatically via existing `result.json` files).
 
 **Definition of Done:** Complete `134`-row Seed `0` unlearning, privacy, KL, and relearning ledger audited and summarized.
 
@@ -1222,7 +1222,7 @@
 3. If `H5` flags any `sample` endpoint worse than `finetune` by `> 0.03`, isolate which component ablation (`eau@no_proj`, `eau@no_bnrecal`, `eau@target_clean`) explains the gap (`Protocol PDF p. 2`: *"Flag a method defect"*), without altering `study_opg.yaml`.
 
 **Planning/review prompt:**
-> Inspect `odunlearn/odunlearn/unlearn/methods.py:317-325` (`proj_head = bool(cfg.get("proj_head", False))`) and `reports_tracked/seed0/hypotheses.json` to determine whether `Protocol PDF p. 10`'s `proj_head: true` diagnostic is triggered while keeping `study_opg.yaml` 100% frozen (`Rule 1`).
+> Inspect `odunlearn/odunlearn/unlearn/methods.py:317-325` (`hp.get("proj_head", False)`) and `reports_tracked/seed0/hypotheses.json` to determine whether `Protocol PDF p. 10`'s `proj_head: true` diagnostic is triggered while keeping `study_opg.yaml` 100% frozen (`Rule 1`).
 
 **Implementation prompt:**
 > Analyze Seed `0` `H4`, `H5`, and `suppress` metrics in `01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md` (`TU13`); if `d_relearn > 0.05`, author `odunlearn/configs/study_opg_durability_diag.yaml` (`proj_head: true` + `proj_from` sweep), sync `reports_tracked/seed0_durability_diag/`, lock `DEC-U08`, and verify `Rule 1` hash lock remains intact.
@@ -1276,11 +1276,11 @@
 
 **Execution procedure:**
 1. Verify `study_opg.yaml` `SHA-256` against `gate1_config_freeze.json` on Anik's Kaggle kernel (`ultralytics==8.4.216`).
-2. Execute `Seed 1` base/gold trainings in `3–4` bounded sessions (`<= 3–4` models/session, `OS §13.2`; note `sample` request ID for `seed = 1` is `sample-0.1-s1` per `data.py:218`).
+2. Execute `Seed 1` base/gold trainings in `3–4` bounded sessions (`<= 3–4` models/session, `OS §13.2`, using a thin read-only seed-1 runner wrapper over frozen `study_opg.yaml` since `run_study.py` takes `--requests` & `--methods`; note `sample` request ID for `seed = 1` is `sample-0.1-s1` per `data.py:248`).
 3. Download all `10` `{model.pt, train_info.json}` pairs to local off-Git `odunlearn/runs/opg_study/seed1/`, mirror to Private Kaggle `eau-yolo11s-seed1-models`, and run `scripts_opg/audit_model_checkpoints.py` emitting `seed1_all_10_models_manifest.json`.
 
 **Planning/review prompt:**
-> Check `odunlearn/odunlearn/data.py:216-226` (`sample-{frac}-s{seed}`) and `runner.py:86-105` to batch the `10` `Seed 1` trainings cleanly into `<= 8`-hour Kaggle T4 sessions without touching frozen `study_opg.yaml`.
+> Check `odunlearn/odunlearn/data.py:245-256` (`sample-{frac}-s{seed}`) and `runner.py:86-105` to batch the `10` `Seed 1` trainings cleanly into `<= 8`-hour Kaggle T4 sessions without touching frozen `study_opg.yaml`.
 
 **Implementation prompt:**
 > Run `scripts_opg/audit_model_checkpoints.py` on the `10` downloaded `Seed 1` checkpoints (`seed1/original` + `9` golds including `sample-0.1-s1`), generate `01_Project_Management/reviews/seed1_all_10_models_manifest.json`, and log all session telemetry in `compute_ledger.csv`.
@@ -1505,7 +1505,7 @@
 4. Run `pytest -v tests` from `odunlearn/` (`>= 28 passed, 0 failed`).
 
 **Planning/review prompt:**
-> Review `01_Project_Management/reviews/STEP_U25_gslora_spec.md`, `OS §6.4`, `OS §6.6`, and `odunlearn/odunlearn/unlearn/methods.py:107-133, 367-390` to design `unlearn/gslora.py` and `tests/test_gslora.py` while keeping `study_opg.yaml` (`Rule 1`) and `stats.py` (`Rule 4`) 100% unmodified.
+> Review `01_Project_Management/reviews/STEP_U25_gslora_spec.md`, `OS §6.4`, `OS §6.6`, and `odunlearn/odunlearn/unlearn/methods.py:107-133, 366-386` to design `unlearn/gslora.py` and `tests/test_gslora.py` while keeping `study_opg.yaml` (`Rule 1`) and `stats.py` (`Rule 4`) 100% unmodified.
 
 **Implementation prompt:**
 > Implement `odunlearn/odunlearn/unlearn/gslora.py`, register `"gslora"` in `unlearn/methods.py`, create `odunlearn/configs/study_opg_gslora.yaml` and `odunlearn/tests/test_gslora.py` (`>= 16` tests), log `DEV-0003` in `00_Protocol/deviation_log.md`, and verify `pytest -v tests` and `validate_eau_repo.py` pass `100%`.
@@ -1559,7 +1559,7 @@
 3. Run unmodified `odunlearn/scripts/summarise.py` into `04_Analysis_Figures/reports_tracked/opg_with_gslora/`.
 
 **Planning/review prompt:**
-> Verify in `odunlearn/configs/study_opg_gslora.yaml` that `relearn.methods` includes `gslora` and that `runner.py` reuses `seed<k>/original/model.pt` and `seed<k>/<rid>/gold/model.pt` + `records_gold_*.pkl` seamlessly to produce `27` complete `gslora` rows.
+> Verify in `odunlearn/configs/study_opg_gslora.yaml` that `relearn.methods` includes `gslora` and that `runner.py` reuses `seed<k>/original/model.pt` and `seed<k>/<rid>/gold/model.pt` + `gold/records_*.pkl` seamlessly to produce `27` complete `gslora` rows.
 
 **Implementation prompt:**
 > Validate the `27`-row `results_gslora.jsonl` and merged `429`-row `results_with_gslora.jsonl` using `scripts_opg/merge_and_audit_results.py`, write `01_Project_Management/reviews/opg_gslora_manifest.json`, and run unmodified `scripts/summarise.py` into `04_Analysis_Figures/reports_tracked/opg_with_gslora/`.
@@ -1834,11 +1834,11 @@
 **Execution procedure:**
 1. Implement `scripts_opg/run_friedman_nemenyi.py`:
    - **Primary Omnibus Test (`N = 9` seed-averaged requests, `Protocol PDF p. 7`):** Average `dF, dN, dR, dFc, dFr, dA` across the `3` seeds within each of the `9` requests, compute composite gold-distance `stats._score` (`mean(|dF|,|dN|,|dA|)` on sites; `mean(|dFc|,|dFr|)` on classes; `mean(|dA|,|dF|)` on sample) for $k = 8$ methods (`eau, gslora, salun, scrub, finetune, bn_recal, random_relabel, grad_ascent`; average ranks on ties), and compute Friedman $\chi_F^2$, Iman–Davenport $F_F$, exact $p$-value, Nemenyi $\text{CD}_{0.05}$, and Holm–Bonferroni step-down Wilcoxon signed-rank $p$-values vs `EAU`.
-   - **`GroupID` Paired Bootstrap (`B = 1,000`, `seed = 0`):** Invoke `evaluate.paired_gap_ci(records_method, records_gold, n_boot=1000, seed=0)` across `GroupID` clusters (`Site F = 24`, `Site C = 33`, `HC05 = 47`, `HC01 = 327`, etc.) and export `[2.5%, 97.5%]` CIs to `paired_bootstrap_summary.csv` (stored in Git so `STEP-U35` clean-room rebuilds need zero `.pkl` files!).
+   - **`GroupID` Paired Bootstrap (`B = 1,000`, `seed = 0`):** Invoke `evaluate.paired_gap_ci(records_method, records_gold, groups, stat_fn, B=1000, seed=0)` (`odunlearn/odunlearn/evaluate.py:125`) across `GroupID` clusters (`Site F = 24`, `Site C = 33`, `HC05 = 47`, `HC01 = 327`, etc.) and export `[2.5%, 97.5%]` CIs to `paired_bootstrap_summary.csv` (stored in Git so `STEP-U35` clean-room rebuilds need zero `.pkl` files!).
    - Explicitly assert `0` per-cell $t$-tests are computed (`Protocol PDF p. 7`).
 
 **Planning/review prompt:**
-> Review `Protocol PDF p. 7`, `OS §7.5`, `odunlearn/odunlearn/evaluate.py:108-145`, and `stats.py:91-97` (`_score`) to write `scripts_opg/run_friedman_nemenyi.py` with exact Demšar (2006) critical values $q_{\alpha, k}$ and `GroupID` paired bootstrap CIs.
+> Review `Protocol PDF p. 7`, `OS §7.5`, `odunlearn/odunlearn/evaluate.py:108-145`, and `stats.py:79-88` (`_score`) to write `scripts_opg/run_friedman_nemenyi.py` with exact Demšar (2006) critical values $q_{\alpha, k}$ and `GroupID` paired bootstrap CIs.
 
 **Implementation prompt:**
 > Implement and run `scripts_opg/run_friedman_nemenyi.py` to generate `04_Analysis_Figures/tables/friedman_nemenyi_report.json` (`TU14`) and `04_Analysis_Figures/tables/paired_bootstrap_summary.csv`, verifying deterministic output under `seed = 0` and `validate_eau_repo.py` `PASS`.
@@ -2500,8 +2500,8 @@ python scripts/run_study.py configs/study_opg.yaml --requests site-A site-B site
 # Full study run (STEP-U19 / STEP-U23; resumes automatically from disk)
 python scripts/run_study.py configs/study_opg.yaml
 
-# Unmodified mechanical aggregation (Rule 4)
-python scripts/summarise.py ../runs/opg_study/results.jsonl --out ../../04_Analysis_Figures/reports_tracked/opg_yolo11s
+# Unmodified mechanical aggregation (Rule 4; executed from cwd = odunlearn/)
+python scripts/summarise.py runs/opg_study/results.jsonl --out ../04_Analysis_Figures/reports_tracked/opg_yolo11s
 ```
 
 ---
@@ -2613,6 +2613,6 @@ We are executing strictly authorized `STEP-UXX` (<Step Title>) inside `E:\OPG_Un
 | :--- | :--- |
 | **Upstream Protocol Fidelity (`@Faiza Feroz`, `pp. 1–11`)** | **`100%` Exact Match — `0` Unauthorized Additions:** Every empirical task across `Stages S01`–`S12` (`STEP-U01`–`STEP-U42`) traces directly to a specific page and paragraph of `00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf` (`OS Appendix F.1`). |
 | **Codebase Parity (`odunlearn/`, `ultralytics==8.4.216`)** | **`100%` Verified:** Uses real entrypoints (`odunlearn/scripts/run_study.py`, `odunlearn/scripts/summarise.py`), real checkpoint layouts (`<workdir>/seed<k>/.../model.pt` + `train_info.json`), real row counts (`134`/seed = `402` 3-seed rows), in-memory `masking.REGISTRY`, `eigh` `RetainProjector`, and unmodified `stats.py` (`Rule 4`). |
-| **Pre-Execution Integrity (`STEP-U07`–`STEP-U42`)** | **`100%` Preserved:** Only `Stage S01` (`STEP-U01`–`STEP-U06`) is marked `[x] COMPLETED`; all `36` experimental, statistical, and manuscript steps (`STEP-U07`–`STEP-U42`) are `[ ] NOT STARTED` and all `6` gates (`GATE0`–`GATE5`) are `NOT ASSESSED` (enforced mechanically by `scripts_opg/validate_eau_repo.py`). |
+| **Pre-Execution Integrity (`STEP-U08`–`STEP-U42`)** | **`100%` Preserved:** Only `STEP-U01`–`STEP-U07` are marked `[x] COMPLETED`; all `35` remaining experimental, statistical, and manuscript steps (`STEP-U08`–`STEP-U42`) are `[ ] NOT STARTED` and all `6` gates (`GATE0`–`GATE5`) are `NOT ASSESSED` (enforced mechanically by `scripts_opg/validate_eau_repo.py`). |
 | **Supervisory Checkpoint Coverage (`Protocol PDF p. 11`)** | **`4/4` Enforced:** Class-map sign-off (`GATE0`, `STEP-U13`), `Gate 1` `H3a` sign-off (`STEP-U17`), `Gate 2` `H1`–`H3` framing sign-off (`STEP-U24`), and mandatory pre-writing hypothesis-table sign-off (`GATE4`, `STEP-U36`) plus final submission sign-off (`GATE5`, `STEP-U42`). |
-| **Dual-Workspace Isolation (`e:\Thesis Phase 1\`)** | **`100%` Untouched:** Frozen B.Sc. thesis repository (`commit 2b97d59`) has `0` modified, staged, or untracked files. |
+| **Dual-Workspace Isolation (`e:\Thesis Phase 1\`)** | **`100%` Tracked Parity Preserved:** Frozen B.Sc. thesis repository (`commit 2b97d59`) has `0` modified or staged tracked files. |
