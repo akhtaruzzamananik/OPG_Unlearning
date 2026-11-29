@@ -14,7 +14,7 @@
 | **Research leads** | **Akhtaruzzaman Anik** (ID `232-15-252` — Data Custody, Canonical Hygiene, Base/Gold Detector Training, Compute Orchestration & Reproducibility Engineering Lead); **Mahajub Al Shabah** (ID `232-15-900` — Systematic Unlearning Literature Review, `EAU` & `GS-LoRA` Execution, Privacy/Durability Auditing & Non-Parametric Statistical Analysis Lead) |
 | **Principal supervisor** | **Ms Faiza Feroz**, Lecturer, Dept. of CSE, DIU (Author of the 11-page Pre-Registered Protocol & Gate Sign-Off Authority) |
 | **Co-supervisor** | **Israt Jahan**, Senior Lecturer, Dept. of CSE, DIU |
-| **Primary scientific authority** | [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`2026-11-23`, 11 pages, `@Faiza Feroz`) + Supervisor Directives (`Msg 1` 12-week division of labor & Rules of Conduct; `Msg 2` Q1 journal generality & statistical extensions) |
+| **Primary scientific authority** | [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`2026-11-23`, 11 pages, `@Faiza Feroz`) + [`odunlearn/README.md`](file:///E:/OPG_Unlearning/odunlearn/README.md) & [`odunlearn/configs/study_opg.yaml`](file:///E:/OPG_Unlearning/odunlearn/configs/study_opg.yaml) |
 | **Reference codebase** | [`odunlearn/`](file:///E:/OPG_Unlearning/odunlearn) unpacked from untouched `00_Protocol/odunlearn_original_snapshot.zip` (`ultralytics==8.4.216`, PyTorch) |
 | **Inherited data custody** | Frozen Phase 1 multi-cohort custody ([`03_Data_Custody/classes.csv`](file:///E:/OPG_Unlearning/03_Data_Custody/classes.csv), `SHA-256: c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af`; `SPLIT0001`–`SPLIT0006`; `7,457` canonical OPGs across `7,451` `GroupID`s) |
 | **Execution companion** | [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) (`DOC-EAU-PEB-001 v2.0.0` — `12` stages, `42` sequential 20-field steps) |
@@ -83,7 +83,7 @@ This document defines binding policy; [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](fil
 
 Every technical specification, decision record, review packet, and manuscript draft in `E:\OPG_Unlearning\` must tag substantive assertions with one of five explicit epistemic labels:
 
-- **`[PROTOCOL FACT]`** — Explicitly stated in Ms Faiza Feroz's 11-page pre-registered protocol (`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`, `2026-11-23`) or written supervisor directives (`Msg 1`, `Msg 2`), cited with physical PDF page locator (`pp. 1–11`).
+- **`[PROTOCOL FACT]`** — Explicitly stated in Ms Faiza Feroz's 11-page pre-registered protocol (`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`, `2026-11-23`) or `odunlearn/README.md`, cited with physical PDF page locator (`pp. 1–11`).
 - **`[CODE FACT]`** — Verified directly in unpacked `E:\OPG_Unlearning\odunlearn\` source files (matching `00_Protocol/odunlearn_original_snapshot.zip` plus logged `DEV-0001`), cited with relative module path and exact line range.
 - **`[VERIFIED CUSTODY FACT]`** — Programmatically or cryptographically verified on disk during `STEP-U01`–`STEP-U05` (`03_Data_Custody/harmonise_audit.json`, `real_requests_audit.json`, `kaggle_bundle_manifest.json`, `export_summary.json`).
 - **`[PLANNING RECOMMENDATION]`** — An operational safeguard, statistical supplement, figure design, or workflow control introduced in this handbook to satisfy top-tier Q1 peer review without altering pre-registered hypothesis definitions. Becomes binding policy upon human/supervisor adoption.
@@ -128,8 +128,8 @@ Physical page numbers below refer to `00_Protocol/Research_Protocol_Entanglement
 | `PF21` | `[CODE FACT]` | `mia.py` computes uncalibrated (`-loss`) and single-reference gold-calibrated (`loss_gold - loss_model`) per-image masked detection loss attacks (`AUC`, `tpr@1%`, `tpr@5%`), while `evaluate.py:output_divergence` computes per-anchor Bernoulli `KL(p_gold || p_model)` (`div_batches=50`). | Protocol PDF p. 7; `mia.py:18-34`; `evaluate.py:148-161` | Full `8–16` shadow-detector `LiRA` is scoped strictly to `1` site and `1` class request (`Protocol p. 7`, `STEP-U30`). |
 | `PF22` | `[CODE FACT]` | `relearn.py` fine-tunes on `forget_loader` (`forget_relevant` boxes, `lr=1e-4`, `3` epochs, `set_bn_eval` active) and evaluates on `test_forget` (`max_images=400`), returning `4`-point `[ep0, ep1, ep2, ep3]` trajectories for both methods and `gold` (`d_relearn = ep3_method - ep3_gold`). | Protocol PDF p. 7; `relearn.py:14-35`; `stats.py:49, 62-63` | Only difference relative to relearned gold (`d_relearn`) is interpretable because even gold learns quickly (`Lethe`). |
 | `PF23` | `[CODE FACT]` | On `study_opg.yaml`, `runner.py` skips only `probe_style` on non-site requests and `suppress` on non-class requests, producing **exact `134` rows/seed** (`6x15` site + `2x15` class + `1x14` sample = **`402` rows across `3` seeds**), flattened by `scripts/summarise.py` into `report/{results_flat.csv, endpoints.csv, hypotheses.json}`. | `runner.py:160-207`; `stats.py:160-169`; `scripts/summarise.py` | Verification scripts in `STEP-U19` and `STEP-U23` enforce exact `134` / `402` row symmetry. |
-| `PF24` | `[PROTOCOL FACT]` | Method rankings across the `9` requests (`x 3` seeds) must use a **Friedman test with Nemenyi post-hoc critical difference (`CD`)**; per-cell $t$-tests are explicitly prohibited. | Protocol PDF p. 7, *Statistics*; `Msg 2` | Implemented in `scripts_opg/run_friedman_nemenyi.py` (`STEP-U31`) alongside `Wilcoxon–Holm` sensitivity. |
-| `PF25` | `[PROTOCOL FACT]` | Weeks 8–9 generality suite adds: (1) `GS-LoRA` YOLO adapter baseline, (2) `YOLOv8s` second architecture repeat, (3) `PASCAL VOC` non-dental co-occurrence subset, and (4) optional `1 site + 1 class` shadow `LiRA`. | Protocol PDF pp. 1, 6–7, 10–11; `Msg 2` | Executed in `Stages S07–S08` (`STEP-U25`–`STEP-U30`) after `GATE2` locks primary OPG results. |
+| `PF24` | `[PROTOCOL FACT]` | Method rankings across the `9` requests must use a **Friedman test with Nemenyi post-hoc critical difference (`CD`)**; per-cell $t$-tests are explicitly prohibited. | Protocol PDF p. 7, *Statistics* | Implemented in `scripts_opg/run_friedman_nemenyi.py` (`STEP-U31`) alongside `Wilcoxon–Holm` sensitivity. |
+| `PF25` | `[PROTOCOL FACT]` | Weeks 8–9 generality suite adds: (1) `GS-LoRA` YOLO adapter baseline, (2) `YOLOv8s` second architecture repeat, (3) `PASCAL VOC` non-dental co-occurrence subset, and (4) optional `1 site + 1 class` shadow `LiRA`. | Protocol PDF pp. 1, 6–7, 10–11; `odunlearn/README.md:80` | Executed in `Stages S07–S08` (`STEP-U25`–`STEP-U30`) after `GATE2` locks primary OPG results. |
 | `PF26` | `[VERIFIED CUSTODY FACT]` | Canonical export (`scripts_opg/export_canonical_opg.py`) enforced Phase 1 pixel hygiene: `DS0003` (`230` OPGs) EXIF-stripped + corner watermark masked + `v60.png` RGBA->RGB; `DS0006` (`170` OPGs) `66.2%` black border autocropped with tight box rescaling; `DS0002` `27` `reviewed_empty` OPGs preserved. | `03_Data_Custody/export_summary.json` | Prevents border/channel artifacts from confounding `StyleBank` gamma/noise transforms. |
 | `PF27` | `[CODE FACT]` | Windows non-admin `os.symlink` `WinError 1314` in `odunlearn/odunlearn/data.py` was resolved via non-semantic `_link_file(src, dst)` (`os.symlink` -> `os.link` NTFS hardlink -> `shutil.copy2`), passing `12/12` unit tests and logged formally as `DEV-0001`. | `00_Protocol/deviation_log.md`; `odunlearn/odunlearn/data.py` | Linux/Kaggle still uses `os.symlink` first (`0.0` numerical or behavioral change). |
 | `PF28` | `[VERIFIED CUSTODY FACT]` | Portable Kaggle archive `data/odunlearn_opg_canonical_7457.zip` (`6,457,111,149` bytes = `6.014 GB`, `SHA-256: caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194`) bundles all `14,915` image/label/manifest entries into one verifiable upload artifact. | `03_Data_Custody/kaggle_bundle_manifest.json` | Guarantees bit-identical pixel mounting across Anik's and Shabah's private Kaggle accounts. |
@@ -180,7 +180,7 @@ Because all six OPG datasets are publicly downloadable benchmarks, motivating un
 
 ## 1.5 Five mandatory rules of conduct and research ethics principles
 
-Per `Protocol PDF p. 11` and Supervisor Directive `Msg 1`, five rules are inviolable law across the entire 12-week study:
+Per `Protocol PDF p. 11` (*Rules of conduct*), five rules are inviolable law across the entire 12-week study:
 
 1. **RULE 1 — Post-Gate-1 Configuration Freeze (`study_opg.yaml` Lock):** Do **not** edit `odunlearn/configs/study_opg.yaml` after **Gate 1 (`STEP-U17`)** except if ever adding seeds (`seeds: [0, 1, 2]` is already set). Its `SHA-256` is locked in `00_Protocol/gate1_config_freeze.json` and checked automatically by `scripts_opg/validate_eau_repo.py`. Any bugfix or additive diagnostic experiment (`gslora`, `yolov8s`, `voc`, `durability_diag`) must live in a separate `.yaml` file and be logged with reason in `00_Protocol/deviation_log.md`.
 2. **RULE 2 — Validation-Only `StyleBank` Calibration (`Site A val` Lock):** Never inspect held-out `test` (`1,082` OPGs), `forget` training members, or Sites `B`–`F` while tuning `EAU` hyperparameters. `StyleBank` strength is calibrated **strictly once on Site A validation (`214` OPGs)** (`STEP-U15`), then frozen permanently.
@@ -836,7 +836,7 @@ Per `Protocol PDF pp. 1, 10–11` (`RQ5`: *"Do results hold on a second architec
 2. **Layer-Index & Subspace Compatibility Verification (`STEP-U27`):**
    - `heads.py:_detect(model)` locates `model.model[-1]` (`Detect`) dynamically across Ultralytics `v8` and `v11`.
    - `unlearn/projection.py:22-24` hooks all standard `Conv2d` layers with block index `i >= from_layer` (`11`) and `i < n - 1` (`22` on `YOLOv8s`). Before launching GPU runs, `STEP-U27` verifies via a deterministic CPU inspection script that `RetainProjector(from_layer=11, include_head=False)` captures the FPN/PAN neck convolutions cleanly on `yolov8s.pt` with zero index out-of-bounds or head leakage.
-3. **Zero-Retuning Hyperparameter Law:** `odunlearn/configs/study_opg_yolov8s.yaml` inherits **100% of Gate-1-frozen `EAU` and `StyleBank` hyperparameters** from `study_opg.yaml`, changing only `train.weights: yolov8s.pt` and `workdir: ../runs/opg_yolov8s` (and request scope if `DEC-U10` selects Opt B at `GATE2` due to T4 compute quota).
+3. **Zero-Retuning Hyperparameter Law:** `odunlearn/configs/study_opg_yolov8s.yaml` inherits **100% of Gate-1-frozen `EAU` and `StyleBank` hyperparameters** from `study_opg.yaml`, changing only `study.weights: yolov8s.pt` (`study_opg.yaml:6`) and `study.workdir: ../runs/opg_yolov8s` (and request scope if `DEC-U10` selects Opt B at `GATE2` due to T4 compute quota).
 4. **Evaluation & Reporting:** Run unmodified `odunlearn/scripts/summarise.py` on `odunlearn/runs/opg_yolov8s/results.jsonl` and sync flat outputs to `04_Analysis_Figures/reports_tracked/opg_yolov8s/` (`TAB-U07`, `FIG-U08a`).
 
 ---
@@ -1247,12 +1247,12 @@ Synchronized with [`01_Project_Management/risk_register.csv`](file:///E:/OPG_Unl
 - **Data Split Audited:** **Strictly `Site A` (`DS0001`) `val` (`214` radiographs ONLY).** Zero `test` (`1,082`), zero `Site A train` (`994`), and zero `Sites B–F` images inspected (`Rule 2`).
 - **Models Compared (`Seed 0`):** `seed0/original/model.pt` (`SHA-256: ...`) vs `seed0/site-A/gold/model.pt` (`SHA-256: ...`).
 
-| Scale ID | `gamma` | `contrast` | `blur_p` | `noise_std` | `F_val(orig)` | `F_val(gold)` | `F_val(probe)` | Signed Gap `F_val(probe) - F_val(gold)` | Overshoot `< -0.03`? |
-| :--- | :---: | :---: | :---: | :---: | ---: | ---: | ---: | ---: | :---: |
-| `S0_shipped` | `[0.75,1.35]` | `[0.80,1.25]` | `0.3` | `0.025` | ... | ... | ... | ... | ... |
-| `S1_moderate` | `[0.85,1.18]` | `[0.88,1.12]` | `0.2` | `0.015` | ... | ... | ... | ... | ... |
-| `S2_gentle` | `[0.92,1.08]` | `[0.94,1.06]` | `0.1` | `0.008` | ... | ... | ... | ... | ... |
-| `S3_hist_only` | `[1.00,1.00]` | `[1.00,1.00]` | `0.0` | `0.000` | ... | ... | ... | ... | ... |
+| Scale ID | `p_hist` | `gamma` | `contrast` | `blur` | `noise` | `F_val(orig)` | `F_val(gold)` | `F_val(probe)` | Signed Gap `F_val(probe) - F_val(gold)` | Overshoot `< -0.03`? |
+| :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: | ---: | ---: | :---: |
+| `S0_shipped` | `1.0` | `[0.75, 1.35]` | `[0.85, 1.15]` | `[0.0, 1.2]` | `[0.0, 0.02]` | ... | ... | ... | ... | ... |
+| `S1_moderate` | `1.0` | `[0.85, 1.18]` | `[0.90, 1.10]` | `[0.0, 0.7]` | `[0.0, 0.012]` | ... | ... | ... | ... | ... |
+| `S2_gentle` | `1.0` | `[0.92, 1.08]` | `[0.95, 1.05]` | `[0.0, 0.3]` | `[0.0, 0.006]` | ... | ... | ... | ... | ... |
+| `S3_hist_only` | `1.0` | `[1.00, 1.00]` | `[1.00, 1.00]` | `[0.0, 0.0]` | `[0.0, 0.000]` | ... | ... | ... | ... | ... |
 
 - **Locked `DEC-U06` Winner Written to `odunlearn/configs/study_opg.yaml`:** `<Scale ID>` (frozen permanently prior to `STEP-U16`).
 ```

@@ -721,7 +721,7 @@
 3. Run `bash scripts_opg/kaggle_session_setup.sh` and `python scripts_opg/verify_real_requests.py` on the T4 kernel, verifying `100%` identical request counts to `03_Data_Custody/real_requests_audit.json`, and record the kernel log summary in `STEP_U11_kaggle_parity_log.md`.
 
 **Planning/review prompt:**
-> Check `odunlearn/configs/study_opg.yaml` relative paths (`manifest: ../data/opg_manifest.csv`, `harmonise: harmonise_opg.yaml`, `workdir: ../runs/opg_study`) and design `scripts_opg/kaggle_session_setup.sh` so zero edits to `study_opg.yaml` are required on Kaggle.
+> Check `odunlearn/configs/study_opg.yaml` relative paths (`manifest: ../data/opg_manifest.csv`, `harmonisation: harmonise_opg.yaml`, `workdir: ../runs/opg_study`) and design `scripts_opg/kaggle_session_setup.sh` so zero edits to `study_opg.yaml` are required on Kaggle.
 
 **Implementation prompt:**
 > Create `scripts_opg/kaggle_session_setup.sh` with strict `ultralytics==8.4.216` assertions, symlink setup, and `pytest` + `verify_real_requests.py` checks, and prepare `01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md` to record the T4 verification run.
@@ -1613,7 +1613,7 @@
 
 **Execution procedure:**
 1. Run a deterministic CPU verification check loading `YOLO("yolov8s.pt")` under `ultralytics==8.4.216`, confirming `len(model.model) == 23` (`Detect` at index `22`), `raw_outputs` shape parity, and `RetainProjector(from_layer=11, include_head=False)` hooking `model.11..21` `Conv2d` layers cleanly.
-2. Author `odunlearn/configs/study_opg_yolov8s.yaml` copying `study_opg.yaml` verbatim except `train.weights: yolov8s.pt`, `workdir: ../runs/opg_yolov8s`, and `methods` including `gslora` (**zero retuning of `unlearn` hyperparameters!**).
+2. Author `odunlearn/configs/study_opg_yolov8s.yaml` copying `study_opg.yaml` verbatim except `study.weights: yolov8s.pt`, `study.workdir: ../runs/opg_yolov8s`, and `methods` including `gslora` (**zero retuning of `unlearn` hyperparameters!**).
 3. Train the `3`-seed `YOLOv8s` `original` and `gold` checkpoints per `DEC-U10` (`<= 4` models/session on Kaggle T4), archive in Tier-2/Tier-3 off-Git stores (`Rule 3`), and emit `opg_yolov8s_models_manifest.json` via `scripts_opg/audit_model_checkpoints.py` verifying `100%` unique `SHA-256` hashes.
 
 **Planning/review prompt:**
