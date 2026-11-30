@@ -9,7 +9,7 @@
 | **Document** | [`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md) (`DOC-EAU-ROS-001`) |
 | **Type** | Project-specific Q1 scientific, mathematical, statistical, and pre-registration governance handbook |
 | **Version / date** | `v2.0.0` / `2026-11-27` |
-| **Status** | Stage `S01` (`STEP-U01`–`STEP-U06`) & `STEP-U07` completed; `STEP-U08`–`STEP-U42` NOT STARTED; all scientific gates `GATE0`–`GATE5` NOT ASSESSED |
+| **Status** | Stage `S01` (`STEP-U01`–`STEP-U06`) & `STEP-U07`–`STEP-U08` completed; `STEP-U09`–`STEP-U42` NOT STARTED; all scientific gates `GATE0`–`GATE5` NOT ASSESSED |
 | **Institution** | Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh |
 | **Research leads** | **Akhtaruzzaman Anik** (ID `232-15-252` — Data Custody, Canonical Hygiene, Base/Gold Detector Training, Compute Orchestration & Reproducibility Engineering Lead); **Mahajub Al Shabah** (ID `232-15-900` — Systematic Unlearning Literature Review, `EAU` & `GS-LoRA` Execution, Privacy/Durability Auditing & Non-Parametric Statistical Analysis Lead) |
 | **Principal supervisor** | **Ms Faiza Feroz**, Lecturer, Dept. of CSE, DIU (Author of the 11-page Pre-Registered Protocol & Gate Sign-Off Authority) |
@@ -72,7 +72,7 @@ The empirical backbone reuses the `6` public international OPG cohorts curated i
 
 Pre-registration discipline is enforced mechanically: `StyleBank` strength is calibrated once on **Site A validation (`214` OPGs) only** (`Rule 2`); zero-training `H3a` (`probe_style` on `6` sites) acts as the **Gate 1 Go/Kill/Reframe checkpoint** before freezing `study_opg.yaml` (`Rule 1`); `odunlearn/odunlearn/stats.py` evaluates `H1, H3a, H3, H2, H5, H4` **unmodified** (`Rule 4`); and negative or fragile outcomes (such as operating in the `Lethe` regime on `H1` or rapid `1`-epoch feature recovery on `H4`) are reported verbatim as primary scientific findings rather than hidden (`Rule 4`).
 
-This document defines binding policy; [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) sequences execution across `12` stages (`S01`–`S12`), `42` atomic steps (`STEP-U01`–`STEP-U42`), and `6` hard quality gates (`GATE0`–`GATE5`). Currently `STEP-U01`–`STEP-U07` (`Stage S01` custody/governance baseline + `STEP-U07` PRISMA search protocol) are completed; `STEP-U08`–`STEP-U42` are `NOT STARTED` and `GATE0`–`GATE5` are `NOT ASSESSED`.
+This document defines binding policy; [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) sequences execution across `12` stages (`S01`–`S12`), `42` atomic steps (`STEP-U01`–`STEP-U42`), and `6` hard quality gates (`GATE0`–`GATE5`). Currently `STEP-U01`–`STEP-U08` (`Stage S01` custody/governance baseline + `STEP-U07` PRISMA search protocol + `STEP-U08` `43`-PDF master bibliography & `search_log.md`) are completed; `STEP-U09`–`STEP-U42` are `NOT STARTED` and `GATE0`–`GATE5` are `NOT ASSESSED`.
 
 ---
 

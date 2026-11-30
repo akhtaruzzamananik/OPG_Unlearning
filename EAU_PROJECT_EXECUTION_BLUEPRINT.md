@@ -9,7 +9,7 @@
 | **Document** | [`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md) (`DOC-EAU-PEB-001`) |
 | **Type** | Sequential `12`-stage, `42`-step, `6`-gate Q1 research execution manual (`20` operational fields per step) |
 | **Version / date** | `v2.0.0` / `2026-11-27` |
-| **Execution status** | Stage `S01` (`STEP-U01`–`STEP-U06`) & `STEP-U07` **COMPLETED**; `STEP-U08`–`STEP-U42` **NOT STARTED**; all `6` gates (`GATE0`–`GATE5`) **NOT ASSESSED** |
+| **Execution status** | Stage `S01` (`STEP-U01`–`STEP-U06`) & `STEP-U07`–`STEP-U08` **COMPLETED**; `STEP-U09`–`STEP-U42` **NOT STARTED**; all `6` gates (`GATE0`–`GATE5`) **NOT ASSESSED** |
 | **Governing constitution** | [`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md) (`DOC-EAU-ROS-001 v2.0.0`) |
 | **Primary scientific authority** | [`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`2026-11-23`, 11 pages, `@Faiza Feroz`) — **strict zero-scope-creep adherence enforced** |
 | **Research leads** | **Akhtaruzzaman Anik** (`232-15-252` — Data Custody, Manifest, Harmonisation Check, Original/Gold Training, Compute Scheduling & Run Registry) & **Mahajub Al Shabah** (`232-15-900` — Methods & Literature, Systematic Search, `GS-LoRA` Baseline, Ablations, Statistics & First Draft of Methods/Results) |
@@ -569,9 +569,9 @@
 **Documentation and registry updates:** Mark `STEP-U08 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] `search_log.md` records exact UTC dates, database names, query strings, raw counts, duplicate counts, and unique `nrow(papers.csv)`.
-- [ ] All `16` mandatory anchors (`SEED-01`–`SEED-16`, especially `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, `Lethe`) verified present in `papers.csv`.
-- [ ] `validate_eau_repo.py` and `check_git_custody.py` return `PASS`.
+- [x] `search_log.md` records exact UTC dates, database names, query strings, raw counts, duplicate counts, and unique `nrow(papers.csv)`.
+- [x] All `16` mandatory anchors (`SEED-01`–`SEED-16`, especially `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, `Lethe`) verified present in `papers.csv`.
+- [x] `validate_eau_repo.py` and `check_git_custody.py` return `PASS`.
 
 **Common mistakes:** Counting both an arXiv preprint and its CVPR/ICLR proceedings version as two separate studies in PRISMA totals.
 
