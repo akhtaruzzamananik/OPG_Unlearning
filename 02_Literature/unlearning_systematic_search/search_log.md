@@ -50,7 +50,7 @@ Executed programmatically on `2026-12-01` across `02_Literature/unlearning_syste
 | Seed ID | Protocol Priority | Assigned `PaperID` | Verified FirstAuthor & Year | Verified Venue / Identifier |
 | :---: | :---: | :---: | :--- | :--- |
 | **`SEED-01`** | **Protocol #1 (`GS-LoRA`)** | `UPAP0001` | Zhao (2024) | CVPR 2024 (`arXiv:2403.11530`) |
-| **`SEED-02`** | **Protocol #2 (`UOD-Bench`)** | `UPAP0002` | Wu (2026) | CVPR 2026 (`arXiv:2509.21972`) |
+| **`SEED-02`** | **Protocol #2 (`UOD-Bench`)** | `UPAP0002` | Wu (2026) | CVPR 2026 (`CVPR-2026-pp6271-6281`) |
 | **`SEED-03`** | **Protocol #3 (`DELETE`)** | `UPAP0003` | Zhou (2025) | CVPR 2025 (`arXiv:2503.23751`) |
 | **`SEED-04`** | **Protocol #4 (`SCU`)** | `UPAP0004` | Du (2026) | AAAI 2026 (`10.1609/aaai.v40i25.39233`) |
 | **`SEED-05`** | **Protocol #5 (`Lethe`)** | `UPAP0005` | Chen (2026) | `arXiv:2608.01094` |
