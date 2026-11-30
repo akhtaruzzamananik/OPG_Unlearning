@@ -1,1 +1,2 @@
 PaperID,Reviewer1,Reviewer2,Stage1Decision,Stage2Decision,ExclusionCode,ConsensusNotes
+UPAP0001,Mahajub Al Shabah,Akhtaruzzaman Anik,INC,INC,INC-DET,"Mandatory Protocol PDF p. 1 Priority Seed #1 (GS-LoRA, CVPR 2024); evaluates class forgetting on COCO 2017 with Deformable DETR (Table 2, Fig. 3, Table S3). Direct comparator for UGAP01/UGAP05 and primary source for DEC-U09 (STEP-U25)."
