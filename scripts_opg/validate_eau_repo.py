@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -61,11 +61,11 @@ CSV_SCHEMAS: dict[str, tuple[list[str], int | None]] = {
     ),
     "02_Literature/unlearning_systematic_search/papers.csv": (
         ["PaperID", "FirstAuthor", "Year", "Title", "Venue", "DOI_or_ArXiv", "QuerySource", "TaskDomain", "UnlearningGranularity", "ScreeningStatus", "SummaryFile"],
-        None,
+        43,
     ),
     "02_Literature/unlearning_systematic_search/screening.csv": (
         ["PaperID", "Reviewer1", "Reviewer2", "Stage1Decision", "Stage2Decision", "ExclusionCode", "ConsensusNotes"],
-        None,
+        43,
     ),
 }
 

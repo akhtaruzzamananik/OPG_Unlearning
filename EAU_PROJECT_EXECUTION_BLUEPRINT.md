@@ -622,9 +622,9 @@
 **Documentation and registry updates:** Update PRISMA Stage-1/Stage-2 exclusion totals in `search_log.md`; mark `STEP-U09 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] `nrow(screening.csv) == nrow(papers.csv)` with zero orphan `PaperID`s.
-- [ ] `>= 25` non-empty `TU06` cards exist in `summaries/`, including dedicated cards for `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, and `Lethe`.
-- [ ] `check_git_custody.py` (`0` `.pdf`s in Git) and `validate_eau_repo.py` both return `PASS`.
+- [x] `nrow(screening.csv) == nrow(papers.csv)` with zero orphan `PaperID`s.
+- [x] `>= 25` non-empty `TU06` cards exist in `summaries/`, including dedicated cards for `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, and `Lethe`.
+- [x] `check_git_custody.py` (`0` `.pdf`s in Git) and `validate_eau_repo.py` both return `PASS`.
 
 **Common mistakes:** Writing generic 3-line abstracts instead of extracting exact loss equations, step budgets, and `COCO` detection adapter details from `GS-LoRA`.
 

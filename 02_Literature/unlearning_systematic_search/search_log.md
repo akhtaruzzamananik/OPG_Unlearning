@@ -68,13 +68,14 @@ Executed programmatically on `2026-12-01` across `02_Literature/unlearning_syste
 
 ---
 
-## 4. PRISMA-2020 Flow Accounting (`STEP-U08` Complete · `STEP-U09` Pending)
+## 4. PRISMA-2020 Flow Accounting (`STEP-U08` & `STEP-U09` Completed — `2026-12-03`)
 
-| PRISMA Stage | Count | Arithmetic Verification |
+| PRISMA Stage | Count | Arithmetic & Breakdown Verification |
 | :--- | :---: | :--- |
 | Curated Full-Text Records Identified (`Google Scholar` `Query-U1`–`U4` + `SEED-01`–`16`) | **43** | `16` direct seed records + `27` query-retrieved candidate/boundary records |
 | Duplicates Removed (`SHA-256` / `DOI` / `arXiv` / Title `>= 0.94`) | **0** | `43 - 0 = 43` |
-| **Unique Records Entering `papers.csv` (`STEP-U08` Output)** | **`43`** | `nrow(papers.csv) == 43` (`UPAP0001`–`UPAP0043`) |
-| Stage 1 Excluded (Title & Abstract) | *Pending `STEP-U09`* | Populated incrementally during `STEP-U09` one-by-one review |
-| Stage 2 Excluded (Full Text) | *Pending `STEP-U09`* | Populated incrementally during `STEP-U09` one-by-one review |
-| **Included Core Studies (`summaries/UPAPxxxx_*.md`)** | *Pending `STEP-U09`* | Target `>= 25` core cards (`30` primary candidates archived) |
+| **Unique Records Entering `papers.csv` & `screening.csv`** | **`43`** | `nrow(papers.csv) == nrow(screening.csv) == 43` (`UPAP0001`–`UPAP0043`) |
+| Stage 1 Excluded (Title & Abstract — also verified across full PDFs) | **2** | `UPAP0042` (education policy), `UPAP0043` (organizational management) — both `EXC-TASK` |
+| Records Advancing to Stage 2 Full-Text Assessment | **41** | `43 - 2 = 41` (`100%` of all `43` archived PDFs extracted & inspected in full) |
+| Stage 2 Excluded (Full-Text Eligibility) | **11** | **`10` `EXC-TASK`** (`UPAP0031`–`UPAP0040`: continual/anti-forgetting) + **`1` `EXC-DIFF`** (`UPAP0041`: generative diffusion inpainting) |
+| **Included Core Studies (`summaries/UPAP0001_*.md`–`UPAP0030_*.md`)** | **`30`** | `43 - 2 - 11 = 30` (`>= 25` target exceeded): **`3` `INC-DET`** (`UPAP0001, 0002, 0024`) + **`6` `INC-MED`** (`UPAP0005, 0017–0021`) + **`21` `INC-METH`** (`UPAP0003–0004, 0006–0016, 0022–0023, 0025–0030`) |
