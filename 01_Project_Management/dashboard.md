@@ -1,7 +1,7 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-12-03` (`STEP-U09` `43/43` Two-Stage Full-Text Screening & `30` `TU06` Cards Completed)
-**Active Stage:** `S02` In Progress (`STEP-U07`–`U09` `COMPLETED` -> Next: `STEP-U10` `UGAP01`–`06` Gap Matrix [`Rule 5`] & `GS-LoRA` Spec [`DEC-U09`] + parallel `STEP-U11` Private Kaggle T4 parity)
+**Last Updated:** `2026-12-03` (`Stage S02` `100% COMPLETED` — `STEP-U10` `UGAP01`–`UGAP06` Gap Matrix [`Rule 5`] & `GS-LoRA` Spec [`DEC-U09` `LOCKED`])
+**Active Stage:** `S03` Ready (`Stages S01`–`S02` `COMPLETED` -> Next: `STEP-U11` Private Kaggle T4 upload & parity -> `STEP-U12` `2`-ep `1280px` smoke -> `STEP-U13` `GATE0`)
 **Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files, `Rule 4` `stats.py` verified)
 
 ---
@@ -28,11 +28,11 @@
   - `[x]` `STEP-U04`: `.venv` (`ultralytics==8.4.216`), `_link_file` (`DEV-0001`), `12/12` `pytest` & `9/9` request audit (`COMPLETED — PASS`)
   - `[x]` `STEP-U05`: Single `6.014 GB` Private Kaggle zip (`SHA-256: caf2f463...`) & Git custody guard (`COMPLETED — PASS`)
   - `[x]` `STEP-U06`: `v2.0.0` `14`-Chapter OS, `42`-Step Blueprint (`20` fields/step), registries, validator & GitHub remote (`COMPLETED`)
-- **`[ ]` `Stage S02` (`STEP-U07`–`STEP-U10` — Systematic Unlearning Review, `Rule 5`):**
+- **`[x]` `Stage S02` (`STEP-U07`–`STEP-U10` — Systematic Unlearning Review, `Rule 5` — `COMPLETED`):**
   - `[x]` `STEP-U07`: PRISMA-2020 search protocol (`02_Literature/unlearning_systematic_search/search_protocol.md`, `Query-U1..U4`, `SEED-01..16`, `7`-item quality rubric) (`COMPLETED`)
   - `[x]` `STEP-U08`: Deduplicated master bibliography (`papers.csv`: `43` unique PDFs, `0` duplicates, `16/16` mandatory seeds) & PRISMA `search_log.md` (`COMPLETED`)
   - `[x]` `STEP-U09`: Two-stage full-text screening (`screening.csv`: `43/43` parity; `2` Stage-1 + `11` Stage-2 excluded) & `30` `TU06` extraction cards (`3` `INC-DET`, `6` `INC-MED`, `21` `INC-METH`) (`COMPLETED`)
-  - `[ ]` `STEP-U10`: Falsifiable `UGAP01`–`UGAP06` gap matrix (`Rule 5`) & CVPR-2024 `GS-LoRA` COCO-detection spec (`DEC-U09`) (`NOT STARTED`)
+  - `[x]` `STEP-U10`: Falsifiable `UGAP01`–`UGAP06` gap matrix (`Rule 5`) & CVPR-2024 `GS-LoRA` COCO-detection spec (`DEC-U09` `LOCKED`) (`COMPLETED`)
 - **`[ ]` `Stage S03` (`STEP-U11`–`STEP-U13`):** Private Kaggle upload, `2`-ep `1280px` real-OPG T4 smoke & **`GATE0`** Supervisor class-map sign-off (`NOT STARTED`)
 - **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17`):** Week 3 Pilot — Seed `0` `original` + `6` site golds, `Site A val` calibration (`Rule 2`), `H3a` probe & **`GATE1`** freeze (`Rule 1`) (`NOT STARTED`)
 - **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)

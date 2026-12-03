@@ -675,9 +675,9 @@
 **Documentation and registry updates:** `decisions.csv` (`DEC-U09 = LOCKED`), `dashboard.md` (`Stage S02 = COMPLETED`).
 
 **Verification checklist:**
-- [ ] `gap_synthesis_matrix.md` explicitly evaluates `UGAP01`–`UGAP06` against `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, and `Lethe` with zero unsupported `"first"` claims.
-- [ ] `STEP_U25_gslora_spec.md` defines exact `Conv2d` LoRA shapes, group-lasso penalty, `_MaskedBCE` retain loss, `5`-epoch step budget, and plain-`Conv2d` merge test tolerance.
-- [ ] `DEC-U09` is `LOCKED` in `decisions.csv` and `validate_eau_repo.py` returns `PASS`.
+- [x] `gap_synthesis_matrix.md` explicitly evaluates `UGAP01`–`UGAP06` against `GS-LoRA`, `UOD-Bench`, `DELETE`, `SCU`, and `Lethe` with zero unsupported `"first"` claims.
+- [x] `STEP_U25_gslora_spec.md` defines exact `Conv2d` LoRA shapes, group-lasso penalty, `_MaskedBCE` retain loss, `5`-epoch step budget, and plain-`Conv2d` merge test tolerance.
+- [x] `DEC-U09` is `LOCKED` in `decisions.csv` and `validate_eau_repo.py` returns `PASS`.
 
 **Common mistakes:** Claiming *"first object-detection unlearning"* despite `GS-LoRA` (CVPR 2024) and `UOD-Bench` (CVPR 2026), or leaving `GS-LoRA`'s forget loss ambiguous.
 
