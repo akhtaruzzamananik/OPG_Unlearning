@@ -787,9 +787,9 @@
 **Documentation and registry updates:** Log `0.6` T4 hrs in `compute_ledger.csv`; update `decisions.csv` (`DEC-U01..U03`); mark `STEP-U12 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] `smoke_benchmark_summary.json` contains measured T4 peak VRAM GB and seconds/epoch at `1280px` for both `amp=False` and `amp=True`.
-- [ ] `1`-epoch real-OPG `eau` + `evaluate` + `mia` + `relearn` completed with `0` NaNs and `0` OOMs.
-- [ ] `DEC-U01`, `DEC-U02`, and `DEC-U03` are `LOCKED` (`Protocol PDF p. 9`: decided before starting Seed `0`).
+- [x] `smoke_benchmark_summary.json` contains measured T4 peak VRAM GB and seconds/epoch at `1280px` for both `amp=False` and `amp=True`.
+- [x] `1`-epoch real-OPG `eau` + `evaluate` + `mia` + `relearn` completed with `0` NaNs and `0` OOMs.
+- [x] `DEC-U01`, `DEC-U02`, and `DEC-U03` are `LOCKED` (`Protocol PDF p. 9`: decided before starting Seed `0`).
 
 **Common mistakes:** Writing smoke outputs into production `odunlearn/runs/opg_study/` (causing `train.py` to skip real `100`-epoch training later!).
 

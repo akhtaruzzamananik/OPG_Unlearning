@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -191,6 +191,7 @@ def main() -> int:
         "01_Project_Management/reviews/STEP_U25_gslora_spec.md": 110,
         "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md": 40,
         "scripts_opg/kaggle_session_setup.sh": 40,
+        "scripts_opg/run_real_t4_smoke.py": 150,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -298,6 +299,15 @@ def main() -> int:
         bm = json.loads(bundle_manifest_path.read_text(encoding="utf-8"))
         if bm.get("sha256") != EXPECTED_BUNDLE_SHA256 or bm.get("canonical_images") != 7457:
             errors.append("kaggle_bundle_manifest.json SHA-256 or image count mismatch!")
+
+    smoke_summary_path = root / "01_Project_Management/reviews/smoke_benchmark_summary.json"
+    if not smoke_summary_path.exists():
+        errors.append("Missing 01_Project_Management/reviews/smoke_benchmark_summary.json")
+    else:
+        sm = json.loads(smoke_summary_path.read_text(encoding="utf-8"))
+        eau640 = sm.get("eau_1ep_smoke_640px", {})
+        if sm.get("overall_smoke_verdict") != "PASS_AT_640PX_AMP_TRUE" or eau640.get("site-F", {}).get("status") != "PASS" or eau640.get("class-HC05_Implant", {}).get("status") != "PASS":
+            errors.append("smoke_benchmark_summary.json failed PASS_AT_640PX_AMP_TRUE invariants!")
 
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0

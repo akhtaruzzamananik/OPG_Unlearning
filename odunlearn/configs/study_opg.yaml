@@ -12,7 +12,8 @@ class_gold_mode: negative   # gold for class requests: forget-class boxes become
 train:                       # original and gold models use identical settings
   epochs: 100
   patience: 20
-  imgsz: 1280                # thesis RQ2: 1280 px beat 640 px; drop to 640 if GPU time is short
+  imgsz: 640                 # DEC-U01 locked pre-start (STEP-U12 / DEV-0002): 1280px EAU OOMs on 14.56 GiB T4; 640px passes (10.98 GiB, 63-97h/30 models)
+  amp: true                  # DEC-U02 locked pre-start (Playbook D / DEV-0002): 4.04x faster & 2.82 GiB VRAM vs FP32
   batch: 8
   workers: 4
   optimizer: auto

@@ -1,3 +1,6 @@
 SessionID,DateUTC,Executor,Platform,GPUModel,StepID,Workdir,ModelOrRunTag,ImgSz,AMP,EpochsRun,WallClockHours,CheckpointSHA256,ResultsSynced,Notes
 
 SESS-U001,2026-12-03T08:31:14Z,Akhtaruzzaman Anik,Kaggle,Tesla T4 x2 (14.56 GiB),STEP-U11,/kaggle/working/OPG_Unlearning,t4_parity_check,NA,NA,0,0.24,NA,TRUE,ultralytics==8.4.216; 12/12 pytest (3.25s); 9/9 real requests 100% exact match with Windows custody
+
+SESS-U002,2026-12-03T10:02:16Z,Akhtaruzzaman Anik,Kaggle,Tesla T4 (14.56 GiB),STEP-U12,/kaggle/working/OPG_Unlearning/runs/smoke_t4,smoke_1280px_fp32_vs_amp,1280,both,4,1.24,NA,TRUE,FP32=14.29GiB/1214.7s/ep; AMP=8.29GiB/301.0s/ep; 1280px EAU OOM at 14.53/14.56 GiB
+SESS-U003,2026-12-03T10:21:52Z,Akhtaruzzaman Anik,Kaggle,Tesla T4 (14.56 GiB),STEP-U12,/kaggle/working/OPG_Unlearning/runs/smoke_t4,smoke_640px_amp_and_eau,640,true,2,0.22,NA,TRUE,AMP=2.82GiB/116.3s/ep (63-97h/30 models); 640px EAU PASS on site-F & HC05 (10.98GiB, 0 OOM, 0 NaN)

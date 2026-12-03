@@ -1,0 +1,239 @@
+{
+  "step_id": "STEP-U12",
+  "template_id": "TU09",
+  "protocol_authority": "Protocol PDF pp. 9, 11 (Smoke on real data; decide resolution & precision before starting, not halfway)",
+  "generated_utc": "2026-12-03T10:21:52Z",
+  "executor": "Akhtaruzzaman Anik",
+  "hardware_and_env": {
+    "platform": "Kaggle Linux (Tesla T4 x2; single-GPU device=0 benchmarked)",
+    "gpu_name": "Tesla T4",
+    "gpu_vram_gib": 14.56,
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "ultralytics": "8.4.216",
+    "dataset_rows": 7457,
+    "smoke_workdir": "/kaggle/working/OPG_Unlearning/runs/smoke_t4",
+    "production_workdir_untouched": true
+  },
+  "sessions_logged": {
+    "SESS-U002_1280px": {
+      "timestamp_utc": "2026-12-03T10:02:16Z",
+      "git_commit": "a83c195",
+      "total_wall_seconds": 4449.08,
+      "total_gpu_hours": 1.236
+    },
+    "SESS-U003_640px": {
+      "timestamp_utc": "2026-12-03T10:21:52Z",
+      "git_commit": "2f0cca1",
+      "total_wall_seconds": 775.09,
+      "total_gpu_hours": 0.215
+    }
+  },
+  "train_benchmark_1280px": {
+    "amp_false": {
+      "status": "PASS",
+      "amp": false,
+      "imgsz": 1280,
+      "batch": 8,
+      "epochs_run": 2,
+      "wall_seconds": 3526.03,
+      "mean_sec_per_epoch": 1763.02,
+      "steady_sec_per_epoch": 1214.69,
+      "epoch_times_sec": [1267.35, 1214.69],
+      "projected_100ep_hrs_per_model": 33.741,
+      "projected_65ep_patience_hrs_per_model": 21.932,
+      "projected_30models_100ep_hrs": 1012.24,
+      "projected_30models_65ep_hrs": 657.96,
+      "finite_losses": true,
+      "last_metrics": {
+        "train/box_loss": 1.93126,
+        "train/cls_loss": 2.14387,
+        "train/dfl_loss": 1.55722,
+        "val/box_loss": 1.92953,
+        "val/cls_loss": 1.89681,
+        "val/dfl_loss": 1.47119,
+        "metrics/mAP50(B)": 0.26625,
+        "metrics/mAP50-95(B)": 0.12019
+      },
+      "train_info_seconds": 3520.83,
+      "peak_allocated_mib": 13799.94,
+      "peak_allocated_gib": 13.477,
+      "peak_reserved_mib": 14636.0,
+      "peak_reserved_gib": 14.293
+    },
+    "amp_true": {
+      "status": "PASS",
+      "amp": true,
+      "imgsz": 1280,
+      "batch": 8,
+      "epochs_run": 2,
+      "wall_seconds": 644.31,
+      "mean_sec_per_epoch": 322.15,
+      "steady_sec_per_epoch": 300.96,
+      "epoch_times_sec": [310.38, 300.96],
+      "projected_100ep_hrs_per_model": 8.36,
+      "projected_65ep_patience_hrs_per_model": 5.434,
+      "projected_30models_100ep_hrs": 250.8,
+      "projected_30models_65ep_hrs": 163.02,
+      "finite_losses": true,
+      "last_metrics": {
+        "train/box_loss": 1.92669,
+        "train/cls_loss": 2.14906,
+        "train/dfl_loss": 1.55365,
+        "val/box_loss": 1.94077,
+        "val/cls_loss": 1.93288,
+        "val/dfl_loss": 1.47034,
+        "metrics/mAP50(B)": 0.26682,
+        "metrics/mAP50-95(B)": 0.12463
+      },
+      "train_info_seconds": 639.21,
+      "peak_allocated_mib": 7726.67,
+      "peak_allocated_gib": 7.546,
+      "peak_reserved_mib": 8490.0,
+      "peak_reserved_gib": 8.291
+    }
+  },
+  "eau_1ep_smoke_1280px": {
+    "base_source": "train_amp_true",
+    "site-F": {
+      "status": "OOM",
+      "request": "site-F",
+      "kind": "site",
+      "imgsz": 1280,
+      "batch": 8,
+      "wall_seconds": 124.02,
+      "error": "CUDA out of memory (14.53 GiB / 14.56 GiB VRAM used; m_eau holds 3 simultaneous FP32 autograd graphs at batch=8, imgsz=1280)",
+      "pipeline_peak_vram": {
+        "peak_allocated_mib": 14550.2,
+        "peak_allocated_gib": 14.209,
+        "peak_reserved_mib": 14634.0,
+        "peak_reserved_gib": 14.291
+      }
+    },
+    "class-HC05_Implant": {
+      "status": "OOM",
+      "request": "class-HC05_Implant",
+      "kind": "class",
+      "imgsz": 1280,
+      "batch": 8,
+      "wall_seconds": 126.11,
+      "error": "CUDA out of memory (14.53 GiB / 14.56 GiB VRAM used; m_eau holds 3 simultaneous FP32 autograd graphs at batch=8, imgsz=1280)",
+      "pipeline_peak_vram": {
+        "peak_allocated_mib": 14551.09,
+        "peak_allocated_gib": 14.21,
+        "peak_reserved_mib": 14634.0,
+        "peak_reserved_gib": 14.291
+      }
+    }
+  },
+  "train_benchmark_640px": {
+    "amp_true": {
+      "status": "PASS",
+      "amp": true,
+      "imgsz": 640,
+      "batch": 8,
+      "epochs_run": 2,
+      "wall_seconds": 288.46,
+      "mean_sec_per_epoch": 144.23,
+      "steady_sec_per_epoch": 116.28,
+      "epoch_times_sec": [117.63, 116.28],
+      "projected_100ep_hrs_per_model": 3.23,
+      "projected_65ep_patience_hrs_per_model": 2.099,
+      "projected_30models_100ep_hrs": 96.9,
+      "projected_30models_65ep_hrs": 62.98,
+      "finite_losses": true,
+      "last_metrics": {
+        "train/box_loss": 2.07572,
+        "train/cls_loss": 2.08513,
+        "train/dfl_loss": 1.42106,
+        "val/box_loss": 2.25011,
+        "val/cls_loss": 1.9218,
+        "val/dfl_loss": 1.29936,
+        "metrics/mAP50(B)": 0.22675,
+        "metrics/mAP50-95(B)": 0.09825
+      },
+      "train_info_seconds": 283.28,
+      "peak_allocated_mib": 2050.08,
+      "peak_allocated_gib": 2.002,
+      "peak_reserved_mib": 2890.0,
+      "peak_reserved_gib": 2.822
+    }
+  },
+  "eau_1ep_smoke_640px": {
+    "base_source": "train_amp_true",
+    "site-F": {
+      "status": "PASS",
+      "request": "site-F",
+      "kind": "site",
+      "imgsz": 640,
+      "batch": 8,
+      "steps_1ep": 16,
+      "eau_seconds": 53.04,
+      "total_pipeline_seconds": 320.62,
+      "nonfinite_steps": 0,
+      "finite_outputs": true,
+      "unlearn_peak_vram": {
+        "peak_allocated_mib": 10730.42,
+        "peak_allocated_gib": 10.479,
+        "peak_reserved_mib": 11238.0,
+        "peak_reserved_gib": 10.975
+      },
+      "pipeline_peak_vram": {
+        "peak_allocated_mib": 10730.42,
+        "peak_allocated_gib": 10.479,
+        "peak_reserved_mib": 11238.0,
+        "peak_reserved_gib": 10.975
+      },
+      "metrics_smoke": {
+        "forget_all_mAP50": 1e-05,
+        "test_retain_all_mAP50": 0.26406,
+        "mia_uncal_auc": 0.41263,
+        "mia_refcal_auc": 0.43622,
+        "kl_forget": 0.000326,
+        "kl_test_retain": 0.000251,
+        "relearn_1ep_curve": [0.0, 0.003]
+      }
+    },
+    "class-HC05_Implant": {
+      "status": "PASS",
+      "request": "class-HC05_Implant",
+      "kind": "class",
+      "imgsz": 640,
+      "batch": 8,
+      "steps_1ep": 27,
+      "eau_seconds": 65.57,
+      "total_pipeline_seconds": 139.18,
+      "nonfinite_steps": 0,
+      "finite_outputs": true,
+      "unlearn_peak_vram": {
+        "peak_allocated_mib": 10736.9,
+        "peak_allocated_gib": 10.485,
+        "peak_reserved_mib": 11168.0,
+        "peak_reserved_gib": 10.906
+      },
+      "pipeline_peak_vram": {
+        "peak_allocated_mib": 10736.9,
+        "peak_allocated_gib": 10.485,
+        "peak_reserved_mib": 11168.0,
+        "peak_reserved_gib": 10.906
+      },
+      "metrics_smoke": {
+        "forget_all_mAP50": 0.18595,
+        "test_retain_all_mAP50": 0.22691,
+        "mia_uncal_auc": 0.35372,
+        "mia_refcal_auc": 0.49734,
+        "kl_forget": 0.001646,
+        "kl_test_retain": 0.000398,
+        "relearn_1ep_curve": [0.0, 0.76464],
+        "test_forget_cls_mAP50": 0.0,
+        "forget_retain_cls_mAP50": 0.23243
+      }
+    }
+  },
+  "locked_decisions": {
+    "DEC-U01": "Opt B: imgsz=640 uniformly across all 3 seeds (1280px EAU OOMs at 14.53/14.56 GiB T4 VRAM & 30-model train takes 163-251h; 640px passes EAU at 10.98 GiB with 0 OOM/0 NaN and 63-97h matching Protocol p. 9)",
+    "DEC-U02": "Opt B: amp=True uniformly via study_opg.yaml train.amp (4.04x faster & 42% lower VRAM than FP32 with equal/better val mAP@50; Playbook D + DEV-0002)",
+    "DEC-U03": "Opt A: Retain fliplr=0.5 (HC01-HC05 are side-invariant non-FDI labels; matches methods.py)"
+  },
+  "overall_smoke_verdict": "PASS_AT_640PX_AMP_TRUE"
+}

@@ -1,7 +1,7 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-12-03` (`STEP-U11` Private Kaggle Linux/T4 Parity `PASS` — `ultralytics==8.4.216`, `12/12` `pytest`, `9/9` Exact Request Match)
-**Active Stage:** `S03` In Progress (`STEP-U11` `COMPLETED` -> Next: `STEP-U12` `2`-ep `1280px` real-OPG T4 smoke & `DEC-U01`–`U03` -> `STEP-U13` `GATE0`)
+**Last Updated:** `2026-12-03` (`STEP-U12` Real-OPG T4 Smoke `PASS` at `640px` `amp=True` — `DEV-0002` Logged, `DEC-U01`–`U03` `LOCKED`, Ready for `GATE0`)
+**Active Stage:** `S03` In Progress (`STEP-U11`–`U12` `COMPLETED` -> Next: `STEP-U13` **`GATE0`** Supervisor Class-Map, Literature & Smoke Sign-Off)
 **Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files, `Rule 4` `stats.py` verified)
 
 ---
@@ -35,8 +35,8 @@
   - `[x]` `STEP-U10`: Falsifiable `UGAP01`–`UGAP06` gap matrix (`Rule 5`) & CVPR-2024 `GS-LoRA` COCO-detection spec (`DEC-U09` `LOCKED`) (`COMPLETED`)
 - **`[ ]` `Stage S03` (`STEP-U11`–`STEP-U13` — Private Kaggle Setup, Real-OPG Smoke & `GATE0`):**
   - `[x]` `STEP-U11`: Private Kaggle `opg-canonical-7457` mount, `kaggle_session_setup.sh`, `ultralytics==8.4.216`, `12/12` `pytest` & `9/9` Linux/T4 parity (`COMPLETED — PASS`)
-  - `[ ]` `STEP-U12`: `2`-epoch `1280px` real-OPG T4 smoke (`amp=False` vs `amp=True` + `1`-ep `EAU`) & lock `DEC-U01`–`U03` (`NOT STARTED`)
-  - `[ ]` `STEP-U13`: **`GATE0`** Supervisor Class-Map, Literature (`Rule 5`) & Real-OPG Smoke Sign-Off (`NOT STARTED`)
+  - `[x]` `STEP-U12`: Real-OPG T4 smoke (`1280px` FP32/AMP + `640px` AMP & `1`-ep `EAU` `PASS`, `0` OOM / `0` NaN), `DEV-0002`, & `DEC-U01`–`U03` `LOCKED` (`COMPLETED — PASS`)
+  - `[ ]` `STEP-U13`: **`GATE0`** Supervisor Class-Map, Literature (`Rule 5`) & Real-OPG Smoke Sign-Off (`READY FOR ASSESSMENT`)
 - **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17`):** Week 3 Pilot — Seed `0` `original` + `6` site golds, `Site A val` calibration (`Rule 2`), `H3a` probe & **`GATE1`** freeze (`Rule 1`) (`NOT STARTED`)
 - **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)
 - **`[ ]` `Stage S06` (`STEP-U21`–`STEP-U24`):** Weeks 5–7 — Dual-Kaggle `Seeds 1 & 2` (`30` `YOLO11s` models, `402` rows), unmodified `summarise.py` (`Rule 4`) & **`GATE2`** framing lock (`NOT STARTED`)
