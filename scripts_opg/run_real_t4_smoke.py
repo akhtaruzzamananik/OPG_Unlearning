@@ -359,9 +359,11 @@ def _run_eau_pipeline_smoke(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="STEP-U12 2-epoch 1280px real-OPG Kaggle T4 smoke benchmark.")
+    ap = argparse.ArgumentParser(description="STEP-U12 2-epoch real-OPG Kaggle T4 smoke benchmark.")
+    ap.add_argument("--imgsz", type=int, default=None, help="Override imgsz (default: from study_opg.yaml, 1280).")
     ap.add_argument("--epochs", type=int, default=2, help="Epochs per precision benchmark (default: 2).")
     ap.add_argument("--device", type=int, default=0, help="CUDA GPU index (default: 0).")
+    ap.add_argument("--skip-fp32", action="store_true", help="Skip amp=False FP32 benchmark and run amp=True only.")
     ap.add_argument("--eval-max-images", type=int, default=64, help="Max images per split during smoke eval/relearn.")
     ap.add_argument("--div-batches", type=int, default=5, help="Max batches for smoke KL divergence.")
     ap.add_argument("--keep-weights", action="store_true", help="Keep temporary smoke_t4 model weights after summary.")
@@ -377,6 +379,9 @@ def main() -> int:
 
     cfg_path = OD_ROOT / "configs" / "study_opg.yaml"
     cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+    if args.imgsz is not None:
+        cfg["train"]["imgsz"] = int(args.imgsz)
+    active_imgsz = int(cfg["train"]["imgsz"])
     harm = D.Harmonisation.load(OD_ROOT / "configs" / cfg["study"]["harmonisation"])
     manifest_path = (cfg_path.parent / cfg["study"]["manifest"]).resolve()
     assert manifest_path.exists(), f"Missing manifest at {manifest_path}. Run scripts_opg/kaggle_session_setup.sh first!"
@@ -390,7 +395,7 @@ def main() -> int:
     smoke_root.mkdir(parents=True, exist_ok=True)
 
     print("========================================================================", flush=True)
-    print(f"STEP-U12 Real-OPG 1280px T4 Smoke Benchmark | UTC={_utc_now()} | commit={commit}", flush=True)
+    print(f"STEP-U12 Real-OPG {active_imgsz}px T4 Smoke Benchmark | UTC={_utc_now()} | commit={commit}", flush=True)
     print(f"GPU[{args.device}]: {props.name} ({gpu_vram_gib} GiB VRAM) | torch={torch.__version__} | ultralytics={ultralytics.__version__}", flush=True)
     print(f"Isolated Smoke Root: {smoke_root}", flush=True)
     print("========================================================================", flush=True)
@@ -407,11 +412,14 @@ def main() -> int:
     data_yaml = D.write_data_yaml(smoke_root / "data.yaml", train_list, val_list, harm.names)
 
     weights = cfg["study"]["weights"]
-    res_fp32 = _benchmark_train_precision(
-        amp_flag=False, out_dir=smoke_root / "train_amp_false", data_yaml=data_yaml, weights=weights,
-        base_train_hp=cfg["train"], epochs=args.epochs, device_idx=args.device,
-        site_of=site_of, site_classes=site_classes, nc=harm.nc,
-    )
+    if args.skip_fp32:
+        res_fp32 = {"status": "SKIPPED", "amp": False, "imgsz": active_imgsz, "batch": int(cfg["train"]["batch"])}
+    else:
+        res_fp32 = _benchmark_train_precision(
+            amp_flag=False, out_dir=smoke_root / "train_amp_false", data_yaml=data_yaml, weights=weights,
+            base_train_hp=cfg["train"], epochs=args.epochs, device_idx=args.device,
+            site_of=site_of, site_classes=site_classes, nc=harm.nc,
+        )
     res_amp = _benchmark_train_precision(
         amp_flag=True, out_dir=smoke_root / "train_amp_true", data_yaml=data_yaml, weights=weights,
         base_train_hp=cfg["train"], epochs=args.epochs, device_idx=args.device,
@@ -478,12 +486,12 @@ def main() -> int:
         "production_workdir_untouched": not prod_workdir.exists(),
         "total_smoke_wall_seconds": total_wall_sec,
         "total_smoke_gpu_hours": round(total_wall_sec / 3600.0, 3),
-        "train_benchmark_1280px": {
+        f"train_benchmark_{active_imgsz}px": {
             "amp_false": {k: v for k, v in res_fp32.items() if k != "model_path"},
             "amp_true": {k: v for k, v in res_amp.items() if k != "model_path"},
         },
         "eau_1ep_smoke_base_source": chosen_tag,
-        "eau_1ep_smoke_1280px": eau_results,
+        f"eau_1ep_smoke_{active_imgsz}px": eau_results,
         "decision_recommendations": {
             "DEC-U01": rec_dec_u01,
             "DEC-U02": rec_dec_u02,
