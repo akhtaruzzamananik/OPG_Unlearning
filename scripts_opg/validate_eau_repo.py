@@ -190,6 +190,7 @@ def main() -> int:
         "02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md": 90,
         "01_Project_Management/reviews/STEP_U25_gslora_spec.md": 110,
         "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md": 40,
+        "01_Project_Management/reviews/GATE0_review.md": 60,
         "scripts_opg/kaggle_session_setup.sh": 40,
         "scripts_opg/run_real_t4_smoke.py": 150,
     }
@@ -322,6 +323,7 @@ def main() -> int:
         "02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md",
         "01_Project_Management/reviews/STEP_U25_gslora_spec.md",
         "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md",
+        "01_Project_Management/reviews/GATE0_review.md",
     ):
         doc_p = root / doc_rel
         if doc_p.exists():
