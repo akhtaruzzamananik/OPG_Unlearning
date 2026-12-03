@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -189,6 +189,8 @@ def main() -> int:
         "02_Literature/unlearning_systematic_search/search_protocol.md": 120,
         "02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md": 90,
         "01_Project_Management/reviews/STEP_U25_gslora_spec.md": 110,
+        "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md": 40,
+        "scripts_opg/kaggle_session_setup.sh": 40,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -309,6 +311,7 @@ def main() -> int:
         "02_Literature/unlearning_systematic_search/search_log.md",
         "02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md",
         "01_Project_Management/reviews/STEP_U25_gslora_spec.md",
+        "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md",
     ):
         doc_p = root / doc_rel
         if doc_p.exists():

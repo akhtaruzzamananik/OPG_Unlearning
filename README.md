@@ -5,7 +5,7 @@
 - **Research Leads:** Akhtaruzzaman Anik (`232-15-252`) & Mahajub Al Shabah (`232-15-900`)
 - **Supervisors:** Ms Faiza Feroz (Principal Supervisor & Protocol Author) & Israt Jahan (Co-Supervisor)
 - **Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-- **Status:** Stages `S01`–`S02` (`STEP-U01`–`STEP-U10`) Completed · `STEP-U11`–`STEP-U42` `NOT STARTED` · `GATE0`–`GATE5` `NOT ASSESSED`
+- **Status:** Stages `S01`–`S02` (`STEP-U01`–`STEP-U10`) & `STEP-U11` Completed · `STEP-U12`–`STEP-U42` `NOT STARTED` · `GATE0`–`GATE5` `NOT ASSESSED`
 
 ---
 
@@ -19,7 +19,7 @@
 
 ---
 
-## Verified Data, Literature & Code Custody Summary (`STEP-U01`–`STEP-U10` = `PASS`)
+## Verified Data, Literature, Kaggle T4 & Code Custody Summary (`STEP-U01`–`STEP-U11` = `PASS`)
 
 | Verification Item | Verified Value / Checksum | Audit Artifact |
 | :--- | :--- | :--- |

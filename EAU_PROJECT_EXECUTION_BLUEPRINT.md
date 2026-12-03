@@ -733,9 +733,9 @@
 **Documentation and registry updates:** Log `0.2` T4 hrs in `01_Project_Management/compute_ledger.csv`; mark `STEP-U11 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] Kaggle Dataset `opg-canonical-7457` verified **Private** on both Anik's and Shabah's accounts.
-- [ ] `ultralytics.__version__ == "8.4.216"` and `12/12` `pytest` pass on Linux T4.
-- [ ] `verify_real_requests.py` on Linux matches local `03_Data_Custody/real_requests_audit.json` (`5,106` train, `1,091` val, `1,082` test).
+- [x] Kaggle Dataset `opg-canonical-7457` verified **Private** on both Anik's and Shabah's accounts.
+- [x] `ultralytics.__version__ == "8.4.216"` and `12/12` `pytest` pass on Linux T4.
+- [x] `verify_real_requests.py` on Linux matches local `03_Data_Custody/real_requests_audit.json` (`5,106` train, `1,091` val, `1,082` test).
 
 **Common mistakes:** Accidentally setting Kaggle Dataset visibility to `Public` (violating `DS0002` `NC-SA` / `DS0004` `NC` terms!) or letting Kaggle's pre-installed Ultralytics override `8.4.216`.
 
