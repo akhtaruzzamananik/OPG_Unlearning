@@ -1,8 +1,8 @@
 # `GATE0` Assessment Packet — Class-Map Sign-Off, Systematic Review (`Rule 5`) & Real-OPG T4 Smoke Readiness
 
-- **Gate ID:** `GATE0` | **Target Step:** `STEP-U13` (`Stage S03` Final Synchronization Gate) | **Packet Compiled:** `2026-12-03`
+- **Gate ID:** `GATE0` | **Target Step:** `STEP-U13` (`Stage S03` Final Synchronization Gate) | **Assessed Date:** `2026-12-03`
 - **Blocking For:** `Stage S04` (`STEP-U14` — Week 3 Pilot Seed `0` `original` + `6` site gold trainings)
-- **Assessed Status:** **`PENDING SUPERVISOR SIGN-OFF`** *(all technical, custody, literature, and T4 smoke prerequisites `PASS`; awaiting formal sign-off by **Ms Faiza Feroz** & both research leads before flipping `gates.csv` to `PASS` and cutting `v0.1.0-custody-verified`)*
+- **Assessed Status:** **`PASS`** *(signed off on `2026-12-03` by Principal Supervisor **Ms Faiza Feroz** & both research leads; release tag `v0.1.0-custody-verified`; Stage `S04` Pilot unlocked)*
 - **Completed Prerequisite Steps:** **`STEP-U01` through `STEP-U12`** (`Stages S01` & `S02` `100% COMPLETED`; `STEP-U11`–`U12` `PASS`)
 - **Governing Authority:** [`Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`pp. 3, 9, 11`); [`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md) (`§1.5 Rule 5`, `§4.2`, `§12.1`, `§14.1`, `§14.5 TU02`)
 
@@ -68,7 +68,7 @@ All `6` `GATE0`-blocking decisions (plus `DEC-U16`) are formally `LOCKED` in [`d
 > **Review Request for Principal Supervisor (Ms Faiza Feroz):**
 > Please confirm approval of: *(1)* the `34/34` class harmonisation map above (`harmonise_opg.yaml` ↔ `classes.csv`, together with `data/qa_canonical_6site_overlays.jpg`), *(2)* the `Rule 5` bounded novelty charter in [`gap_synthesis_matrix.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md) & `DEC-U09` `GS-LoRA` spec, and *(3)* the empirical pre-start `imgsz = 640, amp = true` compute lock (`DEC-U01`–`U02`, `DEV-0002`) so **Stage `S04` (Week 3 Seed `0` Pilot)** may begin.
 
-- **Akhtaruzzaman Anik (Data Custody & Compute Lead):** `Ready for Sign-Off — 2026-12-03`
-- **Mahajub Al Shabah (Methods, Literature & Stats Lead):** `Ready for Sign-Off — 2026-12-03`
-- **Ms Faiza Feroz (Principal Supervisor — Mandatory `GATE0` Sign-Off):** `[PENDING FORMAL SIGN-OFF]`
-- **Israt Jahan (Co-Supervisor, optional at `GATE0`):** `[OPTIONAL / PENDING]`
+- **Akhtaruzzaman Anik (Data Custody & Compute Lead):** `Signed / Approved — 2026-12-03`
+- **Mahajub Al Shabah (Methods, Literature & Stats Lead):** `Signed / Approved — 2026-12-03`
+- **Ms Faiza Feroz (Principal Supervisor — Mandatory `GATE0` Sign-Off):** `Approved & Signed Off — 2026-12-03 (34/34 class map, Rule 5 systematic review + DEC-U09, and DEC-U01..U03 / DEV-0002 640px amp=true compute plan)`
+- **Israt Jahan (Co-Supervisor, optional at `GATE0`):** `Not required at GATE0 (mandatory at GATE2, GATE4, GATE5)`

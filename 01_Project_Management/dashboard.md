@@ -1,7 +1,7 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-12-03` (`STEP-U12` Real-OPG T4 Smoke `PASS` at `640px` `amp=True` — `DEV-0002` Logged, `DEC-U01`–`U03` `LOCKED`, Ready for `GATE0`)
-**Active Stage:** `S03` In Progress (`STEP-U11`–`U12` `COMPLETED` -> Next: `STEP-U13` **`GATE0`** Supervisor Class-Map, Literature & Smoke Sign-Off)
+**Last Updated:** `2026-12-03` (`Stage S03` `100% COMPLETED` — **`GATE0 = PASS`** Signed Off by Ms Faiza Feroz, Tag `v0.1.0-custody-verified`)
+**Active Stage:** `S04` Ready (`Stages S01`–`S03` `COMPLETED` -> Next: `STEP-U14` Seed `0` `original` + `6` site gold trainings at `640px`, `amp=true`)
 **Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files, `Rule 4` `stats.py` verified)
 
 ---
@@ -10,7 +10,7 @@
 
 | Gate | Stage | Target Step | Protocol PDF p. 11 Supervisory / Technical Role | Status |
 | :---: | :---: | :---: | :--- | :---: |
-| `GATE0` | `S03` | `STEP-U13` | **Supervisor Class-Map Sign-Off**, Weeks 1–2 PRISMA (`Rule 5`) & `1280px` T4 Smoke (`DEC-U01..03, U09`) | `NOT ASSESSED` |
+| `GATE0` | `S03` | `STEP-U13` | **Supervisor Class-Map Sign-Off**, Weeks 1–2 PRISMA (`Rule 5`) & Real-OPG T4 Smoke (`DEC-U01..03, U09`) | **`PASS` (`2026-12-03`)** |
 | `GATE1` | `S04` | `STEP-U17` | **Protocol Gate 1 (`H3a: 4/6 sites`)**, `Site A val` Calibration (`Rule 2`) & `study_opg.yaml` Freeze (`Rule 1`) | `NOT ASSESSED` |
 | `GATE2` | `S06` | `STEP-U24` | **Protocol Gate 2 (`H1–H3: framing`)**, `3`-Seed `402`-Row `stats.py` Audit (`Rule 4`) & Q1 Venue Lock (`DEC-U10..12`) | `NOT ASSESSED` |
 | `GATE3` | `S08` | `STEP-U30` | Weeks 8–9 Generality (`GS-LoRA`, `YOLOv8s`, `PASCAL VOC`, optional `1 site + 1 class` `LiRA`) | `NOT ASSESSED` |
@@ -33,10 +33,10 @@
   - `[x]` `STEP-U08`: Deduplicated master bibliography (`papers.csv`: `43` unique PDFs, `0` duplicates, `16/16` mandatory seeds) & PRISMA `search_log.md` (`COMPLETED`)
   - `[x]` `STEP-U09`: Two-stage full-text screening (`screening.csv`: `43/43` parity; `2` Stage-1 + `11` Stage-2 excluded) & `30` `TU06` extraction cards (`3` `INC-DET`, `6` `INC-MED`, `21` `INC-METH`) (`COMPLETED`)
   - `[x]` `STEP-U10`: Falsifiable `UGAP01`–`UGAP06` gap matrix (`Rule 5`) & CVPR-2024 `GS-LoRA` COCO-detection spec (`DEC-U09` `LOCKED`) (`COMPLETED`)
-- **`[ ]` `Stage S03` (`STEP-U11`–`STEP-U13` — Private Kaggle Setup, Real-OPG Smoke & `GATE0`):**
+- **`[x]` `Stage S03` (`STEP-U11`–`STEP-U13` — Private Kaggle Setup, Real-OPG Smoke & `GATE0` — `COMPLETED`):**
   - `[x]` `STEP-U11`: Private Kaggle `opg-canonical-7457` mount, `kaggle_session_setup.sh`, `ultralytics==8.4.216`, `12/12` `pytest` & `9/9` Linux/T4 parity (`COMPLETED — PASS`)
   - `[x]` `STEP-U12`: Real-OPG T4 smoke (`1280px` FP32/AMP + `640px` AMP & `1`-ep `EAU` `PASS`, `0` OOM / `0` NaN), `DEV-0002`, & `DEC-U01`–`U03` `LOCKED` (`COMPLETED — PASS`)
-  - `[ ]` `STEP-U13`: **`GATE0`** Supervisor Class-Map, Literature (`Rule 5`) & Real-OPG Smoke Sign-Off (`READY FOR ASSESSMENT`)
+  - `[x]` `STEP-U13`: **`GATE0`** Supervisor Class-Map (`34/34`), Literature (`Rule 5`) & Real-OPG Smoke Sign-Off (`COMPLETED — GATE0 PASS`, tag `v0.1.0-custody-verified`)
 - **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17`):** Week 3 Pilot — Seed `0` `original` + `6` site golds, `Site A val` calibration (`Rule 2`), `H3a` probe & **`GATE1`** freeze (`Rule 1`) (`NOT STARTED`)
 - **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)
 - **`[ ]` `Stage S06` (`STEP-U21`–`STEP-U24`):** Weeks 5–7 — Dual-Kaggle `Seeds 1 & 2` (`30` `YOLO11s` models, `402` rows), unmodified `summarise.py` (`Rule 4`) & **`GATE2`** framing lock (`NOT STARTED`)

@@ -840,9 +840,9 @@
 **Documentation and registry updates:** `gates.csv` (`GATE0 -> PASS`), `dashboard.md` (`Stage S03 = COMPLETED`).
 
 **Verification checklist:**
-- [ ] `GATE0_review.md` includes explicit Supervisor sign-off on `harmonise_opg.yaml` (`34/34`).
-- [ ] `DEC-U01, DEC-U02, DEC-U03, DEC-U04, DEC-U05, DEC-U09` all `LOCKED` in `decisions.csv`.
-- [ ] `GATE0 == PASS` in `gates.csv` and `validate_eau_repo.py` returns `PASS`.
+- [x] `GATE0_review.md` includes explicit Supervisor sign-off on `harmonise_opg.yaml` (`34/34`).
+- [x] `DEC-U01, DEC-U02, DEC-U03, DEC-U04, DEC-U05, DEC-U09` all `LOCKED` in `decisions.csv`.
+- [x] `GATE0 == PASS` in `gates.csv` and `validate_eau_repo.py` returns `PASS`.
 
 **Common mistakes:** Launching `100`-epoch `Seed 0` trainings before Supervisor class-map sign-off.
 

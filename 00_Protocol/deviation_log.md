@@ -20,7 +20,7 @@ Every single line of code or configuration that differs from `odunlearn_original
   3. On cross-volume `OSError`, falls back to `shutil.copy2(src, dst)`.
 - **Scientific Impact Assessment:** **Strictly Non-Semantic (`0.0` algorithmic or numerical effect).** Image pixel bytes, `.txt` labels, in-memory `masking.REGISTRY` site-class masks, random seeds, and Linux/Kaggle execution paths are `100%` bit-identical to the original snapshot.
 - **Verification Evidence:** `E:\OPG_Unlearning\.venv\Scripts\pytest.exe -v E:\OPG_Unlearning\odunlearn\tests` -> **`12 passed in 16.61s`**; [`03_Data_Custody/real_requests_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/real_requests_audit.json) (`9/9` real requests verified).
-- **Supervisor Approval:** Non-semantic OS compatibility fix documented for `GATE0` review (`DEC-U04 = LOCKED`).
+- **Supervisor Approval:** Co-signed by **Ms Faiza Feroz** at `GATE0` (`2026-12-03`, `DEC-U04 = LOCKED`).
 
 
 ---
@@ -37,4 +37,4 @@ Every single line of code or configuration that differs from `odunlearn_original
   3. **`640px, amp=True` (AMP):** Training peaked at `2.82 GiB` VRAM and `116.28 s/epoch` (`2.10–3.23 hrs/model`, `63.0–96.9` T4 hrs for `30` models — directly inside `Protocol PDF p. 9`'s `45–90` hr target!), and `1`-epoch `EAU + evaluate + MIA + KL + relearn` **PASSED with `0` OOMs and `0` NaNs** at `10.98 GiB` VRAM (`3.58 GiB` headroom) on both `site-F` (`53.0s`) and `class-HC05_Implant` (`65.6s`, `test_forget_cls_mAP50 = 0.000`, `Fr = 0.232`).
 - **Scientific Impact Assessment:** Uniform across every seed, every request, every `original`/`gold` oracle, and every unlearning method (`0` unequal budget, `0` code edits to `methods.py` or `stats.py`); strictly adheres to `Protocol PDF p. 5` (`batch = 8` everywhere) and `Protocol PDF p. 9` (resolution locked before Seed `0`).
 - **Verification Evidence:** [`01_Project_Management/reviews/smoke_benchmark_summary.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/smoke_benchmark_summary.json) (`SESS-U002`, `SESS-U003`); `12/12` `pytest` + `validate_eau_repo.py = PASS`.
-- **Supervisor Approval:** Scheduled for formal co-signature by **Ms Faiza Feroz** at `GATE0` (`STEP-U13`) prior to Seed `0` training (`STEP-U14`).
+- **Supervisor Approval:** Co-signed by **Ms Faiza Feroz** at `GATE0` (`2026-12-03`, `DEC-U01`–`DEC-U02 = LOCKED` prior to Seed `0` training).
