@@ -1,4 +1,4 @@
-# `GATE0` Assessment Packet — Class-Map Sign-Off, Systematic Review (`Rule 5`) & Real-OPG T4 Smoke Readiness
+# `GATE0` Assessment Packet — Class-Map Sign-Off, Structured Literature Review (`Rule 5`) & Real-OPG T4 Smoke Readiness
 
 - **Gate ID:** `GATE0` | **Target Step:** `STEP-U13` (`Stage S03` Final Synchronization Gate) | **Assessed Date:** `2026-12-03`
 - **Blocking For:** `Stage S04` (`STEP-U14` — Week 3 Pilot Seed `0` `original` + `6` site gold trainings)
@@ -29,7 +29,7 @@
 | **3. Visual Overlay Box QA Sheet** | Local off-Git `data/qa_canonical_6site_overlays.jpg` | Visual verification of bounding-box integrity across all `6` clinical sites (`A`–`F`, attached for Supervisor inspection) | `READY` |
 | **4. Real `9/9` Unlearning Requests** | [`real_requests_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/real_requests_audit.json) | `6` site (`A`–`F`), `2` class (`HC05_Implant`, `HC01_Caries`), `1` grouped `10%` sample — **`100%` bit-identical between Windows & Kaggle Linux T4** | `PASS` |
 | **5. Private Kaggle Dataset Bundle** | [`kaggle_bundle_manifest.json`](file:///E:/OPG_Unlearning/03_Data_Custody/kaggle_bundle_manifest.json) | `odunlearn_opg_canonical_7457.zip` (`6.014 GB`, `SHA-256: caf2f463...`) mounted as **Private** `opg-canonical-7457` (`0` edits to `study_opg.yaml` path) | `PASS` |
-| **6. Weeks 1–2 Systematic Review (`Rule 5`)** | [`gap_synthesis_matrix.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md) · [`search_log.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/search_log.md) | `43` unique full-text PDFs screened -> **`30` `TU06` extraction cards** (`3` `INC-DET`, `6` `INC-MED`, `21` `INC-METH`, `16/16` seeds); `UGAP02`–`04` `supported-within-search`, `UGAP01/05/06` honestly `narrowed`; zero unsupported `"first"` claims | `PASS` |
+| **6. Weeks 1–2 Structured Literature Review (`Rule 5`)** | [`gap_synthesis_matrix.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/gap_synthesis_matrix.md) · [`search_log.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/search_log.md) | `43` unique full-text PDFs (Google Scholar) screened -> **`30` `TU06` extraction cards** (`3` `INC-DET`, `6` `INC-MED`, `21` `INC-METH`, `16/16` seeds); `UGAP02`–`04` `supported-within-search`, `UGAP01/05/06` honestly `narrowed`; zero unsupported `"first"` claims | `PASS` |
 | **7. `GS-LoRA` YOLO Adaptation Spec** | [`STEP_U25_gslora_spec.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U25_gslora_spec.md) | Exact `ConvLoRALayer` (`r=8, alpha=16, from_layer=11`, `G=8` groups, `35` `YOLO11s` / `30` `YOLOv8s` adapters, `dfl.conv` & final projections frozen, `warmup_frac=0.2`, lossless `< 1e-5` merge, `18` CPU tests) | `PASS` |
 | **8. Kaggle T4 Parity & Real-OPG Smoke** | [`STEP_U11_kaggle_parity_log.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md) · [`smoke_benchmark_summary.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/smoke_benchmark_summary.json) | `1280px` FP32 (`14.29 GiB`, `20.2m/ep`) & `1280px` AMP (`8.29 GiB`, `5.0m/ep`) both **OOM during `1280px` `EAU` (`14.53/14.56 GiB`)**; **`640px` AMP `PASSES` (`2.82 GiB` train, `1.94m/ep`, `63–97h/30` models; `10.98 GiB` `EAU` `PASS` on `site-F` & `HC05`, `0` OOM, `0` NaN)** | `PASS` |
 
@@ -70,5 +70,5 @@ All `6` `GATE0`-blocking decisions (plus `DEC-U16`) are formally `LOCKED` in [`d
 
 - **Akhtaruzzaman Anik (Data Custody & Compute Lead):** `Signed / Approved — 2026-12-03`
 - **Mahajub Al Shabah (Methods, Literature & Stats Lead):** `Signed / Approved — 2026-12-03`
-- **Ms Faiza Feroz (Principal Supervisor — Mandatory `GATE0` Sign-Off):** `Approved & Signed Off — 2026-12-03 (34/34 class map, Rule 5 systematic review + DEC-U09, and DEC-U01..U03 / DEV-0002 640px amp=true compute plan)`
+- **Ms Faiza Feroz (Principal Supervisor — Mandatory `GATE0` Sign-Off):** `Approved & Signed Off — 2026-12-03 (34/34 class map, Rule 5 structured literature review + DEC-U09, and DEC-U01..U03 / DEV-0002 640px amp=true compute plan)`
 - **Israt Jahan (Co-Supervisor, optional at `GATE0`):** `Not required at GATE0 (mandatory at GATE2, GATE4, GATE5)`

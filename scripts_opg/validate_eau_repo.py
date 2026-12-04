@@ -198,6 +198,8 @@ def main() -> int:
         "scripts_opg/run_kaggle_dual_t4.py": 150,
         "scripts_opg/audit_model_checkpoints.py": 100,
         "scripts_opg/calibrate_style_siteA_val.py": 180,
+        "scripts_opg/h3a_control_decision.py": 100,
+        "scripts_opg/run_step_u16_h3a_probe.py": 150,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():

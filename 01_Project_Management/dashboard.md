@@ -10,8 +10,8 @@
 
 | Gate | Stage | Target Step | Protocol PDF p. 11 Supervisory / Technical Role | Status |
 | :---: | :---: | :---: | :--- | :---: |
-| `GATE0` | `S03` | `STEP-U13` | **Supervisor Class-Map Sign-Off**, Weeks 1–2 PRISMA (`Rule 5`) & Real-OPG T4 Smoke (`DEC-U01..03, U09`) | **`PASS` (`2026-12-03`)** |
-| `GATE1` | `S04` | `STEP-U17` | **Protocol Gate 1 (`H3a: 4/6 sites`)**, `Site A val` Calibration (`Rule 2`) & `study_opg.yaml` Freeze (`Rule 1`) | `NOT ASSESSED` |
+| `GATE0` | `S03` | `STEP-U13` | **Supervisor Class-Map Sign-Off**, Weeks 1–2 Structured Literature Review (`Rule 5`) & Real-OPG T4 Smoke (`DEC-U01..03, U09`) | **`PASS` (`2026-12-03`)** |
+| `GATE1` | `S04` | `STEP-U17` | **Protocol Gate 1 (`DEV-0003` `H3a` `B–F` Control)**, `Site A val` Calibration (`Rule 2`) & `study_opg.yaml` Freeze (`Rule 1`) | `NOT ASSESSED` |
 | `GATE2` | `S06` | `STEP-U24` | **Protocol Gate 2 (`H1–H3: framing`)**, `3`-Seed `402`-Row `stats.py` Audit (`Rule 4`) & Q1 Venue Lock (`DEC-U10..12`) | `NOT ASSESSED` |
 | `GATE3` | `S08` | `STEP-U30` | Weeks 8–9 Generality (`GS-LoRA`, `YOLOv8s`, `PASCAL VOC`, optional `1 site + 1 class` `LiRA`) | `NOT ASSESSED` |
 | `GATE4` | `S10` | `STEP-U36` | **Supervisor Hypothesis-Table Pre-Writing Review (`Protocol p. 11`)**, `R4` `0`-Diff Clean-Room & `CC-BY-4.0` Audit | `NOT ASSESSED` |
@@ -28,9 +28,9 @@
   - `[x]` `STEP-U04`: `.venv` (`ultralytics==8.4.216`), `_link_file` (`DEV-0001`), `12/12` `pytest` & `9/9` request audit (`COMPLETED — PASS`)
   - `[x]` `STEP-U05`: Single `6.014 GB` Private Kaggle zip (`SHA-256: caf2f463...`) & Git custody guard (`COMPLETED — PASS`)
   - `[x]` `STEP-U06`: `v2.0.0` `14`-Chapter OS, `42`-Step Blueprint (`20` fields/step), registries, validator & GitHub remote (`COMPLETED`)
-- **`[x]` `Stage S02` (`STEP-U07`–`STEP-U10` — Systematic Unlearning Review, `Rule 5` — `COMPLETED`):**
-  - `[x]` `STEP-U07`: PRISMA-2020 search protocol (`02_Literature/unlearning_systematic_search/search_protocol.md`, `Query-U1..U4`, `SEED-01..16`, `7`-item quality rubric) (`COMPLETED`)
-  - `[x]` `STEP-U08`: Deduplicated master bibliography (`papers.csv`: `43` unique PDFs, `0` duplicates, `16/16` mandatory seeds) & PRISMA `search_log.md` (`COMPLETED`)
+- **`[x]` `Stage S02` (`STEP-U07`–`STEP-U10` — Structured Literature Review, `Rule 5` — `COMPLETED`):**
+  - `[x]` `STEP-U07`: Structured literature search protocol (`02_Literature/unlearning_systematic_search/search_protocol.md`, `Query-U1..U4`, `SEED-01..16`, `7`-item quality rubric; Google Scholar-only -> called *"structured literature review"* in manuscript per `2026-12-04` supervisor correction) (`COMPLETED`)
+  - `[x]` `STEP-U08`: Deduplicated master bibliography (`papers.csv`: `43` unique PDFs, `0` duplicates, `16/16` mandatory seeds) & `search_log.md` (`COMPLETED`)
   - `[x]` `STEP-U09`: Two-stage full-text screening (`screening.csv`: `43/43` parity; `2` Stage-1 + `11` Stage-2 excluded) & `30` `TU06` extraction cards (`3` `INC-DET`, `6` `INC-MED`, `21` `INC-METH`) (`COMPLETED`)
   - `[x]` `STEP-U10`: Falsifiable `UGAP01`–`UGAP06` gap matrix (`Rule 5`) & CVPR-2024 `GS-LoRA` COCO-detection spec (`DEC-U09` `LOCKED`) (`COMPLETED`)
 - **`[x]` `Stage S03` (`STEP-U11`–`STEP-U13` — Private Kaggle Setup, Real-OPG Smoke & `GATE0` — `COMPLETED`):**
@@ -40,7 +40,7 @@
 - **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17` — Week 3 Pilot, `Rule 2` Calibration & `GATE1` — `IN PROGRESS`):**
   - `[x]` `STEP-U14`: Seed `0` `original` + `6` site gold `YOLO11s` detectors (`640px`, `amp=true`, Dual-T4 `15.65h` wall / `29.52` GPU-h; `7/7` unique `SHA-256`, `nc=5`, `seed0_site_models_manifest.json`) (`COMPLETED — PASS`)
   - `[x]` `STEP-U15`: `Site A val` (`214` OPGs) `StyleBank` strength calibration (`Rule 2`, **`DEC-U06 = LOCKED`** to `S0_shipped`: `|gap|` `0.22807 -> 0.07075`, `0` overshoot) (`COMPLETED — PASS`)
-  - `[ ]` `STEP-U16`: Zero-training `6`-site `H3a` probe (`seed0/original` vs `6` site golds) (`NEXT — Mahajub Al Shabah`)
+  - `[ ]` `STEP-U16`: Zero-training `6`-site `H1` + `DEV-0003` `H3a` probe (`probe_style` vs `probe_selfstyle` degradation control on `Sites B–F`, GroupID CI, `convention_table.csv`) (`NEXT — Mahajub Al Shabah`)
   - `[ ]` `STEP-U17`: **`GATE1`** (`H3a: 4/6 sites`) & `study_opg.yaml` cryptographic freeze (`Rule 1`) (`NOT STARTED`)
 - **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)
 - **`[ ]` `Stage S06` (`STEP-U21`–`STEP-U24`):** Weeks 5–7 — Dual-Kaggle `Seeds 1 & 2` (`30` `YOLO11s` models, `402` rows), unmodified `summarise.py` (`Rule 4`) & **`GATE2`** framing lock (`NOT STARTED`)

@@ -5,11 +5,11 @@
 - **Primary Author:** Mahajub Al Shabah (Stage `S02` Lead & Reviewer 1)
 - **Independent Verification & Consensus:** Akhtaruzzaman Anik (Reviewer 2 / Tie-Breaker)
 - **Completion Date:** `2026-12-03` (`Search Cutoff: 2026-12-01`)
-- **PRISMA-2020 Audit Lineage:** [`search_log.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/search_log.md) · [`papers.csv`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/papers.csv) (`43` unique deduplicated full-text PDFs) · [`screening.csv`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/screening.csv) (`2` Stage-1 `EXC-TASK` + `11` Stage-2 excluded [`10` `EXC-TASK`, `1` `EXC-DIFF`] = **`30` Included Core Studies** across [`summaries/`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/summaries): **`3` `INC-DET`**, **`6` `INC-MED`**, **`21` `INC-METH`**)
+- **Structured Literature Review Audit Lineage (Supervisor Terminology Lock, `2026-12-04`):** Retrieval used **Google Scholar only** (no multi-database Scopus/IEEE bulk exports), so per Ms Faiza Feroz's `2026-12-04` correction the manuscript must term this a **"structured literature review"** (NOT a `"PRISMA-2020 systematic review"`). Lineage: [`search_log.md`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/search_log.md) · [`papers.csv`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/papers.csv) (`43` unique deduplicated full-text PDFs) · [`screening.csv`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/screening.csv) (`2` Stage-1 `EXC-TASK` + `11` Stage-2 excluded [`10` `EXC-TASK`, `1` `EXC-DIFF`] = **`30` Included Core Studies** across [`summaries/`](file:///E:/OPG_Unlearning/02_Literature/unlearning_systematic_search/summaries): **`3` `INC-DET`**, **`6` `INC-MED`**, **`21` `INC-METH`**)
 
 ---
 
-## 1. Executive Synthesis & PRISMA Evidence Base
+## 1. Executive Synthesis & Structured Literature Review Evidence Base
 
 Across four structured query blocks (`Query-U1`–`Query-U4`) and bidirectional citation snowballing from all `16` protocol-mandated seeds (`SEED-01`–`SEED-16`), `65` raw candidate records were deduplicated to **`43` unique full-text PDFs** (`UPAP0001`–`UPAP0043`), all inspected page-by-page. Following two-stage dual-reviewer screening (`13` excluded: `10` continual/anti-forgetting vision or medical learning works `UPAP0031`–`UPAP0040`, `1` generative diffusion erasure benchmark `UPAP0041`, and `2` non-ML lexical false positives `UPAP0042`–`UPAP0043`), **`30` included primary studies (`UPAP0001`–`UPAP0030`)** underwent structured `7`-item methodological quality appraisal.
 

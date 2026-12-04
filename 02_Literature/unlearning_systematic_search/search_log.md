@@ -1,4 +1,4 @@
-# PRISMA-2020 Systematic Search & Deduplication Log (`STEP-U08`)
+# Structured Literature Review Search & Deduplication Log (`STEP-U08`)
 
 | Field | Value |
 | :--- | :--- |
@@ -27,7 +27,7 @@ All candidate full-text PDFs were retrieved lawfully via **Google Scholar** (`Cu
 | **`Query-U3`** | `(intitle:unlearning OR intitle:forgetting) (LoRA OR "group sparse" OR distillation OR "gradient projection" OR "weight saliency" OR BatchNorm) (CIFAR OR ImageNet OR COCO OR "object detection")` | `2019–2026` | **4** *(+ `UPAP0001/03/04/06/07/08/11`)* | `UPAP0022`–`UPAP0024` (`04_Query_U3_Vision_Unlearning_Methods/`) + `UPAP0041` (`06_Continual_Forgetting_and_Generative_Related/`) |
 | **`Query-U4`** | `(intitle:unlearning OR intitle:forgetting) (relearning OR "fine-tuning attack" OR LiRA OR "likelihood ratio" OR "membership inference" OR "over-unlearning")` | `2019–2026` *(+ `2013` false-positive `UPAP0043`)* | **8** *(+ `UPAP0005/12/13`)* | `UPAP0025`–`UPAP0030` (`05_Query_U4_Audits_MIA_Relearning/`) + `UPAP0042`–`UPAP0043` (`07_Off_Topic_False_Positives/`) |
 
-> **Transparent Coverage Disclosure:** Institutional bulk `.ris`/`.bib` exports from Scopus and IEEE Xplore were not exported separately in this manual Google Scholar curation pass; exact Google Scholar top-page screening was performed manually by the research team, retaining both primary in-scope candidates (`UPAP0001`–`UPAP0030`) and representative boundary/false-positive records (`UPAP0031`–`UPAP0043`) for auditable Stage-1/Stage-2 screening in `STEP-U09`. Any database coverage constraint will be reported transparently in Manuscript §2/§7.
+> **Transparent Coverage & Terminology Disclosure (Supervisor Correction, `2026-12-04`):** Institutional bulk `.ris`/`.bib` exports from Scopus and IEEE Xplore were not exported separately in this manual **Google Scholar-only** curation pass; exact Google Scholar top-page screening was performed manually by the research team, retaining both primary in-scope candidates (`UPAP0001`–`UPAP0030`) and representative boundary/false-positive records (`UPAP0031`–`UPAP0043`) for auditable Stage-1/Stage-2 screening in `STEP-U09`. Per Ms Faiza Feroz's `2026-12-04` review, the manuscript must describe this strictly as a **"structured literature review"** (not a `"PRISMA-2020 systematic review"`), and report the single-engine retrieval constraint transparently in Manuscript §2/§7.
 
 ---
 
