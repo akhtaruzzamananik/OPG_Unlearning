@@ -38,3 +38,20 @@ Every single line of code or configuration that differs from `odunlearn_original
 - **Scientific Impact Assessment:** Uniform across every seed, every request, every `original`/`gold` oracle, and every unlearning method (`0` unequal budget, `0` code edits to `methods.py` or `stats.py`); strictly adheres to `Protocol PDF p. 5` (`batch = 8` everywhere) and `Protocol PDF p. 9` (resolution locked before Seed `0`).
 - **Verification Evidence:** [`01_Project_Management/reviews/smoke_benchmark_summary.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/smoke_benchmark_summary.json) (`SESS-U002`, `SESS-U003`); `12/12` `pytest` + `validate_eau_repo.py = PASS`.
 - **Supervisor Approval:** Co-signed by **Ms Faiza Feroz** at `GATE0` (`2026-12-03`, `DEC-U01`–`DEC-U02 = LOCKED` prior to Seed `0` training).
+---
+
+### `DEV-0003` — H3a Degradation Control, Calibration-Site Exclusion and CI-Based Site Counting (pre-`STEP-U16`)
+
+- **Date:** `2026-12-04` | **Step:** `STEP-U16` (logged **before** any H3a result exists) | **Author:** Supervisor review (Ms Faiza Feroz), implemented by Mahajub Al Shabah
+- **Affected File(s):** `odunlearn/odunlearn/runner.py` (new `probe_selfstyle` block, ~10 lines; no other behaviour changed), `odunlearn/configs/study_opg.yaml` (`methods.probe_selfstyle: {}`), new `scripts_opg/h3a_control_decision.py`, `scripts_opg/run_step_u16_h3a_probe.py` (row-count asserts 18/12 -> 24/18; calls the decision script). `stats.py` remains untouched (Rule 4).
+- **Reason (evidence from `STEP_U15_style_calibration.json`, Site A val, seed 0):** relative to the original model, the site-A gold model keeps Impacted (AP50 ratio 0.88) and Residual root (0.37) but collapses Caries (0.0003), Periapical (0.04) and Implant (0.03). The style probe instead shrinks every class (0.30 to 0.83). Because gold mAP is below original mAP, **any** image degradation moves the original towards gold, so the protocol's H3a cannot separate cross-site style transfer from generic degradation. The class pattern also suggests that site-specific labelling conventions (e.g. lesion-level vs tooth-level caries boxes), not scanner appearance, drive much of the site gap.
+- **Deviation Applied:**
+  1. **Degradation control `probe_selfstyle`:** identical gamma/contrast/blur/noise and histogram matching, but histogram references are drawn from the forgotten site's own training images, so no cross-site style is transferred.
+  2. **H3a counted on sites B, C, D, E, F only.** Site A was used for StyleBank calibration (Rule 2) and cannot also test the hypothesis.
+  3. **CI-based per-site verdict** (GroupID bootstrap, B = 1000, identical resamples for all four conditions): with `d_orig = |F_style - F_gold| - |F_orig - F_gold|` and `d_self = |F_style - F_gold| - |F_self - F_gold|`, a site is PASS if both 95% CI upper bounds are < 0, FAIL if either lower bound is > 0, otherwise UNDECIDED.
+  4. **H3a decision:** SUPPORTED if PASS >= 4 of 5; KILLED if FAIL >= 2; otherwise INCONCLUSIVE, decided and documented by the supervisors at `GATE1`.
+  5. **Pre-registered for `GATE2` (implemented in a separate script before seed 1 results are read; `stats.py` untouched):** H1 and H3 count a site only when its GroupID-bootstrap CI excludes zero; UNDECIDED sites are reported, not counted as wins. Site D (53% of training images) is reported separately as the majority-site case in every site-level table, and H1/H3 are additionally reported on sites A, B, C, E, F.
+  6. **Convention table:** per-site, per-class AP50 ratios (gold, style, self-style vs original) are reported as a pre-planned secondary analysis.
+- **Scientific Impact Assessment:** Makes H3a stricter and falsifiable against a degradation explanation; no method, training budget or endpoint definition changes. Original and gold checkpoints from `STEP-U14` are reused unchanged.
+- **Verification Evidence:** synthetic smoke (`configs/smoke.yaml`, site B): control and decision script run end to end; `12/12` `pytest` pass; `stats.py` hash unchanged.
+- **Supervisor Approval:** Ms Faiza Feroz, `2026-12-04` (to be confirmed by the supervisor before `STEP-U16` runs).

@@ -162,8 +162,18 @@ class Study:
                     om = load_detector(orig_path, self.device)
                     pr = self.eval_model(om, lists, pdir, df, transform=bank, tag="")
                     self._write_row(seed, req, "probe_style", 0.0, self.metrics(pr, req), {}, {}, None, {})
+                # DEV-0003 degradation control for H3a: identical photometric perturbation, but histograms are
+                # matched to OTHER images of the forgotten site itself, so no cross-site style is transferred.
+                # H3a counts a site only if probe_style is closer to gold than this control.
+                if req.kind == "site" and "probe_selfstyle" in methods:
+                    sdir = rdir / "probe_selfstyle"
+                    self_bank = build_bank_from_loader(self.loader(lists["forget"], shuffle=True),
+                                                       n=U.get("style_refs", 64), seed=seed + 1000, cfg=U.get("style"))
+                    om = load_detector(orig_path, self.device)
+                    sr = self.eval_model(om, lists, sdir, df, transform=self_bank, tag="")
+                    self._write_row(seed, req, "probe_selfstyle", 0.0, self.metrics(sr, req), {}, {}, None, {})
                 for mname, mhp in methods.items():
-                    if mname == "probe_style" or (only_methods and mname not in only_methods):
+                    if mname in ("probe_style", "probe_selfstyle") or (only_methods and mname not in only_methods):
                         continue
                     if mname.split("@")[0] == "suppress" and req.kind != "class":
                         continue

@@ -146,8 +146,19 @@ def main() -> int:
     ep = pd.read_csv(ep_csv)
     hyp = json.loads(hyp_json.read_text(encoding="utf-8"))
 
-    assert len(flat) == 18, f"Expected 18 rows in results_flat.csv, got {len(flat)}"
-    assert len(ep) == 12, f"Expected 12 rows in endpoints.csv, got {len(ep)}"
+    # DEV-0003: 6 sites x {probe_style, probe_selfstyle, original, gold}
+    assert len(flat) == 24, f"Expected 24 rows in results_flat.csv, got {len(flat)}"
+    assert len(ep) == 18, f"Expected 18 rows in endpoints.csv, got {len(ep)}"
+
+    # DEV-0003: pre-registered H3a decision (sites B-F, degradation control, GroupID bootstrap)
+    ctrl_dir = out_dir / "h3a_control"
+    cmd2 = [sys.executable, str(UNLEARN_ROOT / "scripts_opg" / "h3a_control_decision.py"),
+            "--workdir", str(study.work), "--seed", "0", "--B", "1000", "--out", str(ctrl_dir)]
+    print(f"[STEP-U16] Running DEV-0003 H3a control decision: {' '.join(cmd2)}", flush=True)
+    subprocess.run(cmd2, cwd=str(UNLEARN_ROOT), check=True)
+    ctrl_json = ctrl_dir / "h3a_control_decision.json"
+    conv_csv = ctrl_dir / "convention_table.csv"
+    h3a_ctrl = json.loads(ctrl_json.read_text(encoding="utf-8"))
     for col in ("F", "N", "R", "dF", "dN", "dR"):
         n_nan = int(flat[col].isna().sum())
         assert n_nan == 0, f"Unexpected NaN in results_flat.csv column {col}: {n_nan}"
@@ -164,6 +175,7 @@ def main() -> int:
         "results_flat_rows": len(flat),
         "endpoints_rows": len(ep),
         "hypotheses": hyp,
+        "h3a_dev0003": {"decision": h3a_ctrl["h3a"], "counts": h3a_ctrl["counts"]},
     }
     meta_path = out_dir / "step_u16_run_meta.json"
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -172,7 +184,7 @@ def main() -> int:
     bundle = Path(args.bundle_out)
     if args.bundle_out and bundle.parent.exists():
         with tarfile.open(bundle, "w:gz") as tf:
-            for p in (flat_csv, ep_csv, hyp_json, meta_path, study.results):
+            for p in (flat_csv, ep_csv, hyp_json, meta_path, study.results, ctrl_json, conv_csv):
                 if p.exists():
                     tf.add(p, arcname=p.name)
         print(f"[STEP-U16] Exported compact bundle: {bundle} ({bundle.stat().st_size / 1024:.1f} KiB)", flush=True)
@@ -186,6 +198,8 @@ def main() -> int:
             "hypotheses": hyp,
             "results_flat_csv": flat_csv.read_text(encoding="utf-8"),
             "endpoints_csv": ep_csv.read_text(encoding="utf-8"),
+            "h3a_control_decision": h3a_ctrl,
+            "convention_table_csv": conv_csv.read_text(encoding="utf-8"),
         },
         indent=2,
     ))

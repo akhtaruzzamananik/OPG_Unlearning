@@ -39,6 +39,7 @@ unlearn:
 
 methods:                     # name@variant -> options; same budget for all
   probe_style: {}            # H3a zero-training probe (site requests only)
+  probe_selfstyle: {}        # DEV-0003 degradation control for H3a (site requests only)
   original: {}
   finetune: {}
   grad_ascent: {alpha: 0.5, ascent_cap: 5.0}
