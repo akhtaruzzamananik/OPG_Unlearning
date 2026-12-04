@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -193,6 +193,9 @@ def main() -> int:
         "01_Project_Management/reviews/GATE0_review.md": 60,
         "scripts_opg/kaggle_session_setup.sh": 40,
         "scripts_opg/run_real_t4_smoke.py": 150,
+        "scripts_opg/train_models_batch.py": 120,
+        "scripts_opg/run_kaggle_dual_t4.py": 150,
+        "scripts_opg/audit_model_checkpoints.py": 100,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -309,6 +312,22 @@ def main() -> int:
         eau640 = sm.get("eau_1ep_smoke_640px", {})
         if sm.get("overall_smoke_verdict") != "PASS_AT_640PX_AMP_TRUE" or eau640.get("site-F", {}).get("status") != "PASS" or eau640.get("class-HC05_Implant", {}).get("status") != "PASS":
             errors.append("smoke_benchmark_summary.json failed PASS_AT_640PX_AMP_TRUE invariants!")
+
+    pilot_manifest_path = root / "01_Project_Management/reviews/seed0_site_models_manifest.json"
+    if not pilot_manifest_path.exists():
+        errors.append("Missing 01_Project_Management/reviews/seed0_site_models_manifest.json")
+    else:
+        pm = json.loads(pilot_manifest_path.read_text(encoding="utf-8"))
+        models = pm.get("models", [])
+        if (
+            pm.get("manifest_tag") != "seed0_pilot"
+            or pm.get("expected_nc") != 5
+            or pm.get("total_models") != 7
+            or pm.get("unique_sha256_count") != 7
+            or len(models) != 7
+            or any(m.get("nc") != 5 or int(m.get("best_epoch", -1)) < 10 for m in models)
+        ):
+            errors.append("seed0_site_models_manifest.json failed 7/7 unique SHA-256 / nc==5 / best_epoch>=10 invariants!")
 
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0

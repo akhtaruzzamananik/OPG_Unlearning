@@ -38,21 +38,28 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _best_val_map50(results_csv: Path) -> float | None:
+def _results_csv_stats(results_csv: Path) -> tuple[int | None, int | None, float | None]:
+    """Return (best_epoch_by_map50, epochs_trained, best_val_map50) from Ultralytics results.csv."""
     if not results_csv.exists():
-        return None
-    best = None
+        return None, None, None
+    best_map = None
+    best_ep = None
+    n_rows = 0
     with results_csv.open("r", encoding="utf-8", newline="") as f:
-        for r in csv.DictReader(f):
-            for k, v in r.items():
-                if k.strip() == "metrics/mAP50(B)":
-                    try:
-                        val = float(v.strip())
-                        if best is None or val > best:
-                            best = val
-                    except ValueError:
-                        pass
-    return round(best, 5) if best is not None else None
+        for idx, r in enumerate(csv.DictReader(f), start=1):
+            n_rows += 1
+            clean = {k.strip(): v.strip() for k, v in r.items()}
+            ep = int(float(clean.get("epoch", idx)))
+            raw_map = clean.get("metrics/mAP50(B)")
+            if raw_map is not None:
+                try:
+                    val = float(raw_map)
+                    if best_map is None or val > best_map:
+                        best_map = val
+                        best_ep = ep
+                except ValueError:
+                    pass
+    return best_ep, (n_rows if n_rows else None), (round(best_map, 5) if best_map is not None else None)
 
 
 def main() -> int:
@@ -110,7 +117,9 @@ def main() -> int:
             if not all(torch.isfinite(p).all() for p in model.parameters()):
                 errors.append(f"{tag}: non-finite (NaN/Inf) weights detected!")
 
-            best_ep = int(info.get("best_epoch", -1))
+            csv_best_ep, epochs_trained, best_map = _results_csv_stats(sdir / "results.csv")
+            raw_best_ep = int(info.get("best_epoch", -1))
+            best_ep = raw_best_ep if raw_best_ep >= 0 else (csv_best_ep if csv_best_ep is not None else -1)
             secs = float(info.get("seconds", -1.0))
             if best_ep < args.min_best_epoch:
                 errors.append(f"{tag}: best_epoch={best_ep} < min_best_epoch={args.min_best_epoch}")
@@ -125,14 +134,14 @@ def main() -> int:
                 "size_bytes": model_pt.stat().st_size,
                 "nc": nc,
                 "best_epoch": best_ep,
+                "epochs_trained": epochs_trained,
                 "train_seconds": round(secs, 2),
                 "train_hours": round(secs / 3600.0, 3),
             }
-            best_map = _best_val_map50(sdir / "results.csv")
             if best_map is not None:
                 entry["best_val_mAP50"] = best_map
             entries.append(entry)
-            print(f"  [OK] {tag:24s} | nc={nc} | ep={best_ep:3d} | {entry['train_hours']:5.2f}h | sha256={digest[:16]}...")
+            print(f"  [OK] {tag:24s} | nc={nc} | best_ep={best_ep:3d}/{epochs_trained or '?'} | mAP50={best_map} | {entry['train_hours']:5.2f}h | sha256={digest[:16]}...")
 
     if errors:
         print("\nCHECKPOINT AUDIT = FAIL")

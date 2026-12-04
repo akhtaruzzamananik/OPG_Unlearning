@@ -5,7 +5,7 @@
 - **Research Leads:** Akhtaruzzaman Anik (`232-15-252`) & Mahajub Al Shabah (`232-15-900`)
 - **Supervisors:** Ms Faiza Feroz (Principal Supervisor & Protocol Author) & Israt Jahan (Co-Supervisor)
 - **Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-- **Status:** Stages `S01`–`S03` (`STEP-U01`–`STEP-U13`) Completed · **`GATE0 = PASS`** (`v0.1.0-custody-verified`) · Stage `S04` (`STEP-U14`) Ready · `GATE1`–`GATE5` `NOT ASSESSED`
+- **Status:** Stages `S01`–`S03` & `STEP-U14` Completed · **`GATE0 = PASS`** (`v0.1.0-custody-verified`) · Stage `S04` Active (Next: `STEP-U15`) · `GATE1`–`GATE5` `NOT ASSESSED`
 
 ---
 
@@ -14,12 +14,12 @@
 1. **[`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md)** (`DOC-EAU-ROS-001 v2.0.0`): `14`-chapter + `6`-appendix Q1 scientific, mathematical, statistical, and pre-registration handbook (`PF01`–`PF30`, `Rules 1–5`, Base/Gold Detector Training OS, `EAU` + `DP1`–`DP5` + `GS-LoRA` derivations, unmodified `stats.py` `H1`–`H5` rules, `N=9` `Friedman + Nemenyi` protocol, `TU01`–`TU20` copy-ready templates, and page-by-page Protocol PDF coverage).
 2. **[`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md)** (`DOC-EAU-PEB-001 v2.0.0`): Sequential `12`-stage (`S01`–`S12`), `42`-step (`STEP-U01`–`STEP-U42`), `6`-gate (`GATE0`–`GATE5`) execution manual with `20` standalone operational fields per step—strictly enforcing Ms Faiza Feroz's 11-page protocol with zero unauthorized scope creep.
 3. **[`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf)**: Frozen 11-page pre-registered protocol authored by Ms Faiza Feroz (`2026-11-23`, local Tier-2 off-Git custody).
-4. **[`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md)**: Chronological audit trail of every code/config change relative to `odunlearn_original_snapshot.zip` (`DEV-0001` logged).
+4. **[`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md)**: Chronological audit trail of every code/config change relative to `odunlearn_original_snapshot.zip` (`DEV-0001`, `DEV-0002` logged & co-signed at `GATE0`).
 5. **[`01_Project_Management/dashboard.md`](file:///E:/OPG_Unlearning/01_Project_Management/dashboard.md)**: Live `12`-stage / `42`-step progress, `GATE0`–`GATE5`, `DEC-U01`–`DEC-U16`, and compute tracking board.
 
 ---
 
-## Verified Data, Literature, Kaggle T4 & `GATE0` Custody Summary (`STEP-U01`–`STEP-U13` = `PASS`)
+## Verified Data, Literature, Kaggle T4, `GATE0` & Pilot Model Custody (`STEP-U01`–`STEP-U14` = `PASS`)
 
 | Verification Item | Verified Value / Checksum | Audit Artifact |
 | :--- | :--- | :--- |
@@ -29,6 +29,7 @@
 | **Harmonised `HC01`–`HC05` Boxes** | **`21,167` boxes** (`HC02=7,890`, `HC01=7,703`, `HC04=2,302`, `HC03=2,266`, `HC05=1,006`) from `41,103` source boxes | [`03_Data_Custody/harmonise_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/harmonise_audit.json) |
 | **Real Unlearning Requests** | **`9/9` verified** (`site-A..F`, `class-HC05_Implant`, `class-HC01_Caries`, `sample-0.1-s0`) | [`03_Data_Custody/real_requests_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/real_requests_audit.json) |
 | **Portable Kaggle Zip Bundle** | `data/odunlearn_opg_canonical_7457.zip` (`6.014 GB`, `SHA-256: caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194`) | [`03_Data_Custody/kaggle_bundle_manifest.json`](file:///E:/OPG_Unlearning/03_Data_Custody/kaggle_bundle_manifest.json) |
+| **Seed 0 Pilot Detectors (`STEP-U14`)** | **`7/7` `YOLO11s`** (`original` + `site-A..F`, `640px`, `amp=true`, `nc=5`, **`7/7` unique `SHA-256`**, `29.52` GPU-h) | [`01_Project_Management/reviews/seed0_site_models_manifest.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/seed0_site_models_manifest.json) |
 | **Unit Test & Git Custody Suite** | **`12/12` `pytest` passed** (`ultralytics==8.4.216`) · **`0` forbidden tracked files** · **`Rule 4` `stats.py` 100% intact** | [`scripts_opg/validate_eau_repo.py`](file:///E:/OPG_Unlearning/scripts_opg/validate_eau_repo.py) |
 
 ---

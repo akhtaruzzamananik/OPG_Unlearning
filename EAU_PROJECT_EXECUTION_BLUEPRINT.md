@@ -901,9 +901,9 @@
 **Documentation and registry updates:** Append `3` session rows to `compute_ledger.csv`; mark `STEP-U14 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] All `7` `model.pt` + `train_info.json` pairs exist in off-Git `odunlearn/runs/opg_study/seed0/`.
-- [ ] `seed0_site_models_manifest.json` confirms `7/7` unique `SHA-256` digests, `nc == 5`, and `best_epoch >= 10`.
-- [ ] `check_git_custody.py` confirms `0` `.pt` or `.pkl` files staged in Git.
+- [x] All `7` `model.pt` + `train_info.json` pairs exist in off-Git `odunlearn/runs/opg_study/seed0/`.
+- [x] `seed0_site_models_manifest.json` confirms `7/7` unique `SHA-256` digests, `nc == 5`, and `best_epoch >= 10`.
+- [x] `check_git_custody.py` confirms `0` `.pt` or `.pkl` files staged in Git.
 
 **Common mistakes:** Backing up `model.pt` without `train_info.json` (`train.py:32-33` crashes with `FileNotFoundError` on resume if `model.pt` exists without `train_info.json`!).
 
