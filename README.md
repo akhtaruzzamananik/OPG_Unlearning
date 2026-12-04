@@ -5,7 +5,7 @@
 - **Research Leads:** Akhtaruzzaman Anik (`232-15-252`) & Mahajub Al Shabah (`232-15-900`)
 - **Supervisors:** Ms Faiza Feroz (Principal Supervisor & Protocol Author) & Israt Jahan (Co-Supervisor)
 - **Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-- **Status:** Stages `S01`–`S03` & `STEP-U14` Completed · **`GATE0 = PASS`** (`v0.1.0-custody-verified`) · Stage `S04` Active (Next: `STEP-U15`) · `GATE1`–`GATE5` `NOT ASSESSED`
+- **Status:** Stages `S01`–`S03` & `STEP-U14`–`U15` Completed · **`GATE0 = PASS`** (`v0.1.0-custody-verified`) · Stage `S04` Active (Next: `STEP-U16` `H3a` Probe) · `GATE1`–`GATE5` `NOT ASSESSED`
 
 ---
 
@@ -19,7 +19,7 @@
 
 ---
 
-## Verified Data, Literature, Kaggle T4, `GATE0` & Pilot Model Custody (`STEP-U01`–`STEP-U14` = `PASS`)
+## Verified Data, Literature, Kaggle T4, `GATE0` & Pilot Custody (`STEP-U01`–`STEP-U15` = `PASS`)
 
 | Verification Item | Verified Value / Checksum | Audit Artifact |
 | :--- | :--- | :--- |
@@ -30,6 +30,7 @@
 | **Real Unlearning Requests** | **`9/9` verified** (`site-A..F`, `class-HC05_Implant`, `class-HC01_Caries`, `sample-0.1-s0`) | [`03_Data_Custody/real_requests_audit.json`](file:///E:/OPG_Unlearning/03_Data_Custody/real_requests_audit.json) |
 | **Portable Kaggle Zip Bundle** | `data/odunlearn_opg_canonical_7457.zip` (`6.014 GB`, `SHA-256: caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194`) | [`03_Data_Custody/kaggle_bundle_manifest.json`](file:///E:/OPG_Unlearning/03_Data_Custody/kaggle_bundle_manifest.json) |
 | **Seed 0 Pilot Detectors (`STEP-U14`)** | **`7/7` `YOLO11s`** (`original` + `site-A..F`, `640px`, `amp=true`, `nc=5`, **`7/7` unique `SHA-256`**, `29.52` GPU-h) | [`01_Project_Management/reviews/seed0_site_models_manifest.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/seed0_site_models_manifest.json) |
+| **`StyleBank` Calibration (`STEP-U15`)** | **`DEC-U06 = LOCKED`** (`S0_shipped`, strictly `Site A val = 214` OPGs, `Rule 2`): `|gap|` `0.22807 -> 0.07075` (`0` overshoot) | [`01_Project_Management/reviews/STEP_U15_style_calibration.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U15_style_calibration.md) |
 | **Unit Test & Git Custody Suite** | **`12/12` `pytest` passed** (`ultralytics==8.4.216`) · **`0` forbidden tracked files** · **`Rule 4` `stats.py` 100% intact** | [`scripts_opg/validate_eau_repo.py`](file:///E:/OPG_Unlearning/scripts_opg/validate_eau_repo.py) |
 
 ---

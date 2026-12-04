@@ -35,7 +35,7 @@ unlearn:
   batch: 8
   lr: 1.0e-4
   style_refs: 128
-  style: {gamma: [0.75, 1.35], blur: [0.0, 1.2], noise: [0.0, 0.02], contrast: [0.85, 1.15]}
+  style: {p_hist: 1.0, gamma: [0.75, 1.35], contrast: [0.85, 1.15], blur: [0.0, 1.2], noise: [0.0, 0.02]}  # DEC-U06 locked pre-Gate1 (STEP-U15, Site A val 214 OPGs): S0_shipped winner |gap|=0.07075 vs orig 0.22807, 0 overshoot
 
 methods:                     # name@variant -> options; same budget for all
   probe_style: {}            # H3a zero-training probe (site requests only)

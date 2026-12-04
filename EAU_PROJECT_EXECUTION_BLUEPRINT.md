@@ -954,9 +954,9 @@
 **Documentation and registry updates:** `decisions.csv` (`DEC-U06 = LOCKED`), `compute_ledger.csv`, `dashboard.md` (`STEP-U15 = COMPLETED`).
 
 **Verification checklist:**
-- [ ] `calibrate_style_siteA_val.py` asserts `n_eval_images == 214` (`site == "A"` and `split == "val"` ONLY).
-- [ ] Zero `test`-split (`1,082`) or `Sites B–F` evaluation metrics computed during calibration (`Rule 2`).
-- [ ] Winning `unlearn.style` parameters written to `odunlearn/configs/study_opg.yaml` and `DEC-U06` marked `LOCKED`.
+- [x] `calibrate_style_siteA_val.py` asserts `n_eval_images == 214` (`site == "A"` and `split == "val"` ONLY).
+- [x] Zero `test`-split (`1,082`) or `Sites B–F` evaluation metrics computed during calibration (`Rule 2`).
+- [x] Winning `unlearn.style` parameters written to `odunlearn/configs/study_opg.yaml` and `DEC-U06` marked `LOCKED`.
 
 **Common mistakes:** Peeking at `site-B..F` or `nonmember` (`val + test`) numbers while picking the `StyleBank` scale (`Rule 2` violation!).
 

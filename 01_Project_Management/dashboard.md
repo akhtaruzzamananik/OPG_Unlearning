@@ -1,7 +1,7 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-12-04` (`STEP-U14` `COMPLETED — PASS` — `7/7` Seed `0` `YOLO11s` detectors audited & hashed; `seed0_site_models_manifest.json`)
-**Active Stage:** `S04` In Progress (`STEP-U14` `COMPLETED` -> Next: `STEP-U15` `Site A val` `StyleBank` calibration by **Mahajub Al Shabah**, `Rule 2`, `DEC-U06`)
+**Last Updated:** `2026-12-04` (`STEP-U15` `COMPLETED — PASS` — `Site A val` `StyleBank` calibrated strictly under `Rule 2`, **`DEC-U06 = LOCKED`** to `S0_shipped`)
+**Active Stage:** `S04` In Progress (`STEP-U14`–`U15` `COMPLETED` -> Next: `STEP-U16` zero-training `6`-site `H3a` probe by **Mahajub Al Shabah**)
 **Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files, `Rule 4` `stats.py` verified)
 
 ---
@@ -39,8 +39,8 @@
   - `[x]` `STEP-U13`: **`GATE0`** Supervisor Class-Map (`34/34`), Literature (`Rule 5`) & Real-OPG Smoke Sign-Off (`COMPLETED — GATE0 PASS`, tag `v0.1.0-custody-verified`)
 - **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17` — Week 3 Pilot, `Rule 2` Calibration & `GATE1` — `IN PROGRESS`):**
   - `[x]` `STEP-U14`: Seed `0` `original` + `6` site gold `YOLO11s` detectors (`640px`, `amp=true`, Dual-T4 `15.65h` wall / `29.52` GPU-h; `7/7` unique `SHA-256`, `nc=5`, `seed0_site_models_manifest.json`) (`COMPLETED — PASS`)
-  - `[ ]` `STEP-U15`: `Site A val` (`214` OPGs) `StyleBank` strength calibration (`Rule 2`, `DEC-U06`) (`NEXT — Mahajub Al Shabah`)
-  - `[ ]` `STEP-U16`: Zero-training `6`-site `H3a` probe (`seed0/original` vs `6` site golds) (`NOT STARTED`)
+  - `[x]` `STEP-U15`: `Site A val` (`214` OPGs) `StyleBank` strength calibration (`Rule 2`, **`DEC-U06 = LOCKED`** to `S0_shipped`: `|gap|` `0.22807 -> 0.07075`, `0` overshoot) (`COMPLETED — PASS`)
+  - `[ ]` `STEP-U16`: Zero-training `6`-site `H3a` probe (`seed0/original` vs `6` site golds) (`NEXT — Mahajub Al Shabah`)
   - `[ ]` `STEP-U17`: **`GATE1`** (`H3a: 4/6 sites`) & `study_opg.yaml` cryptographic freeze (`Rule 1`) (`NOT STARTED`)
 - **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)
 - **`[ ]` `Stage S06` (`STEP-U21`–`STEP-U24`):** Weeks 5–7 — Dual-Kaggle `Seeds 1 & 2` (`30` `YOLO11s` models, `402` rows), unmodified `summarise.py` (`Rule 4`) & **`GATE2`** framing lock (`NOT STARTED`)

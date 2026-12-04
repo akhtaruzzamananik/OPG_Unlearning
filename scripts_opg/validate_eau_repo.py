@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -191,11 +191,13 @@ def main() -> int:
         "01_Project_Management/reviews/STEP_U25_gslora_spec.md": 110,
         "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md": 40,
         "01_Project_Management/reviews/GATE0_review.md": 60,
+        "01_Project_Management/reviews/STEP_U15_style_calibration.md": 25,
         "scripts_opg/kaggle_session_setup.sh": 40,
         "scripts_opg/run_real_t4_smoke.py": 150,
         "scripts_opg/train_models_batch.py": 120,
         "scripts_opg/run_kaggle_dual_t4.py": 150,
         "scripts_opg/audit_model_checkpoints.py": 100,
+        "scripts_opg/calibrate_style_siteA_val.py": 180,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -329,6 +331,19 @@ def main() -> int:
         ):
             errors.append("seed0_site_models_manifest.json failed 7/7 unique SHA-256 / nc==5 / best_epoch>=10 invariants!")
 
+    cal_json_path = root / "01_Project_Management/reviews/STEP_U15_style_calibration.json"
+    if not cal_json_path.exists():
+        errors.append("Missing 01_Project_Management/reviews/STEP_U15_style_calibration.json")
+    else:
+        cal = json.loads(cal_json_path.read_text(encoding="utf-8"))
+        if (
+            cal.get("rule2_assertion_passed") is not True
+            or cal.get("n_eval_images") != 214
+            or len(cal.get("scales", [])) != 4
+            or cal.get("winner", {}).get("scale_id") != "S0_shipped"
+        ):
+            errors.append("STEP_U15_style_calibration.json failed Rule 2 (214 Site A val / 4 scales / S0_shipped winner) invariants!")
+
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0
     total_anchor_links = 0
@@ -343,6 +358,7 @@ def main() -> int:
         "01_Project_Management/reviews/STEP_U25_gslora_spec.md",
         "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md",
         "01_Project_Management/reviews/GATE0_review.md",
+        "01_Project_Management/reviews/STEP_U15_style_calibration.md",
     ):
         doc_p = root / doc_rel
         if doc_p.exists():

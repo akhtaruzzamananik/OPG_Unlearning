@@ -1,0 +1,215 @@
+{
+  "step_id": "STEP-U15",
+  "decision_id": "DEC-U06",
+  "rule2_assertion_passed": true,
+  "date_utc": "2026-12-04T05:34:11Z",
+  "git_commit": "f866184efec385ff68d949dbbae27b9a4ad4283f",
+  "ultralytics_version": "8.4.216",
+  "device": "cpu",
+  "imgsz": 640,
+  "seed": 0,
+  "style_refs": 128,
+  "n_eval_images": 214,
+  "n_eval_targets": 925,
+  "n_retain_train_pool": 4112,
+  "original_sha256": "b63b0821870ad0b189373202b85e224c7f8a0f3e1d49e9df60672c9f801a4254",
+  "gold_sha256": "340e3d35fbba173d8a058234b7d2bcefe8e54afca7155a9d3b1331d4292702b0",
+  "f_val_original": 0.37689,
+  "map50_95_original": 0.16653,
+  "ap50_original": {
+    "HC01_Caries": 0.18212,
+    "HC02_Periapical": 0.22822,
+    "HC03_Impacted": 0.62218,
+    "HC04_ResidualRoot": 0.48465,
+    "HC05_Implant": 0.36729
+  },
+  "f_val_gold": 0.14882,
+  "map50_95_gold": 0.06078,
+  "ap50_gold": {
+    "HC01_Caries": 5e-05,
+    "HC02_Periapical": 0.00853,
+    "HC03_Impacted": 0.5478,
+    "HC04_ResidualRoot": 0.17846,
+    "HC05_Implant": 0.00925
+  },
+  "overshoot_floor": -0.03,
+  "fallback_all_overshoot": false,
+  "winner": {
+    "scale_id": "S0_shipped",
+    "cfg": {
+      "p_hist": 1.0,
+      "gamma": [
+        0.75,
+        1.35
+      ],
+      "contrast": [
+        0.85,
+        1.15
+      ],
+      "blur": [
+        0.0,
+        1.2
+      ],
+      "noise": [
+        0.0,
+        0.02
+      ]
+    },
+    "f_val_probe": 0.21957,
+    "map50_95_probe": 0.09352,
+    "signed_gap": 0.07075,
+    "abs_gap": 0.07075,
+    "overshoot": false,
+    "ap50_probe": {
+      "HC01_Caries": 0.05408,
+      "HC02_Periapical": 0.12682,
+      "HC03_Impacted": 0.5167,
+      "HC04_ResidualRoot": 0.22243,
+      "HC05_Implant": 0.17782
+    },
+    "seconds": 128.36
+  },
+  "scales": [
+    {
+      "scale_id": "S0_shipped",
+      "cfg": {
+        "p_hist": 1.0,
+        "gamma": [
+          0.75,
+          1.35
+        ],
+        "contrast": [
+          0.85,
+          1.15
+        ],
+        "blur": [
+          0.0,
+          1.2
+        ],
+        "noise": [
+          0.0,
+          0.02
+        ]
+      },
+      "f_val_probe": 0.21957,
+      "map50_95_probe": 0.09352,
+      "signed_gap": 0.07075,
+      "abs_gap": 0.07075,
+      "overshoot": false,
+      "ap50_probe": {
+        "HC01_Caries": 0.05408,
+        "HC02_Periapical": 0.12682,
+        "HC03_Impacted": 0.5167,
+        "HC04_ResidualRoot": 0.22243,
+        "HC05_Implant": 0.17782
+      },
+      "seconds": 128.36
+    },
+    {
+      "scale_id": "S1_moderate",
+      "cfg": {
+        "p_hist": 1.0,
+        "gamma": [
+          0.85,
+          1.18
+        ],
+        "contrast": [
+          0.9,
+          1.1
+        ],
+        "blur": [
+          0.0,
+          0.7
+        ],
+        "noise": [
+          0.0,
+          0.012
+        ]
+      },
+      "f_val_probe": 0.25164,
+      "map50_95_probe": 0.10534,
+      "signed_gap": 0.10282,
+      "abs_gap": 0.10282,
+      "overshoot": false,
+      "ap50_probe": {
+        "HC01_Caries": 0.08571,
+        "HC02_Periapical": 0.13979,
+        "HC03_Impacted": 0.52476,
+        "HC04_ResidualRoot": 0.26363,
+        "HC05_Implant": 0.24431
+      },
+      "seconds": 137.06
+    },
+    {
+      "scale_id": "S2_gentle",
+      "cfg": {
+        "p_hist": 1.0,
+        "gamma": [
+          0.92,
+          1.08
+        ],
+        "contrast": [
+          0.95,
+          1.05
+        ],
+        "blur": [
+          0.0,
+          0.3
+        ],
+        "noise": [
+          0.0,
+          0.006
+        ]
+      },
+      "f_val_probe": 0.25556,
+      "map50_95_probe": 0.10644,
+      "signed_gap": 0.10674,
+      "abs_gap": 0.10674,
+      "overshoot": false,
+      "ap50_probe": {
+        "HC01_Caries": 0.10001,
+        "HC02_Periapical": 0.13552,
+        "HC03_Impacted": 0.50527,
+        "HC04_ResidualRoot": 0.2656,
+        "HC05_Implant": 0.2714
+      },
+      "seconds": 139.91
+    },
+    {
+      "scale_id": "S3_hist_only",
+      "cfg": {
+        "p_hist": 1.0,
+        "gamma": [
+          1.0,
+          1.0
+        ],
+        "contrast": [
+          1.0,
+          1.0
+        ],
+        "blur": [
+          0.0,
+          0.0
+        ],
+        "noise": [
+          0.0,
+          0.0
+        ]
+      },
+      "f_val_probe": 0.25399,
+      "map50_95_probe": 0.10753,
+      "signed_gap": 0.10517,
+      "abs_gap": 0.10517,
+      "overshoot": false,
+      "ap50_probe": {
+        "HC01_Caries": 0.09934,
+        "HC02_Periapical": 0.12778,
+        "HC03_Impacted": 0.50352,
+        "HC04_ResidualRoot": 0.25635,
+        "HC05_Implant": 0.28294
+      },
+      "seconds": 96.15
+    }
+  ],
+  "elapsed_seconds": 881.77
+}
