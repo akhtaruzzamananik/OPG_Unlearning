@@ -1,7 +1,7 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-12-04` (`STEP-U15` `COMPLETED — PASS` — `Site A val` `StyleBank` calibrated strictly under `Rule 2`, **`DEC-U06 = LOCKED`** to `S0_shipped`)
-**Active Stage:** `S04` In Progress (`STEP-U14`–`U15` `COMPLETED` -> Next: `STEP-U16` zero-training `6`-site `H3a` probe by **Mahajub Al Shabah**)
+**Last Updated:** `2026-12-08` (`STEP-U16` `COMPLETED — PASS`: `H1 = 6/6`, `H3a [stats.py] = 6/6`, **`DEV-0003 B–F Control = 4/5 PASS, 0 FAIL, 1 UNDECIDED -> SUPPORTED`**; `GATE1_review.md` drafted pending Supervisor sign-off)
+**Active Stage:** `S04` Awaiting **`GATE1` (`STEP-U17`)** Sign-Off by **Ms Faiza Feroz** (`STEP-U18` 3 remaining Seed `0` gold trainings running in parallel)
 **Reproducibility Maturity:** **`R1` Achieved** (`34/34` classes, `9/9` requests, `12/12` `pytest`, `0` forbidden Git files, `Rule 4` `stats.py` verified)
 
 ---
@@ -11,7 +11,7 @@
 | Gate | Stage | Target Step | Protocol PDF p. 11 Supervisory / Technical Role | Status |
 | :---: | :---: | :---: | :--- | :---: |
 | `GATE0` | `S03` | `STEP-U13` | **Supervisor Class-Map Sign-Off**, Weeks 1–2 Structured Literature Review (`Rule 5`) & Real-OPG T4 Smoke (`DEC-U01..03, U09`) | **`PASS` (`2026-12-03`)** |
-| `GATE1` | `S04` | `STEP-U17` | **Protocol Gate 1 (`DEV-0003` `H3a` `B–F` Control)**, `Site A val` Calibration (`Rule 2`) & `study_opg.yaml` Freeze (`Rule 1`) | `NOT ASSESSED` |
+| `GATE1` | `S04` | `STEP-U17` | **Protocol Gate 1 (`DEV-0003` `H3a` `B–F` Control)**, `Site A val` Calibration (`Rule 2`) & `study_opg.yaml` Freeze (`Rule 1`) | **`READY — PENDING SIGN-OFF`** |
 | `GATE2` | `S06` | `STEP-U24` | **Protocol Gate 2 (`H1–H3: framing`)**, `3`-Seed `402`-Row `stats.py` Audit (`Rule 4`) & Q1 Venue Lock (`DEC-U10..12`) | `NOT ASSESSED` |
 | `GATE3` | `S08` | `STEP-U30` | Weeks 8–9 Generality (`GS-LoRA`, `YOLOv8s`, `PASCAL VOC`, optional `1 site + 1 class` `LiRA`) | `NOT ASSESSED` |
 | `GATE4` | `S10` | `STEP-U36` | **Supervisor Hypothesis-Table Pre-Writing Review (`Protocol p. 11`)**, `R4` `0`-Diff Clean-Room & `CC-BY-4.0` Audit | `NOT ASSESSED` |
@@ -40,8 +40,8 @@
 - **`[ ]` `Stage S04` (`STEP-U14`–`STEP-U17` — Week 3 Pilot, `Rule 2` Calibration & `GATE1` — `IN PROGRESS`):**
   - `[x]` `STEP-U14`: Seed `0` `original` + `6` site gold `YOLO11s` detectors (`640px`, `amp=true`, Dual-T4 `15.65h` wall / `29.52` GPU-h; `7/7` unique `SHA-256`, `nc=5`, `seed0_site_models_manifest.json`) (`COMPLETED — PASS`)
   - `[x]` `STEP-U15`: `Site A val` (`214` OPGs) `StyleBank` strength calibration (`Rule 2`, **`DEC-U06 = LOCKED`** to `S0_shipped`: `|gap|` `0.22807 -> 0.07075`, `0` overshoot) (`COMPLETED — PASS`)
-  - `[ ]` `STEP-U16`: Zero-training `6`-site `H1` + `DEV-0003` `H3a` probe (`probe_style` vs `probe_selfstyle` degradation control on `Sites B–F`, GroupID CI, `convention_table.csv`) (`NEXT — Mahajub Al Shabah`)
-  - `[ ]` `STEP-U17`: **`GATE1`** (`H3a: 4/6 sites`) & `study_opg.yaml` cryptographic freeze (`Rule 1`) (`NOT STARTED`)
+  - `[x]` `STEP-U16`: Zero-training `6`-site `H1` + `DEV-0003` `H3a` probe (`24` flat / `18` ep rows; `H1 = 6/6`, `H3a = 6/6`, **`DEV-0003 B–F Control = 4/5 PASS [B,D,E,F], 0 FAIL, 1 UNDECIDED [C] -> SUPPORTED`**; `A_orig = 0.564–0.673`, `convention_table.csv` exported) (`COMPLETED — PASS`)
+  - `[ ]` `STEP-U17`: **`GATE1`** (`DEV-0003` `H3a` sign-off & `study_opg.yaml` cryptographic freeze, `Rule 1`) (`PENDING SUPERVISOR SIGN-OFF — GATE1_review.md drafted`)
 - **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20`):** Week 4 — Seed `0` class/sample golds, `134`-row unlearn/MIA/KL/relearn & conditional `H4` (`proj_head: true`) / `H5` audit (`NOT STARTED`)
 - **`[ ]` `Stage S06` (`STEP-U21`–`STEP-U24`):** Weeks 5–7 — Dual-Kaggle `Seeds 1 & 2` (`30` `YOLO11s` models, `402` rows), unmodified `summarise.py` (`Rule 4`) & **`GATE2`** framing lock (`NOT STARTED`)
 - **`[ ]` `Stage S07` (`STEP-U25`–`STEP-U26`):** Week 8 — `GS-LoRA` (CVPR 2024 COCO detection) YOLO adapter (`unlearn/gslora.py`, `test_gslora.py`) & `3`-seed OPG run (`27` rows) (`NOT STARTED`)

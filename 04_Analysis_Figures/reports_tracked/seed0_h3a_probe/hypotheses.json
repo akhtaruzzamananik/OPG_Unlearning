@@ -1,0 +1,12 @@
+[
+ {
+  "H": "H1 site forgetting is measurable (|F_orig-F_gold| > max(2 sd_gold, 0.02))",
+  "evidence": "6/6 sites",
+  "decision": "supported"
+ },
+ {
+  "H": "H3a style-marginalised original predicts gold better than clean original on forget site",
+  "evidence": "6/6 sites",
+  "decision": "supported"
+ }
+]

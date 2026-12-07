@@ -1,0 +1,32 @@
+{
+  "step_id": "STEP-U16",
+  "completed_utc": "2026-12-07T15:55:56Z",
+  "ultralytics_version": "8.4.216",
+  "device": "0",
+  "gpu_name": "Tesla T4",
+  "elapsed_seconds": 6476.27,
+  "elapsed_hours": 1.799,
+  "results_flat_rows": 24,
+  "endpoints_rows": 18,
+  "hypotheses": [
+    {
+      "H": "H1 site forgetting is measurable (|F_orig-F_gold| > max(2 sd_gold, 0.02))",
+      "evidence": "6/6 sites",
+      "decision": "supported"
+    },
+    {
+      "H": "H3a style-marginalised original predicts gold better than clean original on forget site",
+      "evidence": "6/6 sites",
+      "decision": "supported"
+    }
+  ],
+  "h3a_dev0003": {
+    "decision": "SUPPORTED",
+    "counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "UNDECIDED": 1,
+      "MISSING": 0
+    }
+  }
+}

@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -192,6 +192,7 @@ def main() -> int:
         "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md": 40,
         "01_Project_Management/reviews/GATE0_review.md": 60,
         "01_Project_Management/reviews/STEP_U15_style_calibration.md": 25,
+        "01_Project_Management/reviews/GATE1_review.md": 60,
         "scripts_opg/kaggle_session_setup.sh": 40,
         "scripts_opg/run_real_t4_smoke.py": 150,
         "scripts_opg/train_models_batch.py": 120,
@@ -200,6 +201,10 @@ def main() -> int:
         "scripts_opg/calibrate_style_siteA_val.py": 180,
         "scripts_opg/h3a_control_decision.py": 100,
         "scripts_opg/run_step_u16_h3a_probe.py": 150,
+        "scripts_opg/lock_gate1_config.py": 100,
+        "scripts_opg/merge_and_audit_results.py": 150,
+        "scripts_opg/run_step_u19_unlearn_dual_t4.py": 200,
+        "scripts_opg/audit_h1_h3_ci_stratified.py": 200,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -346,6 +351,33 @@ def main() -> int:
         ):
             errors.append("STEP_U15_style_calibration.json failed Rule 2 (214 Site A val / 4 scales / S0_shipped winner) invariants!")
 
+    u16_dir = root / "04_Analysis_Figures/reports_tracked/seed0_h3a_probe"
+    u16_files = [
+        u16_dir / "results_flat.csv",
+        u16_dir / "endpoints.csv",
+        u16_dir / "hypotheses.json",
+        u16_dir / "step_u16_run_meta.json",
+        u16_dir / "h3a_control/h3a_control_decision.json",
+        u16_dir / "h3a_control/convention_table.csv",
+    ]
+    missing_u16 = [str(p.relative_to(root)) for p in u16_files if not p.exists()]
+    if missing_u16:
+        errors.append(f"Missing STEP-U16 tracked report files: {missing_u16}")
+    else:
+        with (u16_dir / "results_flat.csv").open("r", encoding="utf-8", newline="") as f:
+            u16_flat = list(csv.DictReader(f))
+        with (u16_dir / "endpoints.csv").open("r", encoding="utf-8", newline="") as f:
+            u16_ep = list(csv.DictReader(f))
+        u16_ctrl = json.loads((u16_dir / "h3a_control/h3a_control_decision.json").read_text(encoding="utf-8"))
+        if (
+            len(u16_flat) != 24
+            or len(u16_ep) != 18
+            or u16_ctrl.get("h3a") != "SUPPORTED"
+            or u16_ctrl.get("counts", {}).get("PASS") != 4
+            or u16_ctrl.get("counts", {}).get("FAIL") != 0
+        ):
+            errors.append("STEP-U16 seed0_h3a_probe reports failed 24/18 row or DEV-0003 SUPPORTED (4/5 PASS, 0 FAIL) invariants!")
+
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0
     total_anchor_links = 0
@@ -361,6 +393,7 @@ def main() -> int:
         "01_Project_Management/reviews/STEP_U11_kaggle_parity_log.md",
         "01_Project_Management/reviews/GATE0_review.md",
         "01_Project_Management/reviews/STEP_U15_style_calibration.md",
+        "01_Project_Management/reviews/GATE1_review.md",
     ):
         doc_p = root / doc_rel
         if doc_p.exists():
