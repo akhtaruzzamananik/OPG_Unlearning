@@ -1,0 +1,46 @@
+{
+  "freeze_id": "GATE1-CONFIG-FREEZE-001",
+  "locked_utc": "2026-12-07T19:04:44Z",
+  "step_id": "STEP-U17",
+  "git_commit_at_freeze": "f028b8ba589284a75ad5b130933b99b4e4f38d77",
+  "config_path": "odunlearn/configs/study_opg.yaml",
+  "study_opg_yaml_sha256": "fff4f31fd02a129041bf23ea376048ecf84951873bc5ce255fceb973c037ac64",
+  "harmonise_opg_yaml_sha256": "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778717b9b3abb16a",
+  "classes_csv_sha256": "c3f91dfc8a27e5a0dc4ca6324676dbcb78bb8460112e36f84032b295694640af",
+  "stats_py_normalized_sha256": "90c03cbc11ed61cf980a762a0a01136df169ec47475ad36d69554b48b32f4a30",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "dec_u01_imgsz": 640,
+  "dec_u02_amp": true,
+  "dec_u06_style_scale": "S0_shipped",
+  "dec_u06_style_cfg": {
+    "p_hist": 1.0,
+    "gamma": [
+      0.75,
+      1.35
+    ],
+    "contrast": [
+      0.85,
+      1.15
+    ],
+    "blur": [
+      0.0,
+      1.2
+    ],
+    "noise": [
+      0.0,
+      0.02
+    ]
+  },
+  "dec_u07_h3a_gate1_outcome": "GO_H3",
+  "dev0003_probe_selfstyle_enabled": true,
+  "h3a_summary": "DEV-0003 Sites B-F: SUPPORTED (4/5 PASS [B,D,E,F], 0 FAIL, 1 UNDECIDED [C]); unmodified stats.py H1=6/6, H3a=6/6; A_orig=0.564-0.673",
+  "signed_off_by": [
+    "Ms Faiza Feroz",
+    "Akhtaruzzaman Anik",
+    "Mahajub Al Shabah"
+  ]
+}

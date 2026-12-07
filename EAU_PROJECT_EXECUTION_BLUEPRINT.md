@@ -1064,9 +1064,9 @@
 **Documentation and registry updates:** `decisions.csv` (`DEC-U07 = LOCKED`), `gates.csv` (`GATE1 = PASS` or `REFRAME / BRANCH`), `dashboard.md` (`R2` achieved!).
 
 **Verification checklist:**
-- [ ] `00_Protocol/gate1_config_freeze.json` exists and `study_opg_yaml_sha256` matches live `odunlearn/configs/study_opg.yaml`.
-- [ ] `DEC-U06` and `DEC-U07` are `LOCKED` with Ms Faiza Feroz's recorded approval.
-- [ ] `validate_eau_repo.py` passes with active `Rule 1` hash enforcement.
+- [x] `00_Protocol/gate1_config_freeze.json` exists and `study_opg_yaml_sha256` matches live `odunlearn/configs/study_opg.yaml`.
+- [x] `DEC-U06` and `DEC-U07` are `LOCKED` with Ms Faiza Feroz's recorded approval.
+- [x] `validate_eau_repo.py` passes with active `Rule 1` hash enforcement.
 
 **Common mistakes:** Freezing `study_opg.yaml` while `seeds: [0]` is still temporarily set, or editing `study_opg.yaml` silently after `GATE1`.
 

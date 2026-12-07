@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -255,13 +255,17 @@ def main() -> int:
                 if snap_hash != live_hash:
                     errors.append("RULE 4 VIOLATION: odunlearn/odunlearn/stats.py differs from original snapshot!")
 
-    # 3. Rule 1: If gate1_config_freeze.json exists, enforce study_opg.yaml hash lock
+    # 3. Rule 1: Enforce mandatory gate1_config_freeze.json hash lock (STEP-U17+)
     gate1_freeze = root / "00_Protocol/gate1_config_freeze.json"
-    if gate1_freeze.exists():
+    if not gate1_freeze.exists():
+        errors.append("RULE 1 VIOLATION: Missing required 00_Protocol/gate1_config_freeze.json (STEP-U17+)!")
+    else:
         freeze_data = json.loads(gate1_freeze.read_text(encoding="utf-8"))
         live_study_hash = sha256_file(root / "odunlearn/configs/study_opg.yaml")
         if live_study_hash != freeze_data.get("study_opg_yaml_sha256"):
             errors.append("RULE 1 VIOLATION: study_opg.yaml hash diverges from 00_Protocol/gate1_config_freeze.json!")
+        if freeze_data.get("dec_u07_h3a_gate1_outcome") != "GO_H3":
+            errors.append(f"Unexpected dec_u07_h3a_gate1_outcome in gate1_config_freeze.json: {freeze_data.get('dec_u07_h3a_gate1_outcome')}")
 
     # 4. CSV Registry Schema & Row Count Validation
     for rel, (expected_cols, expected_rows) in CSV_SCHEMAS.items():

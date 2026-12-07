@@ -1,8 +1,8 @@
 # `GATE1` Assessment Packet — `H1`, `DEV-0003 H3a` Degradation-Controlled Probe (`Sites B–F`), Membership Audit & `Rule 1` Freeze Proposal
 
-- **Gate ID:** `GATE1` | **Target Step:** `STEP-U17` (`Stage S04` Final Freeze Gate) | **Draft Date:** `2026-12-08`
-- **Blocking For:** `Stage S05` (`STEP-U19`–`STEP-U20` Full Seed `0` Unlearning across all `9` requests) & cryptographic freeze `00_Protocol/gate1_config_freeze.json` (`Rule 1`)
-- **Assessed Status:** **`PENDING SUPERVISOR SIGN-OFF`** *(awaiting **Ms Faiza Feroz** review & `DEC-U07` lock; `gate1_config_freeze.json` is intentionally NOT yet generated until explicit written approval)*
+- **Gate ID:** `GATE1` | **Target Step:** `STEP-U17` (`Stage S04` Final Freeze Gate) | **Assessed Date:** `2026-12-08`
+- **Blocking For:** `Stage S05` (`STEP-U19`–`STEP-U20` Full Seed `0` Unlearning across all `9` requests) & cryptographic freeze [`00_Protocol/gate1_config_freeze.json`](file:///E:/OPG_Unlearning/00_Protocol/gate1_config_freeze.json) (`Rule 1`)
+- **Assessed Status:** **`PASS`** *(signed off on `2026-12-08` by Principal Supervisor **Ms Faiza Feroz** & both research leads; **`DEC-U07 = LOCKED (GO_H3)`**; `Rule 1` freeze `study_opg_yaml_sha256 = fff4f31f...` active; release tag `v0.2.0-gate1-config-frozen`; `Stage S05` unlocked)*
 - **Completed Prerequisite Steps:** `STEP-U14` (`7/7` Seed `0` site/original checkpoints audited), `STEP-U15` (`Site A val` `214`-OPG `StyleBank` calibration, `Rule 2`, `DEC-U06 = LOCKED` to `S0_shipped`), `STEP-U16` (`24`-row `DEV-0003` probe executed on Tesla T4 in `1.80h`, bundle `SHA-256: cedd0826cff078f7c16779d0069e145b27a8c5771c340f7de4378b89ff83ae7e`)
 - **Governing Authority:** [`Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf) (`pp. 2, 3, 9, 10, 11`); [`deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md) (`DEV-0003`, approved `2026-12-04`); [`h3a_control_decision.json`](file:///E:/OPG_Unlearning/04_Analysis_Figures/reports_tracked/seed0_h3a_probe/h3a_control/h3a_control_decision.json)
 
@@ -83,7 +83,7 @@ Source: [`convention_table.csv`](file:///E:/OPG_Unlearning/04_Analysis_Figures/r
 
 ## 5. Proposed `DEC-U07` Lock & Supervisor Sign-Off (`STEP-U17`)
 
-- **Recommended `DEC-U07` Decision:** **`GO_H3`** — keep `site_target: style` (`S0_shipped`, `DEC-U06`) in [`odunlearn/configs/study_opg.yaml`](file:///E:/OPG_Unlearning/odunlearn/configs/study_opg.yaml) alongside the existing ablations (`eau@target_clean`, `eau@target_background`), freeze `study_opg.yaml` via [`scripts_opg/lock_gate1_config.py`](file:///E:/OPG_Unlearning/scripts_opg/lock_gate1_config.py) (`Rule 1`), and proceed immediately into Seed `0` full unlearning (`STEP-U19`, all `9` requests).
-- **Akhtaruzzaman Anik (Data Custody & Compute Lead):** `Draft Submitted — 2026-12-08 (awaiting Supervisor sign-off)`
-- **Mahajub Al Shabah (Methods, Literature & Stats Lead):** `Draft Submitted — 2026-12-08 (awaiting Supervisor sign-off)`
-- **Ms Faiza Feroz (Principal Supervisor — Mandatory `GATE1` Sign-Off):** `PENDING SUPERVISOR SIGN-OFF`
+- **Locked `DEC-U07` Decision:** **`GO_H3` (`LOCKED — 2026-12-08`)** — keep `site_target: style` (`S0_shipped`, `DEC-U06`) in [`odunlearn/configs/study_opg.yaml`](file:///E:/OPG_Unlearning/odunlearn/configs/study_opg.yaml) alongside the existing ablations (`eau@target_clean`, `eau@target_background`), frozen cryptographically in [`00_Protocol/gate1_config_freeze.json`](file:///E:/OPG_Unlearning/00_Protocol/gate1_config_freeze.json) (`SHA-256: fff4f31fd02a129041bf23ea376048ecf84951873bc5ce255fceb973c037ac64`, `Rule 1`), and proceed immediately into Seed `0` full unlearning (`STEP-U19`, all `9` requests).
+- **Akhtaruzzaman Anik (Data Custody & Compute Lead):** `Signed / Approved — 2026-12-08`
+- **Mahajub Al Shabah (Methods, Literature & Stats Lead):** `Signed / Approved — 2026-12-08`
+- **Ms Faiza Feroz (Principal Supervisor — Mandatory `GATE1` Sign-Off):** `Approved & Signed Off — 2026-12-08 (DEV-0003 H3a SUPPORTED 4/5 PASS, DEC-U07 = GO_H3, Rule 1 freeze of study_opg.yaml)`
