@@ -37,6 +37,17 @@ OD_ROOT = UNLEARN_ROOT / "odunlearn"
 sys.path.insert(0, str(OD_ROOT))
 
 from odunlearn.runner import Study  # noqa: E402
+from odunlearn.train import load_detector  # noqa: E402
+
+
+def _normalize_device(dev: str | int) -> str:
+    """Convert numeric GPU index (int or str like '0') into valid PyTorch device string ('cuda:0')."""
+    if isinstance(dev, int):
+        return f"cuda:{dev}"
+    s = str(dev).strip()
+    if s.isdigit():
+        return f"cuda:{s}"
+    return s
 
 
 def _utc_now() -> str:
@@ -132,7 +143,7 @@ def _run_worker(args: argparse.Namespace) -> int:
     study.work = Path(args.workdir).resolve()
     study.work.mkdir(parents=True, exist_ok=True)
     study.results = study.work / "results.jsonl"
-    study.device = "cpu" if args.cpu else args.device
+    study.device = "cpu" if args.cpu else _normalize_device(args.device)
     if args.workers is not None:
         study.cfg.setdefault("eval", {})["workers"] = int(args.workers)
         study.cfg.setdefault("train", {})["workers"] = int(args.workers)
@@ -144,6 +155,14 @@ def _run_worker(args: argparse.Namespace) -> int:
         for fn in ("model.pt", "train_info.json"):
             p = study.work / rel / fn
             assert p.exists(), f"SAFETY ABORT: missing pre-trained {p}"
+
+    # Fail-fast device + checkpoint load verification (~2s) BEFORE ~8m pooled/ materialisation
+    _probe_t = torch.zeros(1, device=study.device)
+    del _probe_t
+    _probe_m = load_detector(study.work / f"seed{args.seed}" / "original" / "model.pt", study.device)
+    del _probe_m
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     only_methods = args.methods if args.methods else None
     print(
@@ -243,7 +262,7 @@ def main() -> int:
     # Internal worker flags
     ap.add_argument("--_worker", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--_requests", nargs="*", default=[], help=argparse.SUPPRESS)
-    ap.add_argument("--_device", default="0", help=argparse.SUPPRESS)
+    ap.add_argument("--_device", default="cuda:0", help=argparse.SUPPRESS)
     args = ap.parse_args()
 
     assert ultralytics.__version__ == "8.4.216", f"FATAL: expected ultralytics==8.4.216, got {ultralytics.__version__}"
@@ -309,7 +328,7 @@ def main() -> int:
             "--config", str(cfg_path),
             "--seed", str(args.seed),
             "--workdir", str(wdir),
-            "--_device", "0",
+            "--_device", "cuda:0",
             "--workers", str(args.workers),
             "--_requests", *reqs,
         ]
