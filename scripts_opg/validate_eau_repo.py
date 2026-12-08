@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -341,6 +341,36 @@ def main() -> int:
             or any(m.get("nc") != 5 or int(m.get("best_epoch", -1)) < 10 for m in models)
         ):
             errors.append("seed0_site_models_manifest.json failed 7/7 unique SHA-256 / nc==5 / best_epoch>=10 invariants!")
+
+    all10_manifest_path = root / "01_Project_Management/reviews/seed0_all_10_models_manifest.json"
+    if not all10_manifest_path.exists():
+        errors.append("Missing 01_Project_Management/reviews/seed0_all_10_models_manifest.json")
+    else:
+        am = json.loads(all10_manifest_path.read_text(encoding="utf-8"))
+        am_models = am.get("models", [])
+        expected_10_slots = {
+            "original",
+            "site-A",
+            "site-B",
+            "site-C",
+            "site-D",
+            "site-E",
+            "site-F",
+            "class-HC05_Implant",
+            "class-HC01_Caries",
+            "sample-0.1-s0",
+        }
+        got_10_slots = {m.get("slot") for m in am_models}
+        if (
+            am.get("manifest_tag") != "seed0_all_10"
+            or am.get("expected_nc") != 5
+            or am.get("total_models") != 10
+            or am.get("unique_sha256_count") != 10
+            or len(am_models) != 10
+            or got_10_slots != expected_10_slots
+            or any(m.get("nc") != 5 or int(m.get("best_epoch", -1)) < 10 for m in am_models)
+        ):
+            errors.append("seed0_all_10_models_manifest.json failed 10/10 unique SHA-256 / slot / nc==5 / best_epoch>=10 invariants!")
 
     cal_json_path = root / "01_Project_Management/reviews/STEP_U15_style_calibration.json"
     if not cal_json_path.exists():

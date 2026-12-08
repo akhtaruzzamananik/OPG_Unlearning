@@ -1124,9 +1124,9 @@
 **Documentation and registry updates:** `compute_ledger.csv` updated; `STEP-U18 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] `seed0_all_10_models_manifest.json` verifies `10/10` intact checkpoints (`original` + `6` sites + `2` classes + `1` sample) with `10` unique `SHA-256` hashes.
-- [ ] `class_gold_mode: negative` confirmed active (`Protocol PDF p. 4`).
-- [ ] `validate_eau_repo.py` (`Rule 1` & `Rule 4` checks) and `check_git_custody.py` return `PASS`.
+- [x] `seed0_all_10_models_manifest.json` verifies `10/10` intact checkpoints (`original` + `6` sites + `2` classes + `1` sample) with `10` unique `SHA-256` hashes.
+- [x] `class_gold_mode: negative` confirmed active (`Protocol PDF p. 4`).
+- [x] `validate_eau_repo.py` (`Rule 1` & `Rule 4` checks) and `check_git_custody.py` return `PASS`.
 
 **Common mistakes:** Mixing `class_gold_mode: ignore` and `negative` across classes without logging (`Protocol PDF p. 4`).
 

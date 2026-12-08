@@ -5,7 +5,7 @@
 - **Research Leads:** Akhtaruzzaman Anik (`232-15-252`) & Mahajub Al Shabah (`232-15-900`)
 - **Supervisors:** Ms Faiza Feroz (Principal Supervisor & Protocol Author) & Israt Jahan (Co-Supervisor)
 - **Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-- **Status:** Stages `S01`–`S04` (`STEP-U01`–`STEP-U17`) Completed · **`GATE0` & `GATE1 = PASS`** (`v0.2.0-gate1-config-frozen`, **`Rule 1` Frozen**, **`R2` Achieved**) · Stage `S05` Active (`STEP-U18`–`U19`) · `GATE2`–`GATE5` `NOT ASSESSED`
+- **Status:** Stages `S01`–`S04` & `STEP-U18` (`STEP-U01`–`STEP-U18`) Completed · **`GATE0` & `GATE1 = PASS`** (`v0.2.0-gate1-config-frozen`, **`Rule 1` Frozen**, **`R2` Achieved**) · **`10/10` Seed `0` `YOLO11s` Verified** · Stage `S05` Active (`STEP-U19`) · `GATE2`–`GATE5` `NOT ASSESSED`
 
 ---
 
@@ -19,7 +19,7 @@
 
 ---
 
-## Verified Data, Literature, Kaggle T4, `GATE0` & `GATE1` Custody (`STEP-U01`–`STEP-U17` = `PASS`, `R2`)
+## Verified Data, Literature, Kaggle T4, `GATE0`, `GATE1` & Seed `0` Model Custody (`STEP-U01`–`STEP-U18` = `PASS`, `R2`)
 
 | Verification Item | Verified Value / Checksum | Audit Artifact |
 | :--- | :--- | :--- |
@@ -33,6 +33,7 @@
 | **`StyleBank` Calibration (`STEP-U15`)** | **`DEC-U06 = LOCKED`** (`S0_shipped`, strictly `Site A val = 214` OPGs, `Rule 2`): `|gap|` `0.22807 -> 0.07075` (`0` overshoot) | [`01_Project_Management/reviews/STEP_U15_style_calibration.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U15_style_calibration.md) |
 | **`H1` & `DEV-0003 H3a` Probe (`STEP-U16`)** | **`H1 = 6/6`**, **`H3a (stats.py) = 6/6`**, **`DEV-0003 (B–F) = 4/5 PASS, 0 FAIL, 1 UNDECIDED -> SUPPORTED`** (`A_orig = 0.564–0.673`) | [`04_Analysis_Figures/reports_tracked/seed0_h3a_probe/h3a_control/h3a_control_decision.json`](file:///E:/OPG_Unlearning/04_Analysis_Figures/reports_tracked/seed0_h3a_probe/h3a_control/h3a_control_decision.json) |
 | **`GATE1` `Rule 1` Freeze (`STEP-U17`)** | **`GATE1 = PASS`** (`2026-12-08`, **`DEC-U07 = GO_H3`**) · `study_opg.yaml` locked (`SHA-256: fff4f31f...`) · **`R2` Achieved** | [`00_Protocol/gate1_config_freeze.json`](file:///E:/OPG_Unlearning/00_Protocol/gate1_config_freeze.json) |
+| **Seed 0 Complete Gold Suite (`STEP-U18`)** | **`10/10` `YOLO11s`** (`original` + `site-A..F` + `HC05_Implant` + `HC01_Caries` + `sample-0.1-s0`; **`10/10` unique `SHA-256`**, `nc=5`, `41.98` GPU-h) | [`01_Project_Management/reviews/seed0_all_10_models_manifest.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/seed0_all_10_models_manifest.json) |
 | **Unit Test & Git Custody Suite** | **`12/12` `pytest` passed** (`ultralytics==8.4.216`) · **`0` forbidden tracked files** · **`Rule 4` `stats.py` 100% intact** | [`scripts_opg/validate_eau_repo.py`](file:///E:/OPG_Unlearning/scripts_opg/validate_eau_repo.py) |
 
 ---
