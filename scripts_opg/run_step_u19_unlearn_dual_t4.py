@@ -20,6 +20,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import pickle
 import shutil
 import subprocess
 import sys
@@ -86,6 +87,11 @@ def _discover_slot_dirs(seed: int, slots: list[str], search_roots: list[Path]) -
         if not root.exists() or not remaining:
             continue
         for pt in root.rglob("model.pt"):
+            try:
+                if pt.stat().st_size < 1_000_000:
+                    continue
+            except OSError:
+                continue
             sdir = pt.parent
             if not (sdir / "train_info.json").exists():
                 continue
@@ -124,6 +130,197 @@ def _stage_checkpoints(slot_sources: dict[str, Path], seed: int, workdir: Path) 
         assert (dst_dir / "model.pt").exists() and (dst_dir / "train_info.json").exists(), (
             f"Failed staging seed{seed}/{slot} into {dst_dir}"
         )
+
+
+def _expected_methods_for_request(cfg: dict, req_rid: str, only_methods: list[str] | None = None) -> set[str]:
+    """Return exact method names emitted by Study.run() for a single request rid."""
+    kind = "site" if req_rid.startswith("site-") else ("class" if req_rid.startswith("class-") else "sample")
+    methods = list((cfg.get("methods") or {}).keys())
+    mfilter = set(only_methods) if only_methods else None
+    out: set[str] = {"gold"}
+    if kind == "site" and "probe_style" in methods:
+        out.add("probe_style")
+    if kind == "site" and "probe_selfstyle" in methods:
+        out.add("probe_selfstyle")
+    for m in methods:
+        if m in ("probe_style", "probe_selfstyle"):
+            continue
+        if mfilter is not None and m not in mfilter:
+            continue
+        if m.split("@")[0] == "suppress" and kind != "class":
+            continue
+        out.add(m)
+    return out
+
+
+def _is_valid_artifact(path: Path) -> bool:
+    """Verify a JSON or pickle file is intact (guards against truncated files after SIGKILL/timeout)."""
+    try:
+        if path.stat().st_size == 0:
+            return False
+        if path.suffix == ".json":
+            json.loads(path.read_text(encoding="utf-8"))
+        elif path.suffix == ".pkl":
+            with path.open("rb") as f:
+                pickle.load(f)
+        return True
+    except Exception:
+        return False
+
+
+def _has_all_four_records(mdir: Path) -> bool:
+    return all((mdir / f"records_{sp}.pkl").exists() for sp in ("forget", "nonmember", "test_retain", "test_forget"))
+
+
+def _restore_prior_progress(
+    seed: int,
+    reqs: list[str],
+    cfg: dict,
+    resume_roots: list[Path],
+    wdir: Path,
+    only_methods: list[str] | None = None,
+) -> tuple[list[str], dict[str, tuple[int, int]]]:
+    """Restore intact result.json, relearn.json, records_*.pkl & results.jsonl rows from prior partial outputs.
+
+    Returns (remaining_requests, per_request_counts={rid: (restored_rows, expected_rows)}).
+    """
+    req_set = set(reqs)
+    seed_tag = f"seed{seed}"
+    copied_files = 0
+    skipped_corrupt = 0
+
+    # 1. Copy intact per-method .pkl / .json artifacts (never touching model.pt or gold/train_info.json)
+    for root in resume_roots:
+        if not root.exists():
+            continue
+        for req in reqs:
+            for cand_rdir in root.rglob(req):
+                if not cand_rdir.is_dir() or cand_rdir.parent.name != seed_tag:
+                    continue
+                for mdir in sorted(cand_rdir.iterdir()):
+                    if not mdir.is_dir():
+                        continue
+                    mname = mdir.name
+                    # For unlearned methods (non-gold/non-probe), only restore if result.json + all 4 records_*.pkl are intact
+                    # so an interrupted method is recomputed atomically with 100% consistent model <-> records <-> result.json.
+                    if mname not in ("gold", "probe_style", "probe_selfstyle"):
+                        rj = mdir / "result.json"
+                        rec_files = [mdir / f"records_{sp}.pkl" for sp in ("forget", "nonmember", "test_retain", "test_forget")]
+                        if not (rj.exists() and _is_valid_artifact(rj) and all(rf.exists() and _is_valid_artifact(rf) for rf in rec_files)):
+                            skipped_corrupt += 1
+                            continue
+                    for f in sorted(mdir.iterdir()):
+                        if f.is_symlink() or not f.is_file():
+                            continue
+                        if f.suffix == ".pt":
+                            continue
+                        if mname == "gold" and f.name in ("train_info.json", "results.csv", "args.yaml", "data.yaml"):
+                            continue
+                        if f.suffix not in (".pkl", ".json"):
+                            continue
+                        dst = wdir / seed_tag / req / mname / f.name
+                        if dst.exists():
+                            continue
+                        if not _is_valid_artifact(f):
+                            skipped_corrupt += 1
+                            continue
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(f, dst)
+                        copied_files += 1
+
+    # 2. Collect candidate JSONL rows from prior results*.jsonl + restored result.json files
+    cand_rows: dict[tuple[int, str, str], dict] = {}
+    for root in resume_roots:
+        if not root.exists():
+            continue
+        for jf in sorted(root.rglob("results*.jsonl")):
+            if jf.is_symlink() or not jf.is_file():
+                continue
+            for ln in jf.read_text(encoding="utf-8", errors="replace").splitlines():
+                if not ln.strip():
+                    continue
+                try:
+                    row = json.loads(ln)
+                except Exception:
+                    continue
+                if int(row.get("seed", -1)) == seed and str(row.get("request", "")) in req_set:
+                    cand_rows[(seed, str(row["request"]), str(row["method"]))] = row
+
+    for req in reqs:
+        rdir = wdir / seed_tag / req
+        if not rdir.exists():
+            continue
+        for mdir in sorted(rdir.iterdir()):
+            rj = mdir / "result.json"
+            if mdir.is_dir() and rj.exists():
+                try:
+                    data = json.loads(rj.read_text(encoding="utf-8"))
+                except Exception:
+                    rj.unlink(missing_ok=True)
+                    continue
+                key = (int(data["seed"]), str(data["request"]), str(data["method"]))
+                if key not in cand_rows:
+                    row = {k: v for k, v in data.items() if k != "history"}
+                    cand_rows[key] = row
+
+    # 3. Verify every restored row has its backing artifacts on disk; drop partial/orphan entries
+    relearn_epochs = int((cfg.get("relearn") or {}).get("epochs", 0))
+    valid_rows: dict[tuple[int, str, str], dict] = {}
+    for key, row in cand_rows.items():
+        _, req, method = key
+        mdir = wdir / seed_tag / req / method
+        if method == "gold":
+            relearn_ok = (relearn_epochs == 0) or (mdir / "relearn.json").exists()
+            if _has_all_four_records(mdir) and relearn_ok:
+                valid_rows[key] = row
+        elif method in ("probe_style", "probe_selfstyle"):
+            if _has_all_four_records(mdir):
+                valid_rows[key] = row
+        else:
+            if (mdir / "result.json").exists() and _has_all_four_records(mdir):
+                valid_rows[key] = row
+            elif (mdir / "result.json").exists():
+                # Remove result.json if its records_*.pkl are incomplete so Study.run() recomputes cleanly
+                (mdir / "result.json").unlink(missing_ok=True)
+
+    if valid_rows:
+        ordered = [valid_rows[k] for k in sorted(valid_rows)]
+        (wdir / "results.jsonl").write_text(
+            "\n".join(json.dumps(r, default=float) for r in ordered) + "\n", encoding="utf-8"
+        )
+
+    # 4. Determine which requests still have unfinished rows
+    remaining: list[str] = []
+    counts: dict[str, tuple[int, int]] = {}
+    for req in reqs:
+        exp = _expected_methods_for_request(cfg, req, only_methods)
+        got = {m for (_, r, m) in valid_rows if r == req} & exp
+        counts[req] = (len(got), len(exp))
+        if len(got) < len(exp):
+            remaining.append(req)
+
+    print(
+        f"[RESUME] {wdir.name}: copied {copied_files} intact artifacts "
+        f"(skipped {skipped_corrupt} corrupt/partial) | restored {len(valid_rows)} verified rows",
+        flush=True,
+    )
+    for req in reqs:
+        g, e = counts[req]
+        status = "COMPLETE (SKIP)" if g == e else f"{e - g} method(s) remaining"
+        print(f"  [RESUME] {req:22s}: {g:2d}/{e:2d} rows -> {status}", flush=True)
+    return remaining, counts
+
+
+def _prune_request_unlearned_pt(wdir: Path, seed: int, req: str) -> None:
+    rdir = wdir / f"seed{seed}" / req
+    if not rdir.exists():
+        return
+    for mdir in rdir.iterdir():
+        if not mdir.is_dir() or mdir.name == "gold":
+            continue
+        pt = mdir / "model.pt"
+        if pt.exists() and (mdir / "result.json").exists():
+            pt.unlink()
 
 
 def _worker_progress(workdir: Path) -> str:
@@ -170,20 +367,10 @@ def _run_worker(args: argparse.Namespace) -> int:
         f"requests={args.requests} | methods={only_methods or 'ALL'}",
         flush=True,
     )
-    study.run(only_requests=args.requests, only_methods=only_methods)
-
-    # Optional cleanup of bulky unlearned model.pt weights while preserving gold/original + all records_*.pkl
-    if args.prune_unlearned_pt:
-        for req in args.requests:
-            rdir = study.work / f"seed{args.seed}" / req
-            if not rdir.exists():
-                continue
-            for mdir in rdir.iterdir():
-                if not mdir.is_dir() or mdir.name == "gold":
-                    continue
-                pt = mdir / "model.pt"
-                if pt.exists() and (mdir / "result.json").exists():
-                    pt.unlink()
+    for req in args.requests:
+        study.run(only_requests=[req], only_methods=only_methods)
+        if args.prune_unlearned_pt:
+            _prune_request_unlearned_pt(study.work, args.seed, req)
 
     print(f"[{_utc_now()}] Worker DONE | {_worker_progress(study.work)}", flush=True)
     return 0
@@ -227,7 +414,7 @@ def _merge_and_bundle(
                     if not rdir.exists():
                         continue
                     for f in sorted(rdir.rglob("*")):
-                        if not f.is_file():
+                        if f.is_symlink() or not f.is_file():
                             continue
                         if f.name.endswith(".pt") and not include_unlearned_pt:
                             continue
@@ -252,6 +439,12 @@ def main() -> int:
     ap.add_argument("--gpu1-requests", nargs="*", default=[], help="Requests assigned to GPU 1 (optional).")
     ap.add_argument("--methods", nargs="*", default=[], help="Optional method filter (default: all methods in YAML).")
     ap.add_argument("--ckpt-roots", nargs="*", default=[], help="Extra directories to search for seed<k> checkpoints.")
+    ap.add_argument(
+        "--resume-from",
+        nargs="*",
+        default=[],
+        help="One or more directories containing prior partial outputs (restores intact result.json/records_*.pkl/results.jsonl).",
+    )
     ap.add_argument("--workdir", default=None, help="Base workdir override (default: study.workdir in YAML).")
     ap.add_argument("--workers", type=int, default=2, help="Dataloader workers per GPU process (default: 2).")
     ap.add_argument("--heartbeat", type=int, default=60, help="Heartbeat interval in seconds.")
@@ -308,6 +501,8 @@ def main() -> int:
     print("========================================================================", flush=True)
 
     procs: list[tuple[int, Path, list[str], subprocess.Popen, Path, object]] = []
+    all_worker_specs: list[tuple[Path, list[str]]] = []
+    resume_roots = [Path(r).resolve() for r in args.resume_from]
     for gpu_idx, reqs in ((0, args.gpu0_requests), (1, args.gpu1_requests)):
         if not reqs:
             continue
@@ -316,6 +511,16 @@ def main() -> int:
         # Stage original + assigned gold checkpoints into isolated per-GPU workdir
         sub_sources = {"original": slot_sources["original"], **{r: slot_sources[r] for r in reqs}}
         _stage_checkpoints(sub_sources, args.seed, wdir)
+        all_worker_specs.append((wdir, reqs))
+
+        reqs_to_run = list(reqs)
+        if resume_roots:
+            reqs_to_run, _ = _restore_prior_progress(
+                args.seed, reqs, cfg, resume_roots, wdir, args.methods or None
+            )
+            if not reqs_to_run:
+                print(f"[{_utc_now()}] GPU {gpu_idx}: ALL assigned requests already complete via resume — skipping worker!", flush=True)
+                continue
 
         log_path = log_dir / f"seed{args.seed}_unlearn_gpu{gpu_idx}.log"
         lf = log_path.open("w", encoding="utf-8")
@@ -330,7 +535,7 @@ def main() -> int:
             "--workdir", str(wdir),
             "--_device", "cuda:0",
             "--workers", str(args.workers),
-            "--_requests", *reqs,
+            "--_requests", *reqs_to_run,
         ]
         if args.methods:
             cmd += ["--methods", *args.methods]
@@ -339,8 +544,8 @@ def main() -> int:
         if args.prune_unlearned_pt:
             cmd.append("--prune-unlearned-pt")
         p = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=env, cwd=str(OD_ROOT))
-        procs.append((gpu_idx, wdir, reqs, p, log_path, lf))
-        print(f"[{_utc_now()}] Spawned worker {gpu_idx} (pid={p.pid}, log={log_path})", flush=True)
+        procs.append((gpu_idx, wdir, reqs_to_run, p, log_path, lf))
+        print(f"[{_utc_now()}] Spawned worker {gpu_idx} (pid={p.pid}, reqs={reqs_to_run}, log={log_path})", flush=True)
 
     while any(p.poll() is None for _, _, _, p, _, _ in procs):
         time.sleep(args.heartbeat)
@@ -362,10 +567,9 @@ def main() -> int:
         return 1
 
     shard_jsonl = base_work / f"results_seed{args.seed}_shard.jsonl"
-    worker_specs = [(wdir, reqs) for _, wdir, reqs, _, _, _ in procs]
     n_rows, archive_info = _merge_and_bundle(
         args.seed,
-        worker_specs,
+        all_worker_specs,
         shard_jsonl,
         Path(args.export_tar) if args.export_tar else None,
         include_unlearned_pt=args.include_unlearned_pt,
