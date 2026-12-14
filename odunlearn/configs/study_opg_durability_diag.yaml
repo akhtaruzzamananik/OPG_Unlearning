@@ -1,0 +1,61 @@
+# STEP-U20 Additive H4 Relearning Durability Diagnostic (Protocol PDF p. 10 / OS Playbook C / DEV-0004).
+# Strictly separate from frozen `odunlearn/configs/study_opg.yaml` (Rule 1 SHA-256 lock remains 100% intact).
+# Sweeps built-in `proj_head: true` (methods.py:320) and `proj_from in {2, 6, 11}` plus `no_proj` across
+# 3 representative Seed 0 requests (HC05_Implant, HC01_Caries, site-B) to measure the Retain Utility (R, Fr)
+# vs Relearning Durability (d_relearn) Pareto frontier using pre-trained Seed 0 checkpoints (0 retraining).
+study:
+  workdir: ../runs/opg_durability_diag
+  manifest: ../data/opg_manifest.csv
+  harmonisation: harmonise_opg.yaml
+  weights: yolo11s.pt
+  device: 0
+  seeds: [0]
+
+class_gold_mode: negative
+
+train:
+  epochs: 100
+  patience: 20
+  imgsz: 640
+  amp: true
+  batch: 8
+  workers: 4
+  optimizer: auto
+  cos_lr: false
+
+requests:
+  - {kind: class, target: HC05_Implant}
+  - {kind: class, target: HC01_Caries}
+  - {kind: site, target: B}
+
+unlearn:
+  epochs: 5
+  batch: 8
+  lr: 1.0e-4
+  style_refs: 128
+  style: {p_hist: 1.0, gamma: [0.75, 1.35], contrast: [0.85, 1.15], blur: [0.0, 1.2], noise: [0.0, 0.02]}
+
+methods:
+  original: {}
+  eau@no_proj_diag: {decouple: true, site_target: style, style_k: 2, proj: false,
+                     bn_recal: true, lambda_f: 1.0, lambda_kd: 1.0, lambda_task: 1.0, forget_weight: 4.0}
+  eau: {decouple: true, site_target: style, style_k: 2, proj: true, proj_from: 11, proj_head: false, proj_energy: 0.95,
+        bn_recal: true, lambda_f: 1.0, lambda_kd: 1.0, lambda_task: 1.0, forget_weight: 4.0}
+  eau@proj_head_from11: {decouple: true, site_target: style, style_k: 2, proj: true, proj_from: 11, proj_head: true, proj_energy: 0.95,
+                         bn_recal: true, lambda_f: 1.0, lambda_kd: 1.0, lambda_task: 1.0, forget_weight: 4.0}
+  eau@proj_head_from6: {decouple: true, site_target: style, style_k: 2, proj: true, proj_from: 6, proj_head: true, proj_energy: 0.95,
+                        bn_recal: true, lambda_f: 1.0, lambda_kd: 1.0, lambda_task: 1.0, forget_weight: 4.0}
+  eau@proj_head_from2: {decouple: true, site_target: style, style_k: 2, proj: true, proj_from: 2, proj_head: true, proj_energy: 0.95,
+                        bn_recal: true, lambda_f: 1.0, lambda_kd: 1.0, lambda_task: 1.0, forget_weight: 4.0}
+
+eval:
+  batch: 8
+  workers: 4
+  div_batches: 50
+  bootstrap: 1000
+
+relearn:
+  epochs: 3
+  lr: 1.0e-4
+  max_images: 400
+  methods: [eau@no_proj_diag, eau, eau@proj_head_from11, eau@proj_head_from6, eau@proj_head_from2]
