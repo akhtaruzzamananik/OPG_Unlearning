@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -193,6 +193,7 @@ def main() -> int:
         "01_Project_Management/reviews/GATE0_review.md": 60,
         "01_Project_Management/reviews/STEP_U15_style_calibration.md": 25,
         "01_Project_Management/reviews/GATE1_review.md": 60,
+        "01_Project_Management/reviews/STEP_U19_seed0_full_summary.md": 45,
         "scripts_opg/kaggle_session_setup.sh": 40,
         "scripts_opg/run_real_t4_smoke.py": 150,
         "scripts_opg/train_models_batch.py": 120,
@@ -203,6 +204,7 @@ def main() -> int:
         "scripts_opg/run_step_u16_h3a_probe.py": 150,
         "scripts_opg/lock_gate1_config.py": 100,
         "scripts_opg/merge_and_audit_results.py": 150,
+        "scripts_opg/sync_offgit_to_tracked.py": 30,
         "scripts_opg/run_step_u19_unlearn_dual_t4.py": 200,
         "scripts_opg/audit_h1_h3_ci_stratified.py": 200,
     }
@@ -412,6 +414,37 @@ def main() -> int:
         ):
             errors.append("STEP-U16 seed0_h3a_probe reports failed 24/18 row or DEV-0003 SUPPORTED (4/5 PASS, 0 FAIL) invariants!")
 
+    u19_dir = root / "04_Analysis_Figures/reports_tracked/seed0"
+    u19_files = [
+        u19_dir / "results_flat.csv",
+        u19_dir / "endpoints.csv",
+        u19_dir / "hypotheses.json",
+        u19_dir / "seed0_merge_manifest.json",
+        u19_dir / "h1_h3_ci_stratified/h1_h3_ci_stratified.json",
+        u19_dir / "h1_h3_ci_stratified/h1_h3_ci_stratified.md",
+        u19_dir / "h1_h3_ci_stratified/h1_h3_site_table.csv",
+        u19_dir / "h3a_control/h3a_control_decision.json",
+        u19_dir / "h3a_control/convention_table.csv",
+    ]
+    missing_u19 = [str(p.relative_to(root)) for p in u19_files if not p.exists()]
+    if missing_u19:
+        errors.append(f"Missing STEP-U19 tracked report files: {missing_u19}")
+    else:
+        with (u19_dir / "results_flat.csv").open("r", encoding="utf-8", newline="") as f:
+            u19_flat = list(csv.DictReader(f))
+        with (u19_dir / "endpoints.csv").open("r", encoding="utf-8", newline="") as f:
+            u19_ep = list(csv.DictReader(f))
+        u19_meta = json.loads((u19_dir / "seed0_merge_manifest.json").read_text(encoding="utf-8"))
+        u19_ci = json.loads((u19_dir / "h1_h3_ci_stratified/h1_h3_ci_stratified.json").read_text(encoding="utf-8"))
+        if (
+            len(u19_flat) != 140
+            or len(u19_ep) != 131
+            or u19_meta.get("duplicate_rows_collapsed") != 0
+            or u19_meta.get("relearn_curves_verified") != 65
+            or u19_ci.get("summary", {}).get("all_sites_ABCDEF", {}).get("H1", {}).get("PASS") != 6
+        ):
+            errors.append("STEP-U19 seed0 reports failed 140/131 row, 65 relearn curves, or DEV-0003 H1=6/6 invariants!")
+
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0
     total_anchor_links = 0
@@ -428,6 +461,7 @@ def main() -> int:
         "01_Project_Management/reviews/GATE0_review.md",
         "01_Project_Management/reviews/STEP_U15_style_calibration.md",
         "01_Project_Management/reviews/GATE1_review.md",
+        "01_Project_Management/reviews/STEP_U19_seed0_full_summary.md",
     ):
         doc_p = root / doc_rel
         if doc_p.exists():

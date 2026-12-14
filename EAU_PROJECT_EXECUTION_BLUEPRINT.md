@@ -1179,9 +1179,9 @@
 **Documentation and registry updates:** Log `2.5` T4 hrs in `compute_ledger.csv`; mark `STEP-U19 = COMPLETED` in `dashboard.md`.
 
 **Verification checklist:**
-- [ ] `results_flat.csv` under `reports_tracked/seed0/` has exact `134` data rows (`6×15 + 2×15 + 1×14`).
-- [ ] `relearn` trajectories (`4` floats `[ep0, ep1, ep2, ep3]`) populated for all `relearn.methods` (`eau, finetune, grad_ascent, scrub, salun, suppress`).
-- [ ] `validate_eau_repo.py` (`stats.py` `Rule 4` & `study_opg.yaml` `Rule 1` hashes) and `check_git_custody.py` return `PASS`.
+- [x] `results_flat.csv` under `reports_tracked/seed0/` has exact `140` data rows (`6×16 + 2×15 + 1×14`, updated from `134` per supervisor-approved `DEV-0003` `probe_selfstyle`).
+- [x] `relearn` trajectories (`4` floats `[ep0, ep1, ep2, ep3]`) populated for all `relearn.methods` (`eau, finetune, grad_ascent, scrub, salun, suppress`; `65/65` verified).
+- [x] `validate_eau_repo.py` (`stats.py` `Rule 4` & `study_opg.yaml` `Rule 1` hashes) and `check_git_custody.py` return `PASS`.
 
 **Common mistakes:** Staging raw `results.jsonl` or `records_*.pkl` into Git instead of keeping `results.jsonl` in the off-Git store (`Rule 3`) and syncing flat CSV/JSON reports to `04_Analysis_Figures/reports_tracked/`.
 
