@@ -17,7 +17,7 @@ EXPECTED_HARMONISE_SHA256 = "89dfe4b3f516deb67bc3fd29bdeda4f588d701b4e592320b778
 EXPECTED_BUNDLE_SHA256 = "caf2f46336a85c5a99e882b3a60efff1c46d5d97bf5febf3c1ebb68c0cf8e194"
 
 TOTAL_STEPS = 42
-COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19}
+COMPLETED_BASELINE_STEPS = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}
 
 REQUIRED_20_STEP_FIELDS = [
     "**Objective:**",
@@ -194,6 +194,8 @@ def main() -> int:
         "01_Project_Management/reviews/STEP_U15_style_calibration.md": 25,
         "01_Project_Management/reviews/GATE1_review.md": 60,
         "01_Project_Management/reviews/STEP_U19_seed0_full_summary.md": 45,
+        "01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md": 50,
+        "odunlearn/configs/study_opg_durability_diag.yaml": 40,
         "scripts_opg/kaggle_session_setup.sh": 40,
         "scripts_opg/run_real_t4_smoke.py": 150,
         "scripts_opg/train_models_batch.py": 120,
@@ -445,6 +447,30 @@ def main() -> int:
         ):
             errors.append("STEP-U19 seed0 reports failed 140/131 row, 65 relearn curves, or DEV-0003 H1=6/6 invariants!")
 
+    u20_dir = root / "04_Analysis_Figures/reports_tracked/seed0_durability_diag"
+    u20_files = [
+        u20_dir / "results_flat.csv",
+        u20_dir / "endpoints.csv",
+        u20_dir / "hypotheses.json",
+        u20_dir / "durability_diag_manifest.json",
+    ]
+    missing_u20 = [str(p.relative_to(root)) for p in u20_files if not p.exists()]
+    if missing_u20:
+        errors.append(f"Missing STEP-U20 tracked diagnostic files: {missing_u20}")
+    else:
+        with (u20_dir / "results_flat.csv").open("r", encoding="utf-8", newline="") as f:
+            u20_flat = list(csv.DictReader(f))
+        with (u20_dir / "endpoints.csv").open("r", encoding="utf-8", newline="") as f:
+            u20_ep = list(csv.DictReader(f))
+        u20_meta = json.loads((u20_dir / "durability_diag_manifest.json").read_text(encoding="utf-8"))
+        if len(u20_flat) != 21 or len(u20_ep) != 18 or u20_meta.get("relearn_curves_verified") != 21:
+            errors.append("STEP-U20 seed0_durability_diag failed 21/18 row or 21 relearn curve invariants!")
+
+    dec_rows = list(csv.DictReader((root / "01_Project_Management/decisions.csv").open("r", encoding="utf-8", newline="")))
+    dec_map = {r["DecisionID"]: r["Status"] for r in dec_rows}
+    if dec_map.get("DEC-U08") != "LOCKED":
+        errors.append(f"STEP-U20 invariant failed: DEC-U08 status must be LOCKED, got {dec_map.get('DEC-U08')}")
+
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0
     total_anchor_links = 0
@@ -462,6 +488,7 @@ def main() -> int:
         "01_Project_Management/reviews/STEP_U15_style_calibration.md",
         "01_Project_Management/reviews/GATE1_review.md",
         "01_Project_Management/reviews/STEP_U19_seed0_full_summary.md",
+        "01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md",
     ):
         doc_p = root / doc_rel
         if doc_p.exists():

@@ -1234,9 +1234,9 @@
 **Documentation and registry updates:** `decisions.csv` (`DEC-U08 = LOCKED`), `compute_ledger.csv` (if GPU used), `dashboard.md` (`Stage S05 = COMPLETED`).
 
 **Verification checklist:**
-- [ ] `00_Protocol/gate1_config_freeze.json` check in `validate_eau_repo.py` passes (`study_opg.yaml` untouched!).
-- [ ] `STEP_U20_durability_and_h5_audit.md` documents exact `H4` (`d_relearn`), `H5`, and `suppress` mechanisms (`Playbook C`).
-- [ ] `DEC-U08` is `LOCKED` in `decisions.csv`.
+- [x] `00_Protocol/gate1_config_freeze.json` check in `validate_eau_repo.py` passes (`study_opg.yaml` untouched!).
+- [x] `STEP_U20_durability_and_h5_audit.md` documents exact `H4` (`d_relearn`), `H5`, and `suppress` mechanisms (`Playbook C`).
+- [x] `DEC-U08` is `LOCKED` in `decisions.csv`.
 
 **Common mistakes:** Editing `proj_head: true` inside frozen `study_opg.yaml` after `GATE1` (`Rule 1` violation!) or claiming durable erasure when `d_relearn > 0.05` (`Protocol PDF p. 2` violation!).
 

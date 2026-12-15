@@ -1,0 +1,43 @@
+{
+  "generated_utc": "2026-12-15T08:17:50Z",
+  "git_commit": "c72365ccaa5a8e6b3daeb45f6432e760bd1dc7f6",
+  "config_path": "odunlearn/configs/study_opg_durability_diag.yaml",
+  "config_sha256": "9f224bf7dfda127202f73b6c4307a8c6463bb86dff77ed4c17a40a131fd790d0",
+  "stats_py_normalized_sha256": "90c03cbc11ed61cf980a762a0a01136df169ec47475ad36d69554b48b32f4a30",
+  "seeds": [
+    0
+  ],
+  "input_shards": [
+    {
+      "name": "results_seed0_shard.jsonl",
+      "sha256": "a193ae2805bae31a5729eb95ca021b042e3f884284c36bc236019c52d4142fe8"
+    }
+  ],
+  "merged_jsonl_sha256": "a96d4f4da6339f87f2abb838bc547e8808b9deba71f807841335ec7d37c812ef",
+  "total_rows": 21,
+  "endpoints_rows": 18,
+  "duplicate_rows_collapsed": 0,
+  "relearn_curves_verified": 21,
+  "hypotheses": [
+    {
+      "H": "H1 site forgetting is measurable (|F_orig-F_gold| > max(2 sd_gold, 0.02))",
+      "evidence": "1/1 sites",
+      "decision": "supported"
+    },
+    {
+      "H": "H3 eau is closest to gold on site requests (and |dR|<=0.03)",
+      "evidence": "0/1 sites",
+      "decision": "not supported"
+    },
+    {
+      "H": "H2 spatial decoupling protects co-occurring retained objects (|dFr| lowest, |dFc|<=0.05)",
+      "evidence": "0/2 class requests",
+      "decision": "not supported"
+    },
+    {
+      "H": "H4 relearning recovery of eau within 0.05 of gold",
+      "evidence": "mean d_relearn=0.257",
+      "decision": "not supported"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # EAU Live Execution Dashboard
 
-**Last Updated:** `2026-12-14` (`STEP-U19` Full Seed `0` `140`-Row Unlearning, `MIA`, `KL_forget`, `3`-ep `relearn`, `summarise.py` & `DEV-0003` Stratified CI Audit `COMPLETED — PASS`; `H1/H3a/H5 SUPPORTED`, `H2=1/2`, `H3b=1/6`, `H4 d_relearn=+0.119` -> `STEP-U20` Diagnostic Triggered)
-**Active Stage:** `S05` Active (`STEP-U19` `COMPLETED` -> Next: `STEP-U20` `H4` `proj_head: true` Durability Diagnostic & Supervisor Provisional Q1 Framing Review)
+**Last Updated:** `2026-12-15` (`Stage S05` `100% COMPLETED` — **`STEP-U20` `H4` `proj_head: true` Pareto, `H5` & `Suppress` Audit `COMPLETED — PASS`, `DEC-U08 = LOCKED`**, Complete Seed `0` Evidence Package Ready for Ms Faiza Feroz's Provisional Q1 Decision)
+**Active Stage:** `S05` `COMPLETED` -> Awaiting Ms Faiza Feroz Seed `0` Provisional Q1 Review before Launching `Stage S06` (`STEP-U21`–`U24`: Seeds `1 & 2` + `GATE2`)
 **Reproducibility Maturity:** **`R2` Achieved** (`Rule 1` cryptographic `study_opg.yaml` freeze active + `Rule 4` `stats.py` intact + `DEV-0003` `H3a` `4/5 PASS` verified)
 
 ---
@@ -42,10 +42,10 @@
   - `[x]` `STEP-U15`: `Site A val` (`214` OPGs) `StyleBank` strength calibration (`Rule 2`, **`DEC-U06 = LOCKED`** to `S0_shipped`: `|gap|` `0.22807 -> 0.07075`, `0` overshoot) (`COMPLETED — PASS`)
   - `[x]` `STEP-U16`: Zero-training `6`-site `H1` + `DEV-0003` `H3a` probe (`24` flat / `18` ep rows; `H1 = 6/6`, `H3a = 6/6`, **`DEV-0003 B–F Control = 4/5 PASS [B,D,E,F], 0 FAIL, 1 UNDECIDED [C] -> SUPPORTED`**; `A_orig = 0.564–0.673`, `convention_table.csv` exported) (`COMPLETED — PASS`)
   - `[x]` `STEP-U17`: **`GATE1 = PASS`** (`2026-12-08`, Ms Faiza Feroz sign-off; **`DEC-U07 = LOCKED (GO_H3)`**; `00_Protocol/gate1_config_freeze.json` `Rule 1` active; tag `v0.2.0-gate1-config-frozen`) (`COMPLETED — GATE1 PASS`)
-- **`[ ]` `Stage S05` (`STEP-U18`–`STEP-U20` — Full Seed `0` Models, `9/9` Unlearning & `H4`/`H5` Audit — `IN PROGRESS`):**
+- **`[x]` `Stage S05` (`STEP-U18`–`STEP-U20` — Full Seed `0` Models, `9/9` Unlearning & `H4`/`H5` Audit — `COMPLETED`):**
   - `[x]` `STEP-U18`: Train remaining `3` Seed `0` gold detectors (`class-HC05_Implant`, `class-HC01_Caries` `negative` mode, `sample-0.1-s0`; Dual-T4 `8.32h` wall / `12.46` GPU-h; **`10/10` unique `SHA-256`, `nc=5`, `41.98` total GPU-h**, `seed0_all_10_models_manifest.json`) (`COMPLETED — PASS`)
   - `[x]` `STEP-U19`: Execute Seed `0` full `140`-row (`DEV-0003`) unlearning, `MIA`, `KL_forget`, `3`-ep `relearn`, unmodified `summarise.py` (`Rule 4`) & `DEV-0003` `B=1000` stratified CI audit (`H1=6/6 PASS`, `H3a=SUPPORTED`, `H5=SUPPORTED`, `H2=1/2`, `H3b=1/6 PASS [F]`, `H4 mean d_relearn=+0.119`, `STEP_U19_seed0_full_summary.md`) (`COMPLETED — PASS`)
-  - `[ ]` `STEP-U20`: Conditional Seed `0` `H4` durability diagnostic (`proj_head: true` Pareto), `H5`, and `suppress` audit (`TRIGGERED — d_relearn=+0.119 > 0.05`)
+  - `[x]` `STEP-U20`: Conditional Seed `0` `H4` durability diagnostic (`DEV-0004`, `21`-row `0..79`-layer `proj_head: true` Pareto sweep -> `d_relearn` invariant, `H5` `SUPPORTED`, `suppress` `ERR-U5` audited, **`DEC-U08 = LOCKED`**, `STEP_U20_durability_and_h5_audit.md`) (`COMPLETED — PASS`)
 - **`[ ]` `Stage S06` (`STEP-U21`–`STEP-U24`):** Weeks 5–7 — Dual-Kaggle `Seeds 1 & 2` (`30` `YOLO11s` models, `402` rows), unmodified `summarise.py` (`Rule 4`) & **`GATE2`** framing lock (`NOT STARTED`)
 - **`[ ]` `Stage S07` (`STEP-U25`–`STEP-U26`):** Week 8 — `GS-LoRA` (CVPR 2024 COCO detection) YOLO adapter (`unlearn/gslora.py`, `test_gslora.py`) & `3`-seed OPG run (`27` rows) (`NOT STARTED`)
 - **`[ ]` `Stage S08` (`STEP-U27`–`STEP-U30`):** Weeks 8–9 — `3`-seed `YOLOv8s` repeat, `5`-class `PASCAL VOC` subset, optional `1 site + 1 class` shadow `LiRA` & **`GATE3`** (`NOT STARTED`)

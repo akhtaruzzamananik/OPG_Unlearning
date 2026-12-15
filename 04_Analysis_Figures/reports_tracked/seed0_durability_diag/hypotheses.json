@@ -1,0 +1,22 @@
+[
+ {
+  "H": "H1 site forgetting is measurable (|F_orig-F_gold| > max(2 sd_gold, 0.02))",
+  "evidence": "1/1 sites",
+  "decision": "supported"
+ },
+ {
+  "H": "H3 eau is closest to gold on site requests (and |dR|<=0.03)",
+  "evidence": "0/1 sites",
+  "decision": "not supported"
+ },
+ {
+  "H": "H2 spatial decoupling protects co-occurring retained objects (|dFr| lowest, |dFc|<=0.05)",
+  "evidence": "0/2 class requests",
+  "decision": "not supported"
+ },
+ {
+  "H": "H4 relearning recovery of eau within 0.05 of gold",
+  "evidence": "mean d_relearn=0.257",
+  "decision": "not supported"
+ }
+]

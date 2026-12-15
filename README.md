@@ -5,7 +5,7 @@
 - **Research Leads:** Akhtaruzzaman Anik (`232-15-252`) & Mahajub Al Shabah (`232-15-900`)
 - **Supervisors:** Ms Faiza Feroz (Principal Supervisor & Protocol Author) & Israt Jahan (Co-Supervisor)
 - **Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-- **Status:** Stages `S01`–`S04` & `STEP-U18`–`U19` (`STEP-U01`–`STEP-U19`) Completed · **`GATE0` & `GATE1 = PASS`** (`v0.2.0-gate1-config-frozen`, **`Rule 1` Frozen**, **`R2` Achieved**) · **`140/140` Seed `0` Full Unlearning Audited** · Next: `STEP-U20` (`H4` Durability Diagnostic) · `GATE2`–`GATE5` `NOT ASSESSED`
+- **Status:** Stages `S01`–`S05` (`STEP-U01`–`STEP-U20`) `100%` Completed · **`GATE0` & `GATE1 = PASS`** (`v0.2.0-gate1-config-frozen`, **`Rule 1` Frozen**, **`R2` Achieved**) · **Complete Seed `0` (`140`-Row Main + `21`-Row `H4` Durability Pareto) Audited** · Awaiting Supervisor Provisional Q1 Review -> `Stage S06` (`STEP-U21`–`U24`) · `GATE2`–`GATE5` `NOT ASSESSED`
 
 ---
 
@@ -19,7 +19,7 @@
 
 ---
 
-## Verified Data, Literature, Kaggle T4, `GATE0`, `GATE1` & Complete Seed `0` Custody (`STEP-U01`–`STEP-U19` = `PASS`, `R2`)
+## Verified Data, Literature, Kaggle T4, `GATE0`, `GATE1` & Complete Seed `0` Custody (`STEP-U01`–`STEP-U20` = `PASS`, `R2`)
 
 | Verification Item | Verified Value / Checksum | Audit Artifact |
 | :--- | :--- | :--- |
@@ -35,6 +35,7 @@
 | **`GATE1` `Rule 1` Freeze (`STEP-U17`)** | **`GATE1 = PASS`** (`2026-12-08`, **`DEC-U07 = GO_H3`**) · `study_opg.yaml` locked (`SHA-256: fff4f31f...`) · **`R2` Achieved** | [`00_Protocol/gate1_config_freeze.json`](file:///E:/OPG_Unlearning/00_Protocol/gate1_config_freeze.json) |
 | **Seed 0 Complete Gold Suite (`STEP-U18`)** | **`10/10` `YOLO11s`** (`original` + `site-A..F` + `HC05_Implant` + `HC01_Caries` + `sample-0.1-s0`; **`10/10` unique `SHA-256`**, `nc=5`, `41.98` GPU-h) | [`01_Project_Management/reviews/seed0_all_10_models_manifest.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/seed0_all_10_models_manifest.json) |
 | **Seed 0 Full `140`-Row Unlearning (`STEP-U19`)** | **`140/140` rows** (`131` endpoints, `65/65` `relearn` curves, `0` NaN): `H1=6/6`, `H3a=6/6`, `H5=SUPPORTED`, `H2=1/2`, `H3b=1/6`, `H4 d_relearn=+0.119` (`DEV-0003` CI `0` UNDECIDED) | [`01_Project_Management/reviews/STEP_U19_seed0_full_summary.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U19_seed0_full_summary.md) |
+| **`H4` Durability Diagnostic (`STEP-U20` / `DEV-0004`)** | **`21/21` rows** (`0..79`-layer `proj_head: true` Pareto sweep, **`DEC-U08 = LOCKED`**): `d_relearn` invariant (`+0.456..+0.484` Implant, `+0.196..+0.224` Caries, `+0.098..+0.108` site-B); `Rule 1` intact | [`01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md) |
 | **Unit Test & Git Custody Suite** | **`12/12` `pytest` passed** (`ultralytics==8.4.216`) · **`0` forbidden tracked files** · **`Rule 4` `stats.py` 100% intact** | [`scripts_opg/validate_eau_repo.py`](file:///E:/OPG_Unlearning/scripts_opg/validate_eau_repo.py) |
 
 ---
