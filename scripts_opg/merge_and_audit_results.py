@@ -95,6 +95,8 @@ def expected_keys_from_config(
                     continue
                 if m.split("@")[0] == "suppress" and kind != "class":
                     continue
+                if m.split("@")[0] == "eau_v2" and kind == "class":
+                    continue
                 expected.add((seed, rid, m))
     return expected
 

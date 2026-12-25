@@ -149,6 +149,8 @@ def _expected_methods_for_request(cfg: dict, req_rid: str, only_methods: list[st
             continue
         if m.split("@")[0] == "suppress" and kind != "class":
             continue
+        if m.split("@")[0] == "eau_v2" and kind == "class":
+            continue
         out.add(m)
     return out
 
@@ -382,7 +384,9 @@ def _merge_and_bundle(
     merged_jsonl: Path,
     tar_path: Path | None,
     include_unlearned_pt: bool,
+    allow_shared_refs: bool = False,
 ) -> tuple[int, dict | None]:
+    SHARED_REF_METHODS = {"gold", "probe_style", "probe_selfstyle"}
     merged: dict[tuple[int, str, str], dict] = {}
     for wdir, _ in worker_specs:
         rfile = wdir / "results.jsonl"
@@ -394,6 +398,8 @@ def _merge_and_bundle(
             row = json.loads(ln)
             key = (int(row["seed"]), str(row["request"]), str(row["method"]))
             if key in merged:
+                if allow_shared_refs and key[2] in SHARED_REF_METHODS:
+                    continue
                 raise ValueError(f"Duplicate row key across GPU workers: {key}")
             merged[key] = row
 
@@ -405,8 +411,10 @@ def _merge_and_bundle(
     if tar_path is not None:
         tar_path.parent.mkdir(parents=True, exist_ok=True)
         n_files = 0
+        seen_arcs: set[str] = set()
         with tarfile.open(tar_path, "w:gz") as tf:
             tf.add(merged_jsonl, arcname=merged_jsonl.name)
+            seen_arcs.add(merged_jsonl.name)
             n_files += 1
             for wdir, reqs in worker_specs:
                 for req in reqs:
@@ -420,6 +428,9 @@ def _merge_and_bundle(
                             continue
                         if f.suffix in (".pkl", ".json") or (include_unlearned_pt and f.suffix == ".pt"):
                             arc = f.relative_to(wdir).as_posix()
+                            if arc in seen_arcs:
+                                continue
+                            seen_arcs.add(arc)
                             tf.add(f, arcname=arc)
                             n_files += 1
         archive_info = {
@@ -438,6 +449,8 @@ def main() -> int:
     ap.add_argument("--gpu0-requests", nargs="*", default=[], help="Requests assigned to GPU 0 (or CPU worker 0).")
     ap.add_argument("--gpu1-requests", nargs="*", default=[], help="Requests assigned to GPU 1 (optional).")
     ap.add_argument("--methods", nargs="*", default=[], help="Optional method filter (default: all methods in YAML).")
+    ap.add_argument("--gpu0-methods", nargs="*", default=[], help="Optional per-GPU method list for GPU 0 (allows splitting one large request across both GPUs).")
+    ap.add_argument("--gpu1-methods", nargs="*", default=[], help="Optional per-GPU method list for GPU 1 (must be disjoint from --gpu0-methods when requests overlap).")
     ap.add_argument("--ckpt-roots", nargs="*", default=[], help="Extra directories to search for seed<k> checkpoints.")
     ap.add_argument(
         "--resume-from",
@@ -467,7 +480,14 @@ def main() -> int:
 
     assert args.gpu0_requests or args.gpu1_requests, "Assign requests via --gpu0-requests and/or --gpu1-requests!"
     overlap = set(args.gpu0_requests) & set(args.gpu1_requests)
-    assert not overlap, f"Overlapping requests across GPU 0 and GPU 1: {sorted(overlap)}"
+    gpu0_m = list(args.gpu0_methods) or list(args.methods)
+    gpu1_m = list(args.gpu1_methods) or list(args.methods)
+    if overlap:
+        assert gpu0_m and gpu1_m, (
+            f"Overlapping requests {sorted(overlap)} require disjoint --gpu0-methods and --gpu1-methods!"
+        )
+        m_overlap = set(gpu0_m) & set(gpu1_m)
+        assert not m_overlap, f"Overlapping methods across GPU 0 and GPU 1 for {sorted(overlap)}: {sorted(m_overlap)}"
 
     if not args.cpu:
         assert torch.cuda.is_available(), "FATAL: CUDA GPU required (or pass --cpu for local smoke testing)!"
@@ -481,7 +501,7 @@ def main() -> int:
     base_work.mkdir(parents=True, exist_ok=True)
 
     # Locate all required pre-trained checkpoints once in parent
-    all_reqs = list(args.gpu0_requests) + list(args.gpu1_requests)
+    all_reqs = list(dict.fromkeys(list(args.gpu0_requests) + list(args.gpu1_requests)))
     search_roots = [Path(r).resolve() for r in args.ckpt_roots] + [base_work]
     kaggle_in = Path("/kaggle/input")
     if kaggle_in.exists():
@@ -494,16 +514,15 @@ def main() -> int:
 
     print("========================================================================", flush=True)
     print(f"EAU Dual-T4 Parallel Unlearning Launcher | UTC={_utc_now()} | seed={args.seed}", flush=True)
-    print(f"  GPU 0 requests : {args.gpu0_requests}", flush=True)
-    print(f"  GPU 1 requests : {args.gpu1_requests}", flush=True)
-    print(f"  Methods filter : {args.methods or 'ALL (from YAML)'}", flush=True)
+    print(f"  GPU 0 requests : {args.gpu0_requests} | methods={gpu0_m or 'ALL'}", flush=True)
+    print(f"  GPU 1 requests : {args.gpu1_requests} | methods={gpu1_m or 'ALL'}", flush=True)
     print(f"  Checkpoints OK : {len(slot_sources)} slots staged (0 retraining)", flush=True)
     print("========================================================================", flush=True)
 
     procs: list[tuple[int, Path, list[str], subprocess.Popen, Path, object]] = []
     all_worker_specs: list[tuple[Path, list[str]]] = []
     resume_roots = [Path(r).resolve() for r in args.resume_from]
-    for gpu_idx, reqs in ((0, args.gpu0_requests), (1, args.gpu1_requests)):
+    for gpu_idx, reqs, w_methods in ((0, args.gpu0_requests, gpu0_m), (1, args.gpu1_requests, gpu1_m)):
         if not reqs:
             continue
         wdir = base_work.parent / f"{base_work.name}_unlearn_gpu{gpu_idx}"
@@ -516,7 +535,7 @@ def main() -> int:
         reqs_to_run = list(reqs)
         if resume_roots:
             reqs_to_run, _ = _restore_prior_progress(
-                args.seed, reqs, cfg, resume_roots, wdir, args.methods or None
+                args.seed, reqs, cfg, resume_roots, wdir, w_methods or None
             )
             if not reqs_to_run:
                 print(f"[{_utc_now()}] GPU {gpu_idx}: ALL assigned requests already complete via resume — skipping worker!", flush=True)
@@ -537,8 +556,8 @@ def main() -> int:
             "--workers", str(args.workers),
             "--_requests", *reqs_to_run,
         ]
-        if args.methods:
-            cmd += ["--methods", *args.methods]
+        if w_methods:
+            cmd += ["--methods", *w_methods]
         if args.cpu:
             cmd.append("--cpu")
         if args.prune_unlearned_pt:
@@ -573,6 +592,7 @@ def main() -> int:
         shard_jsonl,
         Path(args.export_tar) if args.export_tar else None,
         include_unlearned_pt=args.include_unlearned_pt,
+        allow_shared_refs=bool(overlap),
     )
 
     total_wall = round(time.time() - t0, 2)
