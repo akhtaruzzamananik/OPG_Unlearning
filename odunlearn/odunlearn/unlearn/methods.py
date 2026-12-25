@@ -363,6 +363,54 @@ def m_eau(ctx: Ctx):
     return s, hist
 
 
+def m_eau_v2(ctx: Ctx):
+    """EAU-v2 (DEV-0005, designed on seed 0 as development data; confirmed on seeds 1-2 and YOLOv8s).
+
+    Class requests: identical to EAU (anchor-voting forget region + logit-space background target).
+    Site and sample requests: the style target is replaced by KD-anchored bounded ascent:
+        loss = alpha * task(retain) + lambda_kd * KD_teacher(retain) - (1 - alpha) * min(task(forget), cap)
+    with the retain-subspace projection of EAU on the neck (Detect head free). Relative to
+    grad_ascent (NegGrad+), the only additions are teacher distillation on retain batches and the
+    projection; alpha, cap, lr and step budget are those of grad_ascent, so the comparison is clean.
+    Options: alpha, ascent_cap, lambda_kd, proj, proj_from, proj_energy, proj_head, box_conf.
+    """
+    if ctx.kind == "class":
+        return m_eau(ctx)
+    hp = ctx.hp
+    s, t = fresh_student(ctx), frozen_teacher(ctx)
+    reg_max = s.model[-1].reg_max
+    alpha, cap, lkd = hp.get("alpha", 0.5), hp.get("ascent_cap", 5.0), hp.get("lambda_kd", 1.0)
+    projector = None
+    if hp.get("proj", True):
+        batches = []
+        for i, b in enumerate(ctx.retain_loader):
+            if i >= hp.get("proj_batches", 16):
+                break
+            batches.append(to_device(b, ctx.device))
+        projector = RetainProjector(s, hp.get("proj_from", 11), hp.get("proj_energy", 0.95),
+                                    include_head=hp.get("proj_head", False)).fit(
+            s, batches, lambda m, b: m(b["img"]))
+
+    def step(st, fb, rb, k):
+        l_ret = task_loss(st, rb)
+        l_fgt = task_loss(st, forget_relevant(fb, ctx))
+        l_kd = torch.zeros((), device=l_ret.device)
+        if lkd > 0:
+            rs, rd, *_ = raw_outputs(st, rb["img"])
+            with torch.no_grad():
+                trs, trd, *_ = raw_outputs(t, rb["img"])
+            tq = trs.sigmoid()
+            conf = (tq.max(-1).values > hp.get("box_conf", 0.25)).float()
+            l_kd = bce_soft(rs, tq).mean() + (dfl_kl(rd, trd, reg_max) * conf).sum() / conf.sum().clamp_min(1)
+        loss = alpha * l_ret + lkd * l_kd - (1 - alpha) * torch.clamp(l_fgt, max=cap)
+        return loss, {"retain": l_ret.detach(), "forget": l_fgt.detach(), "kd": l_kd.detach()}
+
+    s, hist = run_steps(ctx, s, step, projector=projector)
+    if projector is not None:
+        hist.append({"projector": projector.summary()})
+    return s, hist
+
+
 METHODS = {
     "original": m_original,
     "finetune": m_finetune,
@@ -373,6 +421,7 @@ METHODS = {
     "bn_recal": m_bn_recal,
     "suppress": m_suppress,
     "eau": m_eau,
+    "eau_v2": m_eau_v2,
 }
 
 

@@ -1,0 +1,75 @@
+# DEV-0005 confirmatory config. Byte-identical to the frozen study_opg.yaml (Rule 1) except:
+#   (1) the eau_v2 arm under `methods` (values from DEV-0006), (2) eau_v2 added to relearn.methods.
+# Seed 0 = development data for eau_v2; seeds 1-2 (+ YOLOv8s seed 0, study_opg_v8s.yaml) = confirmation.
+study:
+  workdir: ../runs/opg_study
+  manifest: ../data/opg_manifest.csv        # produced by scripts/make_manifest.py
+  harmonisation: harmonise_opg.yaml
+  weights: yolo11s.pt                        # repeat with yolov8s.pt for the architecture claim
+  device: 0
+  seeds: [0, 1, 2]
+
+class_gold_mode: negative   # gold for class requests: forget-class boxes become background
+
+train:                       # original and gold models use identical settings
+  epochs: 100
+  patience: 20
+  imgsz: 640                 # DEC-U01 locked pre-start (STEP-U12 / DEV-0002): 1280px EAU OOMs on 14.56 GiB T4; 640px passes (10.98 GiB, 63-97h/30 models)
+  amp: true                  # DEC-U02 locked pre-start (Playbook D / DEV-0002): 4.04x faster & 2.82 GiB VRAM vs FP32
+  batch: 8
+  workers: 4
+  optimizer: auto
+  cos_lr: false
+
+requests:                    # 6 site + 2 class + 1 sample request
+  - {kind: site, target: A}
+  - {kind: site, target: B}
+  - {kind: site, target: C}
+  - {kind: site, target: D}
+  - {kind: site, target: E}
+  - {kind: site, target: F}
+  - {kind: class, target: HC05_Implant}     # high-contrast, easy to localise
+  - {kind: class, target: HC01_Caries}      # radiolucent, entangled with many retained objects
+  - {kind: sample, target: 0.1}
+
+unlearn:
+  epochs: 5                  # passes over the forget set; identical step budget for every method
+  batch: 8
+  lr: 1.0e-4
+  style_refs: 128
+  style: {p_hist: 1.0, gamma: [0.75, 1.35], contrast: [0.85, 1.15], blur: [0.0, 1.2], noise: [0.0, 0.02]}  # DEC-U06 locked pre-Gate1 (STEP-U15, Site A val 214 OPGs): S0_shipped winner |gap|=0.07075 vs orig 0.22807, 0 overshoot
+
+methods:                     # name@variant -> options; same budget for all
+  probe_style: {}            # H3a zero-training probe (site requests only)
+  probe_selfstyle: {}        # DEV-0003 degradation control for H3a (site requests only)
+  original: {}
+  finetune: {}
+  grad_ascent: {alpha: 0.5, ascent_cap: 5.0}
+  random_relabel: {}
+  salun: {saliency_frac: 0.5}
+  scrub: {max_every: 2, max_steps_frac: 0.5}
+  bn_recal: {}
+  suppress: {}               # class requests only
+  eau: {decouple: true, site_target: style, style_k: 2, proj: true, proj_from: 11, proj_energy: 0.95,
+        bn_recal: true, lambda_f: 1.0, lambda_kd: 1.0, lambda_task: 1.0, forget_weight: 4.0}
+  eau@no_decouple: {decouple: false, site_target: style, proj: true, bn_recal: true}
+  eau@target_clean: {site_target: clean, proj: true, bn_recal: true}
+  eau@target_background: {site_target: background, proj: true, bn_recal: true}
+  eau@no_proj: {site_target: style, proj: false, bn_recal: true}
+  eau@no_bnrecal: {site_target: style, proj: true, bn_recal: false}
+  # DEV-0005: site/sample requests only (class requests use eau unchanged; the runner skips eau_v2 there)
+  # lambda_kd and proj are chosen on seed 0 (study_opg_dev.yaml) and written here by DEV-0006 BEFORE any
+  # confirmatory run. The placeholder string makes eau_v2 fail at its first step if this was not done.
+  eau_v2: {alpha: 0.5, ascent_cap: 5.0, lambda_kd: SET_BY_DEV0006, proj: SET_BY_DEV0006, proj_from: 11, proj_energy: 0.95, proj_head: false}
+
+eval:
+  batch: 8
+  workers: 4
+  div_batches: 50
+  bootstrap: 1000
+
+relearn:
+  epochs: 3
+  lr: 1.0e-4
+  max_images: 400
+  methods: [eau, eau_v2, finetune, grad_ascent, scrub, salun, suppress]

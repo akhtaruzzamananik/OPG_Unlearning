@@ -145,3 +145,10 @@ def test_voting_mask_catches_neighbouring_anchors():
     pred = torch.tensor([[[0., 0., 20., 20.], [1., 1., 21., 19.], [80., 80., 100., 100.]]])
     v = voting_mask(pred, anchors, gt, cls_id=4, iou_thr=0.3)
     assert v[0].tolist() == [True, True, False]
+
+
+def test_eau_v2_registered_and_skipped_for_class():
+    from odunlearn.unlearn.methods import METHODS
+    assert "eau_v2" in METHODS
+    src = (ROOT / "odunlearn" / "runner.py").read_text()
+    assert 'mname.split("@")[0] == "eau_v2" and req.kind == "class"' in src

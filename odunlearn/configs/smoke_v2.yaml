@@ -1,0 +1,70 @@
+study:
+  workdir: ../runs/smoke_v2
+  manifest: ../toy_data/manifest.csv
+  harmonisation: harmonise_toy.yaml
+  weights: yolo11n.pt
+  device: cpu
+  seeds:
+  - 0
+class_gold_mode: negative
+train:
+  epochs: 8
+  patience: 50
+  imgsz: 256
+  batch: 16
+  workers: 2
+requests:
+- kind: site
+  target: B
+- kind: class
+  target: HC05_Implant
+- kind: sample
+  target: 0.15
+unlearn:
+  epochs: 2
+  batch: 8
+  lr: 0.0001
+  style_refs: 32
+methods:
+  original: {}
+  grad_ascent:
+    alpha: 0.5
+  eau:
+    decouple: true
+    site_target: style
+    proj: true
+    proj_from: 11
+    bn_recal: true
+  eau_v2:
+    alpha: 0.5
+    ascent_cap: 5.0
+    lambda_kd: 1.0
+    proj: true
+    proj_from: 11
+  eau_v2@no_kd:
+    alpha: 0.5
+    lambda_kd: 0.0
+    proj: true
+  eau_v2@no_proj:
+    alpha: 0.5
+    lambda_kd: 1.0
+    proj: false
+  grad_ascent@o1:
+    alpha: 0.5
+    order_seed: 1
+  eau_v2@ga_equiv:
+    alpha: 0.5
+    ascent_cap: 5.0
+    lambda_kd: 0.0
+    proj: false
+eval:
+  batch: 8
+  workers: 2
+  div_batches: 5
+relearn:
+  epochs: 1
+  lr: 0.0001
+  max_images: 48
+  methods:
+  - eau_v2
+  - grad_ascent

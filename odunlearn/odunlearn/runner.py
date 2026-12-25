@@ -177,12 +177,23 @@ class Study:
                         continue
                     if mname.split("@")[0] == "suppress" and req.kind != "class":
                         continue
+                    if mname.split("@")[0] == "eau_v2" and req.kind == "class":
+                        continue        # DEV-0005: class requests use eau unchanged
                     mdir = rdir / mname
                     if (mdir / "result.json").exists():
                         continue
                     log(f"seed {seed} {req.rid}: {mname}")
                     REGISTRY.configure(site_of, site_classes, self.harm.nc)
                     orig = load_detector(orig_path, self.device)
+                    # DEV-0005: fresh loaders per method, so every method sees the identical batch sequence.
+                    # A shared InfiniteDataLoader keeps its iterator across methods, which made each method's
+                    # batches depend on which methods ran before it in the same process.
+                    # Ultralytics seeds its shuffle from torch.initial_seed(), which is random per process
+                    # unless set: seed it here so batch order is reproducible and shared across methods.
+                    # `order_seed` (method option, default 0) varies only the batch order, to measure sensitivity.
+                    torch.manual_seed(seed + 1000 * int((mhp or {}).get("order_seed", 0)))
+                    forget_loader = self.loader(lists["forget"], shuffle=True, batch=bs, augment=U.get("augment", False))
+                    retain_loader = self.loader(lists["retain"], shuffle=True, batch=bs, augment=U.get("augment", False))
                     ctx = Ctx(model=orig, kind=req.kind, forget_loader=forget_loader, retain_loader=retain_loader,
                               nc=self.harm.nc, device=self.device, forget_class=req.forget_class, steps=steps,
                               lr=float((mhp or {}).get("lr", U.get("lr", 1e-4))), seed=seed, style_bank=bank,
