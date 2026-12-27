@@ -5,7 +5,7 @@
 - **Research Leads:** Akhtaruzzaman Anik (`232-15-252`) & Mahajub Al Shabah (`232-15-900`)
 - **Supervisors:** Ms Faiza Feroz (Principal Supervisor & Protocol Author) & Israt Jahan (Co-Supervisor)
 - **Institution:** Department of Computer Science and Engineering (CSE), Daffodil International University (DIU), Dhaka, Bangladesh
-- **Status:** Stages `S01`–`S05` (`STEP-U01`–`STEP-U20`) `100%` Completed · **`GATE0` & `GATE1 = PASS`** (`v0.2.0-gate1-config-frozen`, **`Rule 1` Frozen**, **`R2` Achieved**) · **Complete Seed `0` (`140`-Row Main + `21`-Row `H4` Durability Pareto) Audited** · Awaiting Supervisor Provisional Q1 Review -> `Stage S06` (`STEP-U21`–`U24`) · `GATE2`–`GATE5` `NOT ASSESSED`
+- **Status:** Stages `S01`–`S05` (`STEP-U01`–`STEP-U20`) + **`DEV-0005` / `DEV-0006` Seeded Seed `0` Development Grid (`225/225` Rows)** `100%` Completed · **`GATE0` & `GATE1 = PASS`** (`v0.2.0-gate1-config-frozen`, **`Rule 1` Frozen**, **`R2` Achieved**) · **`DEV-0006` Fixed Selection Rule Applied (`DROP eau_v2`, Analysis Paper Only)** · Awaiting Ms Faiza Feroz's `DEV-0006` Sign-Off -> Step 5 (`Stage S06`: Confirmatory `Seeds 1 & 2` + `YOLOv8s`) · `GATE2`–`GATE5` `NOT ASSESSED`
 
 ---
 
@@ -14,7 +14,7 @@
 1. **[`EAU_RESEARCH_OPERATING_SYSTEM.md`](file:///E:/OPG_Unlearning/EAU_RESEARCH_OPERATING_SYSTEM.md)** (`DOC-EAU-ROS-001 v2.0.0`): `14`-chapter + `6`-appendix Q1 scientific, mathematical, statistical, and pre-registration handbook (`PF01`–`PF30`, `Rules 1–5`, Base/Gold Detector Training OS, `EAU` + `DP1`–`DP5` + `GS-LoRA` derivations, unmodified `stats.py` `H1`–`H5` rules, `N=9` `Friedman + Nemenyi` protocol, `TU01`–`TU20` copy-ready templates, and page-by-page Protocol PDF coverage).
 2. **[`EAU_PROJECT_EXECUTION_BLUEPRINT.md`](file:///E:/OPG_Unlearning/EAU_PROJECT_EXECUTION_BLUEPRINT.md)** (`DOC-EAU-PEB-001 v2.0.0`): Sequential `12`-stage (`S01`–`S12`), `42`-step (`STEP-U01`–`STEP-U42`), `6`-gate (`GATE0`–`GATE5`) execution manual with `20` standalone operational fields per step—strictly enforcing Ms Faiza Feroz's 11-page protocol with zero unauthorized scope creep.
 3. **[`00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf`](file:///E:/OPG_Unlearning/00_Protocol/Research_Protocol_Entanglement_Aware_Unlearning_for_Dense_Detectors.pdf)**: Frozen 11-page pre-registered protocol authored by Ms Faiza Feroz (`2026-11-23`, local Tier-2 off-Git custody).
-4. **[`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md)**: Chronological audit trail of every code/config change relative to `odunlearn_original_snapshot.zip` (`DEV-0001`, `DEV-0002`, `DEV-0003` logged & approved).
+4. **[`00_Protocol/deviation_log.md`](file:///E:/OPG_Unlearning/00_Protocol/deviation_log.md)**: Chronological audit trail of every code/config change relative to `odunlearn_original_snapshot.zip` (`DEV-0001`–`DEV-0006` logged; `DEV-0006` awaiting supervisor confirmation prior to Step 5).
 5. **[`01_Project_Management/dashboard.md`](file:///E:/OPG_Unlearning/01_Project_Management/dashboard.md)**: Live `12`-stage / `42`-step progress, `GATE0`–`GATE5`, `DEC-U01`–`DEC-U16`, and compute tracking board.
 
 ---
@@ -36,14 +36,15 @@
 | **Seed 0 Complete Gold Suite (`STEP-U18`)** | **`10/10` `YOLO11s`** (`original` + `site-A..F` + `HC05_Implant` + `HC01_Caries` + `sample-0.1-s0`; **`10/10` unique `SHA-256`**, `nc=5`, `41.98` GPU-h) | [`01_Project_Management/reviews/seed0_all_10_models_manifest.json`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/seed0_all_10_models_manifest.json) |
 | **Seed 0 Full `140`-Row Unlearning (`STEP-U19`)** | **`140/140` rows** (`131` endpoints, `65/65` `relearn` curves, `0` NaN): `H1=6/6`, `H3a=6/6`, `H5=SUPPORTED`, `H2=1/2`, `H3b=1/6`, `H4 d_relearn=+0.119` (`DEV-0003` CI `0` UNDECIDED) | [`01_Project_Management/reviews/STEP_U19_seed0_full_summary.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U19_seed0_full_summary.md) |
 | **`H4` Durability Diagnostic (`STEP-U20` / `DEV-0004`)** | **`21/21` rows** (`0..79`-layer `proj_head: true` Pareto sweep, **`DEC-U08 = LOCKED`**): `d_relearn` invariant (`+0.456..+0.484` Implant, `+0.196..+0.224` Caries, `+0.098..+0.108` site-B); `Rule 1` intact | [`01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md) |
-| **Unit Test & Git Custody Suite** | **`12/12` `pytest` passed** (`ultralytics==8.4.216`) · **`0` forbidden tracked files** · **`Rule 4` `stats.py` 100% intact** | [`scripts_opg/validate_eau_repo.py`](file:///E:/OPG_Unlearning/scripts_opg/validate_eau_repo.py) |
+| **Seeded Seed `0` Dev Grid & Selection (`DEV-0005` / `DEV-0006`)** | **`225/225` rows** (`216` endpoints, `65/65` relearn, `0` dupes, `22.73h` Dual-T4; unseeded `119` rows archived): fixed rule -> **`DROP eau_v2`** (`0/7` arms `< grad_ascent 0.04201`; `eau_v2@kd50_proj = 0.04812`, `site-C` `SD_dF=0.2051` flagged); `Rule 1` & `Rule 4` intact | [`01_Project_Management/reviews/DEV_0006_seed0_dev_selection.md`](file:///E:/OPG_Unlearning/01_Project_Management/reviews/DEV_0006_seed0_dev_selection.md) |
+| **Unit Test & Git Custody Suite** | **`13/13` `pytest` passed** (`ultralytics==8.4.216`) · **`0` forbidden tracked files** · **`Rule 4` `stats.py` 100% intact** | [`scripts_opg/validate_eau_repo.py`](file:///E:/OPG_Unlearning/scripts_opg/validate_eau_repo.py) |
 
 ---
 
 ## Local Verification Quickstart (PowerShell)
 
 ```powershell
-# 1. Run all 12 core unit tests (run from odunlearn/ directory so relative config tests execute)
+# 1. Run all 13 core unit tests (run from odunlearn/ directory so relative config tests execute)
 Push-Location E:\OPG_Unlearning\odunlearn; E:\OPG_Unlearning\.venv\Scripts\pytest.exe -v tests; Pop-Location
 
 # 2. Verify zero raw images, weights, pickles, PDFs, or zips are tracked in Git

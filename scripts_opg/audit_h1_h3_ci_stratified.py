@@ -35,6 +35,7 @@ import json
 import math
 import pickle
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -49,11 +50,95 @@ sys.path.insert(0, str(OD_ROOT))
 from odunlearn.evaluate import summarise  # noqa: E402
 from odunlearn.mia import attack as mia_attack  # noqa: E402
 from odunlearn.stats import BASELINES  # noqa: E402
+from ultralytics.utils.metrics import compute_ap  # noqa: E402
 
 
 def _load_pkl(path: Path) -> list[dict]:
     with path.open("rb") as f:
         return pickle.load(f)
+
+
+def _build_map50_index(recs_ordered: list[dict]) -> dict[int, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]]:
+    """Pre-sort per-class predictions once into TP/FP buckets for exact (0.00e+00 diff) O(K) weighted mAP@50."""
+    all_c = sorted({int(c) for r in recs_ordered for c in r["tcls"]})
+    per_cls: dict[int, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = {}
+    for c in all_c:
+        n_gt = np.array([int((r["tcls"] == c).sum()) for r in recs_ordered], dtype=np.int64)
+        imgs, confs, tps = [], [], []
+        for idx, r in enumerate(recs_ordered):
+            mask = r["pcls"] == c
+            if mask.any():
+                k = int(mask.sum())
+                imgs.append(np.full(k, idx, dtype=np.int32))
+                confs.append(r["conf"][mask])
+                tps.append(r["tp"][mask, 0].astype(np.int8))
+        if not confs:
+            empty = np.zeros(0, dtype=np.int32)
+            per_cls[c] = (n_gt, empty, empty, empty)
+            continue
+        img_arr = np.concatenate(imgs)
+        conf_arr = np.concatenate(confs)
+        tp_arr = np.concatenate(tps)
+        order = np.argsort(-conf_arr, kind="mergesort")
+        img_arr = img_arr[order]
+        tp_arr = tp_arr[order]
+        tp_pos = np.flatnonzero(tp_arr == 1)
+        if tp_pos.size == 0:
+            empty = np.zeros(0, dtype=np.int32)
+            per_cls[c] = (n_gt, empty, empty, empty)
+            continue
+        tp_img = img_arr[tp_pos]
+        fp_pos = np.flatnonzero(tp_arr == 0)
+        fp_pos = fp_pos[fp_pos < tp_pos[-1]]
+        fp_bucket = np.searchsorted(tp_pos, fp_pos).astype(np.int32)
+        fp_img = img_arr[fp_pos]
+        per_cls[c] = (n_gt, tp_img, fp_img, fp_bucket)
+    return per_cls
+
+
+def _fast_map50(per_cls: dict[int, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]], weights: np.ndarray) -> float:
+    """Exact mAP@50 for an integer-weighted bootstrap resample (0.00e+00 diff vs odunlearn.evaluate.summarise)."""
+    aps: list[float] = []
+    eps = 1e-16
+    for _c, (n_gt, tp_img, fp_img, fp_bucket) in per_cls.items():
+        n_l = int(np.dot(weights, n_gt))
+        if n_l == 0:
+            continue
+        K = tp_img.size
+        if K == 0:
+            aps.append(0.0)
+            continue
+        w_tp = weights[tp_img]
+        nz = w_tp > 0
+        if not nz.any():
+            aps.append(0.0)
+            continue
+        tpc = np.cumsum(w_tp)
+        if fp_img.size:
+            fpc = np.cumsum(np.bincount(fp_bucket, weights=weights[fp_img], minlength=K))
+        else:
+            fpc = np.zeros(K, dtype=np.float64)
+        idx_nz = np.flatnonzero(nz)
+        tpc_nz = tpc[idx_nz]
+        fpc_nz = fpc[idx_nz]
+        prev_fpc = np.concatenate(([0.0], fpc_nz[:-1]))
+        has_fp_gap = fpc_nz > prev_fpc
+        rec_tp = tpc_nz / (n_l + eps)
+        pre_tp = tpc_nz / (tpc_nz + fpc_nz)
+        if has_fp_gap.any():
+            prev_rec = np.concatenate(([0.0], rec_tp[:-1]))
+            n_pt = rec_tp.size
+            m_rec = np.empty(n_pt * 2, dtype=np.float64)
+            m_pre = np.empty(n_pt * 2, dtype=np.float64)
+            m_rec[0::2] = prev_rec
+            m_pre[0::2] = np.where(has_fp_gap, 0.0, pre_tp)
+            m_rec[1::2] = rec_tp
+            m_pre[1::2] = pre_tp
+            ap, _, _ = compute_ap(m_rec, m_pre)
+        else:
+            ap, _, _ = compute_ap(rec_tp, pre_tp)
+        aps.append(float(ap))
+    return float(np.mean(aps)) if aps else float("nan")
 
 
 def _fast_auc_neg_loss(member_recs: list[dict], nonmember_recs: list[dict]) -> float:
@@ -69,6 +154,15 @@ def _fast_auc_neg_loss(member_recs: list[dict], nonmember_recs: list[dict]) -> f
     ranks = rankdata(s)
     u = ranks[:nm].sum() - nm * (nm + 1) / 2.0
     return float(u / (nm * nn))
+
+
+def _norm_rel_key(path_str: str) -> str:
+    """Normalize absolute/cross-worker pooled image paths to stable '<site>/<split>/<file>' keys."""
+    s = str(path_str).replace("\\", "/")
+    marker = "pooled/images/"
+    if marker in s:
+        return s.split(marker, 1)[1]
+    return Path(s).name
 
 
 def _group_index(files: list[str], groups: dict[str, str]) -> tuple[list[str], dict[str, list[str]]]:
@@ -113,7 +207,7 @@ def _audit_one_site(
             for s in seeds:
                 mdir = workdir / f"seed{s}" / f"site-{site}" / m
                 loaded[s][m] = {
-                    sp: {r["file"]: r for r in _load_pkl(mdir / f"records_{sp}.pkl")}
+                    sp: {_norm_rel_key(r["file"]): r for r in _load_pkl(mdir / f"records_{sp}.pkl")}
                     for sp in ("forget", "nonmember", "test_retain")
                 }
 
@@ -125,14 +219,35 @@ def _audit_one_site(
 
     # Common file sets across all present methods and seeds
     files_by_split: dict[str, list[str]] = {}
-    groups_by_split: dict[str, tuple[list[str], dict[str, list[str]]]] = {}
+    groups_by_split: dict[str, tuple[list[str], dict[str, list[int]]]] = {}
     for sp in ("forget", "nonmember", "test_retain"):
         common = set.intersection(*[set(loaded[s][m][sp]) for s in seeds for m in present_methods])
         flist = sorted(common)
+        assert flist, f"Empty file intersection on site-{site} split={sp} across methods={present_methods}"
         files_by_split[sp] = flist
-        groups_by_split[sp] = _group_index(flist, groups)
+        f_to_idx = {f: i for i, f in enumerate(flist)}
+        gkeys, byg_files = _group_index(flist, groups)
+        groups_by_split[sp] = (gkeys, {g: [f_to_idx[f] for f in fs] for g, fs in byg_files.items()})
 
-    # Verify exact parity between fast Mann-Whitney U AUC and odunlearn.mia.attack on point data
+    # Pre-build exact mAP@50 indices & neg-loss arrays once per (seed, method, split)
+    map_idx: dict[int, dict[str, dict[str, dict]]] = {s: {} for s in seeds}
+    neg_loss: dict[int, dict[str, dict[str, np.ndarray]]] = {s: {} for s in seeds}
+    for s in seeds:
+        for m in present_methods:
+            map_idx[s][m] = {}
+            neg_loss[s][m] = {}
+            for sp in ("forget", "nonmember", "test_retain"):
+                recs_ord = [loaded[s][m][sp][f] for f in files_by_split[sp]]
+                map_idx[s][m][sp] = _build_map50_index(recs_ord)
+                if sp in ("forget", "nonmember"):
+                    neg_loss[s][m][sp] = np.array(
+                        [-r["loss"] if "loss" in r else float("nan") for r in recs_ord], dtype=np.float64
+                    )
+
+    # Verify exact parity (<1e-9) for BOTH fast mAP@50 and fast Mann-Whitney U AUC on point data
+    ones_f = np.ones(len(files_by_split["forget"]), dtype=np.int64)
+    ones_n = np.ones(len(files_by_split["nonmember"]), dtype=np.int64)
+    ones_r = np.ones(len(files_by_split["test_retain"]), dtype=np.int64)
     for s in seeds:
         f_orig = [loaded[s]["original"]["forget"][f] for f in files_by_split["forget"]]
         n_orig = [loaded[s]["original"]["nonmember"][f] for f in files_by_split["nonmember"]]
@@ -140,25 +255,41 @@ def _audit_one_site(
         fast_auc = _fast_auc_neg_loss(f_orig, n_orig)
         if np.isfinite(ref_auc) and np.isfinite(fast_auc):
             assert abs(ref_auc - fast_auc) < 1e-9, f"AUC parity mismatch: {ref_auc} vs {fast_auc}"
+        ref_m50 = summarise(f_orig)["mAP50"]
+        fast_m50 = _fast_map50(map_idx[s]["original"]["forget"], ones_f)
+        if np.isfinite(ref_m50) and np.isfinite(fast_m50):
+            assert abs(ref_m50 - fast_m50) < 1e-9, f"mAP50 parity mismatch: {ref_m50} vs {fast_m50}"
 
-    def _eval_sample(pick_f: list[str], pick_n: list[str], pick_r: list[str]) -> dict:
+    def _fast_auc_weighted(sm_all: np.ndarray, wf: np.ndarray, sn_all: np.ndarray, wn: np.ndarray) -> float:
+        sm = np.repeat(sm_all, wf)
+        sn = np.repeat(sn_all, wn)
+        sm = sm[np.isfinite(sm)]
+        sn = sn[np.isfinite(sn)]
+        nm, nn = sm.size, sn.size
+        if nm < 2 or nn < 2:
+            return float("nan")
+        s_all = np.concatenate([sm, sn])
+        if np.allclose(s_all, s_all[0]):
+            return 0.5
+        ranks = rankdata(s_all)
+        u = ranks[:nm].sum() - nm * (nm + 1) / 2.0
+        return float(u / (nm * nn))
+
+    def _eval_weights(wf: np.ndarray, wn: np.ndarray, wr: np.ndarray) -> dict:
         per_seed = {}
         for s in seeds:
             sm = {}
             for m in present_methods:
-                rf = [loaded[s][m]["forget"][f] for f in pick_f]
-                rn = [loaded[s][m]["nonmember"][f] for f in pick_n]
-                rr = [loaded[s][m]["test_retain"][f] for f in pick_r]
                 sm[m] = {
-                    "F": summarise(rf)["mAP50"],
-                    "N": summarise(rn)["mAP50"],
-                    "R": summarise(rr)["mAP50"],
-                    "A": _fast_auc_neg_loss(rf, rn),
+                    "F": _fast_map50(map_idx[s][m]["forget"], wf),
+                    "N": _fast_map50(map_idx[s][m]["nonmember"], wn),
+                    "R": _fast_map50(map_idx[s][m]["test_retain"], wr),
+                    "A": _fast_auc_weighted(neg_loss[s][m]["forget"], wf, neg_loss[s][m]["nonmember"], wn),
                 }
             per_seed[s] = sm
         return per_seed
 
-    pt = _eval_sample(files_by_split["forget"], files_by_split["nonmember"], files_by_split["test_retain"])
+    pt = _eval_weights(ones_f, ones_n, ones_r)
     gold_f_vals = [pt[s]["gold"]["F"] for s in seeds]
     gold_sd = float(np.std(gold_f_vals, ddof=1)) if len(gold_f_vals) >= 2 else 0.0
     h1_thr = max(2.0 * (gold_sd if np.isfinite(gold_sd) else 0.0), 0.02)
@@ -196,11 +327,15 @@ def _audit_one_site(
     keys_n, byg_n = groups_by_split["nonmember"]
     keys_r, byg_r = groups_by_split["test_retain"]
 
+    n_f, n_n, n_r = len(files_by_split["forget"]), len(files_by_split["nonmember"]), len(files_by_split["test_retain"])
     for _ in range(B):
-        pick_f = [f for idx in rng.integers(0, len(keys_f), len(keys_f)) for f in byg_f[keys_f[idx]]]
-        pick_n = [f for idx in rng.integers(0, len(keys_n), len(keys_n)) for f in byg_n[keys_n[idx]]]
-        pick_r = [f for idx in rng.integers(0, len(keys_r), len(keys_r)) for f in byg_r[keys_r[idx]]]
-        ev = _eval_sample(pick_f, pick_n, pick_r)
+        pick_f = [i for idx in rng.integers(0, len(keys_f), len(keys_f)) for i in byg_f[keys_f[idx]]]
+        pick_n = [i for idx in rng.integers(0, len(keys_n), len(keys_n)) for i in byg_n[keys_n[idx]]]
+        pick_r = [i for idx in rng.integers(0, len(keys_r), len(keys_r)) for i in byg_r[keys_r[idx]]]
+        wf = np.bincount(pick_f, minlength=n_f)
+        wn = np.bincount(pick_n, minlength=n_n)
+        wr = np.bincount(pick_r, minlength=n_r)
+        ev = _eval_weights(wf, wn, wr)
         m1, s1, m3, u3, _ = _extract_stats(ev)
         h1_margins.append(m1)
         h1_signeds.append(s1)
@@ -357,32 +492,38 @@ def main() -> int:
 
     wd = Path(args.workdir).resolve()
     pm = pd.read_csv(wd / "pooled" / "pooled_manifest.csv", dtype=str).fillna("")
-    groups = dict(zip(pm["pooled_image"], pm["group"]))
+    groups = {_norm_rel_key(img): grp for img, grp in zip(pm["pooled_image"], pm["group"])}
 
     site_results: dict[str, dict] = {}
-    for idx, s in enumerate(args.sites):
-        res = _audit_one_site(
-            site=s,
-            workdir=wd,
-            seeds=args.seeds,
-            groups=groups,
-            ours=args.ours,
-            baselines=list(BASELINES),
-            B=args.B,
-            util_tol=args.util_tol,
-            boot_seed=args.boot_seed + idx,
-        )
-        site_results[s] = res
-        if res["status"] == "OK":
-            h3_v = res["H3"]["verdict"] if res["H3"] else "N/A"
-            print(
-                f"  site-{s} ({'MAJORITY' if s == 'D' else 'standard':8s}): "
-                f"H1={res['H1']['verdict']:9s} (margin_CI={res['H1']['margin_above_thr_ci95']}) | "
-                f"H3={h3_v:9s} | A_orig={res['A_original_mean']:.3f}",
-                flush=True,
+    with ThreadPoolExecutor(max_workers=min(len(args.sites), 6)) as pool:
+        futs = {
+            s: pool.submit(
+                _audit_one_site,
+                site=s,
+                workdir=wd,
+                seeds=args.seeds,
+                groups=groups,
+                ours=args.ours,
+                baselines=list(BASELINES),
+                B=args.B,
+                util_tol=args.util_tol,
+                boot_seed=args.boot_seed + idx,
             )
-        else:
-            print(f"  site-{s}: MISSING ({res['present_methods']})", flush=True)
+            for idx, s in enumerate(args.sites)
+        }
+        for s in args.sites:
+            res = futs[s].result()
+            site_results[s] = res
+            if res["status"] == "OK":
+                h3_v = res["H3"]["verdict"] if res["H3"] else "N/A"
+                print(
+                    f"  site-{s} ({'MAJORITY' if s == 'D' else 'standard':8s}): "
+                    f"H1={res['H1']['verdict']:9s} (margin_CI={res['H1']['margin_above_thr_ci95']}) | "
+                    f"H3={h3_v:9s} | A_orig={res['A_original_mean']:.3f}",
+                    flush=True,
+                )
+            else:
+                print(f"  site-{s}: MISSING ({res['present_methods']})", flush=True)
 
     non_maj = [s for s in args.sites if s != "D"]
     maj = [s for s in args.sites if s == "D"]

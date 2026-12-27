@@ -1,0 +1,61 @@
+{
+  "generated_utc": "2026-12-27T18:27:26Z",
+  "git_commit": "8ee7f67d60632c2814aa402e54428187341c0204",
+  "config_path": "odunlearn/configs/study_opg_dev.yaml",
+  "config_sha256": "99220f637b94b0733af8e45587e69fca17ca0d80559f8d97a578d219e66e13ac",
+  "stats_py_normalized_sha256": "90c03cbc11ed61cf980a762a0a01136df169ec47475ad36d69554b48b32f4a30",
+  "seeds": [
+    0
+  ],
+  "input_shards": [
+    {
+      "name": "results_seed0_shard.jsonl",
+      "sha256": "38a0a763f664251c3eff7ce6743c77e8e7aed8e7053b23874bd8c4b56cbbb775"
+    },
+    {
+      "name": "results_seed0_shard.jsonl",
+      "sha256": "c2f3641786351d299f2ad746635d65f71dde1f53c2b6306f0e11e40af1337873"
+    },
+    {
+      "name": "results_seed0_shard.jsonl",
+      "sha256": "c41724038fb9943fb6733653dc0ed5420b5a78d9d02d760a0d2f197a3251584e"
+    }
+  ],
+  "merged_jsonl_sha256": "41d67142887c0233c2718d3feaf4ded48cff28c26e9aed4859878d29ff71468b",
+  "total_rows": 225,
+  "endpoints_rows": 216,
+  "duplicate_rows_collapsed": 0,
+  "relearn_curves_verified": 65,
+  "hypotheses": [
+    {
+      "H": "H1 site forgetting is measurable (|F_orig-F_gold| > max(2 sd_gold, 0.02))",
+      "evidence": "6/6 sites",
+      "decision": "supported"
+    },
+    {
+      "H": "H3a style-marginalised original predicts gold better than clean original on forget site",
+      "evidence": "6/6 sites",
+      "decision": "supported"
+    },
+    {
+      "H": "H3 eau is closest to gold on site requests (and |dR|<=0.03)",
+      "evidence": "1/6 sites",
+      "decision": "not supported"
+    },
+    {
+      "H": "H2 spatial decoupling protects co-occurring retained objects (|dFr| lowest, |dFc|<=0.05)",
+      "evidence": "0/2 class requests",
+      "decision": "not supported"
+    },
+    {
+      "H": "H5 negative control: on sample requests eau is never worse than finetune by > 0.03",
+      "evidence": "0 endpoint(s) worse",
+      "decision": "supported"
+    },
+    {
+      "H": "H4 relearning recovery of eau within 0.05 of gold",
+      "evidence": "mean d_relearn=0.123",
+      "decision": "not supported"
+    }
+  ]
+}

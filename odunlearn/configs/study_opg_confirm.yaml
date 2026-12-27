@@ -1,6 +1,7 @@
-# DEV-0005 confirmatory config. Byte-identical to the frozen study_opg.yaml (Rule 1) except:
-#   (1) the eau_v2 arm under `methods` (values from DEV-0006), (2) eau_v2 added to relearn.methods.
-# Seed 0 = development data for eau_v2; seeds 1-2 (+ YOLOv8s seed 0, study_opg_v8s.yaml) = confirmation.
+# DEV-0005 / DEV-0006 confirmatory config. Byte-identical to the frozen study_opg.yaml (Rule 1).
+# DEV-0006 applied the fixed DEV-0005 selection rule on Seed 0 development data (study_opg_dev.yaml):
+# 0/7 eau_v2 grid arms achieved a lower 6-site mean H3 score than seeded grad_ascent (0.04201), so eau_v2
+# is DROPPED per DEV-0005 (analysis paper only). Seeds 1-2 (+ YOLOv8s seed 0, study_opg_v8s.yaml) = confirmation.
 study:
   workdir: ../runs/opg_study
   manifest: ../data/opg_manifest.csv        # produced by scripts/make_manifest.py
@@ -57,10 +58,9 @@ methods:                     # name@variant -> options; same budget for all
   eau@target_background: {site_target: background, proj: true, bn_recal: true}
   eau@no_proj: {site_target: style, proj: false, bn_recal: true}
   eau@no_bnrecal: {site_target: style, proj: true, bn_recal: false}
-  # DEV-0005: site/sample requests only (class requests use eau unchanged; the runner skips eau_v2 there)
-  # lambda_kd and proj are chosen on seed 0 (study_opg_dev.yaml) and written here by DEV-0006 BEFORE any
-  # confirmatory run. The placeholder string makes eau_v2 fail at its first step if this was not done.
-  eau_v2: {alpha: 0.5, ascent_cap: 5.0, lambda_kd: SET_BY_DEV0006, proj: SET_BY_DEV0006, proj_from: 11, proj_energy: 0.95, proj_head: false}
+  # DEV-0006: eau_v2 DROPPED per fixed DEV-0005 selection rule on Seed 0 dev (225/225 rows):
+  # seeded grad_ascent 6-site mean H3 = 0.04201; best constraint-passing arm eau_v2@kd50_proj = 0.04812
+  # (and best unconstrained arm eau_v2@kd1_noproj = 0.04413); neither beats 0.04201 -> dropped.
 
 eval:
   batch: 8
@@ -72,4 +72,4 @@ relearn:
   epochs: 3
   lr: 1.0e-4
   max_images: 400
-  methods: [eau, eau_v2, finetune, grad_ascent, scrub, salun, suppress]
+  methods: [eau, finetune, grad_ascent, scrub, salun, suppress]

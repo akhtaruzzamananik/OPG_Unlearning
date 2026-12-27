@@ -195,7 +195,11 @@ def main() -> int:
         "01_Project_Management/reviews/GATE1_review.md": 60,
         "01_Project_Management/reviews/STEP_U19_seed0_full_summary.md": 45,
         "01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md": 50,
+        "01_Project_Management/reviews/DEV_0006_seed0_dev_selection.md": 80,
         "odunlearn/configs/study_opg_durability_diag.yaml": 40,
+        "odunlearn/configs/study_opg_dev.yaml": 40,
+        "odunlearn/configs/study_opg_confirm.yaml": 40,
+        "odunlearn/configs/study_opg_v8s.yaml": 40,
         "scripts_opg/kaggle_session_setup.sh": 40,
         "scripts_opg/run_real_t4_smoke.py": 150,
         "scripts_opg/train_models_batch.py": 120,
@@ -209,6 +213,8 @@ def main() -> int:
         "scripts_opg/sync_offgit_to_tracked.py": 30,
         "scripts_opg/run_step_u19_unlearn_dual_t4.py": 200,
         "scripts_opg/audit_h1_h3_ci_stratified.py": 200,
+        "scripts_opg/archive_seed0_unseeded.py": 40,
+        "scripts_opg/confirm_decisions.py": 40,
     }
     line_counts: dict[str, int] = {}
     for rel, min_lines in required_docs.items():
@@ -471,6 +477,50 @@ def main() -> int:
     if dec_map.get("DEC-U08") != "LOCKED":
         errors.append(f"STEP-U20 invariant failed: DEC-U08 status must be LOCKED, got {dec_map.get('DEC-U08')}")
 
+    # DEV-0005 / DEV-0006 seeded Seed 0 development grid & confirmatory YAML placeholder clearance
+    dev05_dir = root / "04_Analysis_Figures/reports_tracked/seed0_dev"
+    dev05_files = [
+        dev05_dir / "results_flat.csv",
+        dev05_dir / "endpoints.csv",
+        dev05_dir / "hypotheses.json",
+        dev05_dir / "seed0_dev_merge_manifest.json",
+        dev05_dir / "frozen_140_seeded/results_flat.csv",
+        dev05_dir / "frozen_140_seeded/endpoints.csv",
+        dev05_dir / "frozen_140_seeded/hypotheses.json",
+        dev05_dir / "h1_h3_ci_stratified/h1_h3_ci_stratified.json",
+        dev05_dir / "h1_h3_ci_stratified/h1_h3_ci_stratified.md",
+        dev05_dir / "h1_h3_ci_stratified/h1_h3_site_table.csv",
+    ]
+    missing_dev05 = [str(p.relative_to(root)) for p in dev05_files if not p.exists()]
+    if missing_dev05:
+        errors.append(f"Missing DEV-0005/DEV-0006 tracked report files: {missing_dev05}")
+    else:
+        with (dev05_dir / "results_flat.csv").open("r", encoding="utf-8", newline="") as f:
+            d05_flat = list(csv.DictReader(f))
+        with (dev05_dir / "endpoints.csv").open("r", encoding="utf-8", newline="") as f:
+            d05_ep = list(csv.DictReader(f))
+        with (dev05_dir / "frozen_140_seeded/results_flat.csv").open("r", encoding="utf-8", newline="") as f:
+            d05_f140 = list(csv.DictReader(f))
+        with (dev05_dir / "frozen_140_seeded/endpoints.csv").open("r", encoding="utf-8", newline="") as f:
+            d05_e140 = list(csv.DictReader(f))
+        d05_meta = json.loads((dev05_dir / "seed0_dev_merge_manifest.json").read_text(encoding="utf-8"))
+        d05_ci = json.loads((dev05_dir / "h1_h3_ci_stratified/h1_h3_ci_stratified.json").read_text(encoding="utf-8"))
+        if (
+            len(d05_flat) != 225
+            or len(d05_ep) != 216
+            or len(d05_f140) != 140
+            or len(d05_e140) != 131
+            or d05_meta.get("duplicate_rows_collapsed") != 0
+            or d05_meta.get("relearn_curves_verified") != 65
+            or d05_ci.get("summary", {}).get("all_sites_ABCDEF", {}).get("H1", {}).get("PASS") != 6
+        ):
+            errors.append("DEV-0005/DEV-0006 seed0_dev reports failed 225/216, 140/131, 65 relearn, or H1=6/6 invariants!")
+
+    for cfg_rel in ("odunlearn/configs/study_opg_confirm.yaml", "odunlearn/configs/study_opg_v8s.yaml"):
+        cfg_p = root / cfg_rel
+        if cfg_p.exists() and "SET_BY_DEV0006" in cfg_p.read_text(encoding="utf-8"):
+            errors.append(f"DEV-0006 invariant failed: unresolved SET_BY_DEV0006 placeholder remains in {cfg_rel}")
+
     # 6. Clickable file:/// and #anchor Link Verification
     total_file_links = 0
     total_anchor_links = 0
@@ -489,6 +539,7 @@ def main() -> int:
         "01_Project_Management/reviews/GATE1_review.md",
         "01_Project_Management/reviews/STEP_U19_seed0_full_summary.md",
         "01_Project_Management/reviews/STEP_U20_durability_and_h5_audit.md",
+        "01_Project_Management/reviews/DEV_0006_seed0_dev_selection.md",
     ):
         doc_p = root / doc_rel
         if doc_p.exists():
